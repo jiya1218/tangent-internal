@@ -2,6 +2,7 @@ import type { Metadata } from 'next';
 import { Toaster } from 'sonner';
 import { ThemeProvider } from '@/components/theme-provider';
 import { QueryProvider } from '@/components/providers/query-provider';
+import { SoundProvider } from '@/components/providers/sound-provider';
 import './globals.css';
 
 export const metadata: Metadata = {
@@ -57,8 +58,10 @@ export default function RootLayout({
       <body className="antialiased bg-[#FCFCFB] text-[#181818] dark:bg-[#08090B] dark:text-[#F6F6F4] min-h-screen overflow-x-hidden w-full max-w-full" suppressHydrationWarning>
         <QueryProvider>
           <ThemeProvider>
-            {children}
-            <Toaster position="top-right" richColors />
+            <SoundProvider>
+              {children}
+              <Toaster position="top-right" richColors />
+            </SoundProvider>
           </ThemeProvider>
         </QueryProvider>
       </body>

@@ -10,7 +10,7 @@ import {
 } from 'lucide-react';
 import { AiBackground } from '@/components/ui/ai-background';
 import { ScrollProgress } from '@/components/ui/scroll-progress';
-import { HeroAmbientCanvas } from '@/components/ui/hero-ambient-canvas';
+import { TangentHero } from '@/components/ui/tangent-hero';
 import { AgencyPipelineDiagram } from '@/components/ui/agency-pipeline-diagram';
 import { Footer } from '@/components/footer';
 import { ScrollReveal, StaggerContainer, StaggerItem } from '@/components/ui/scroll-reveal';
@@ -127,127 +127,16 @@ export default function HomePage() {
       {/* Main Content Sections */}
       <main className="flex-1">
 
-        {/* SECTION 1: CENTERED EDITORIAL HERO SECTION WITH ANIMATED AMBIENT BACKDROP */}
-        <section className="relative overflow-hidden pt-14 sm:pt-20 pb-20 sm:pb-24">
-          <HeroAmbientCanvas isDark={isDark} />
-
-          <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10 text-center">
-            <ScrollReveal variant="fadeUp" duration={0.75} className="space-y-6">
-              {/* Centered Eyebrow Pill */}
-              <div className="flex justify-center">
-                <div
-                  className={`inline-flex items-center gap-2 px-4 py-1.5 rounded-full border text-[10px] font-mono font-bold uppercase tracking-[0.2em] ${
-                    isDark
-                      ? 'bg-[#121315]/90 border-[#C7A15A]/30 text-[#C7A15A]'
-                      : 'bg-white/90 border-[#B87333]/30 text-[#B87333]'
-                  } backdrop-blur-md shadow-sm`}
-                >
-                  <Sparkles className="w-3.5 h-3.5 text-[#C7A15A] animate-pulse" />
-                  <span>AI Search &amp; Agency Growth OS</span>
-                </div>
-              </div>
-
-              {/* Balanced, Crisp Centered Headline */}
-              <h1
-                className={`text-3xl sm:text-5xl lg:text-[3.35rem] font-extrabold tracking-tight leading-[1.12] max-w-3xl mx-auto ${
-                  isDark ? 'text-[#F6F6F4]' : 'text-[#181818]'
-                }`}
-              >
-                Command AI Answers.
-                <br />
-                <span className={isDark ? 'champagne-gradient-text' : 'bronze-gradient-text'}>
-                  Multiply Client Growth.
-                </span>
-              </h1>
-
-              {/* Short, High-Impact 2-Line Subtitle */}
-              <p
-                className={`text-sm sm:text-base leading-relaxed max-w-2xl mx-auto ${
-                  isDark ? 'text-[#B7B7B5]' : 'text-[#5C5C5C]'
-                }`}
-              >
-                Benchmark any domain across 6 frontier AI engines in seconds, deploy citation-ready content and schema, and turn visibility gains into qualified pipeline across every client workspace.
-              </p>
-
-              {/* Centered Unified Command Input Bar */}
-              <form onSubmit={handleHeroSearch} className="max-w-2xl mx-auto pt-2 space-y-4">
-                <div
-                  className={`p-1.5 rounded-2xl border flex flex-col sm:flex-row items-stretch sm:items-center gap-2 backdrop-blur-xl transition-all ${
-                    isDark
-                      ? 'bg-[#121315]/95 border-[#C7A15A]/30 shadow-2xl shadow-black/70 focus-within:border-[#C7A15A]'
-                      : 'bg-white/95 border-[#E5E3DF] shadow-xl focus-within:border-[#B87333]'
-                  }`}
-                >
-                  <div className="relative flex-1 flex items-center">
-                    <Globe className={`absolute left-3.5 h-4 w-4 ${isDark ? 'text-[#C7A15A]' : 'text-[#B87333]'}`} />
-                    <input
-                      suppressHydrationWarning
-                      type="text"
-                      value={searchUrl}
-                      onChange={(e) => setSearchUrl(e.target.value)}
-                      placeholder="Enter a client or prospect domain (e.g. acme.com)"
-                      className={`w-full bg-transparent pl-10 pr-3 py-3 text-xs sm:text-sm focus:outline-none ${
-                        isDark ? 'text-white placeholder-[#B7B7B5]/60' : 'text-[#181818] placeholder-[#5C5C5C]/60'
-                      }`}
-                    />
-                  </div>
-                  <button
-                    suppressHydrationWarning
-                    type="submit"
-                    className="px-6 py-3 rounded-xl luxury-btn-primary text-xs font-bold flex items-center justify-center gap-2 shrink-0 shadow-md"
-                  >
-                    <span>Analyze Domain</span>
-                    <ArrowRight className="w-3.5 h-3.5" />
-                  </button>
-                </div>
-
-                {/* Secondary Action + Trust Micro-Strip */}
-                <div className="flex flex-wrap items-center justify-center gap-4 text-[11px]">
-                  <Link
-                    href="/contact"
-                    className={`font-bold underline underline-offset-4 transition-colors ${
-                      isDark ? 'text-[#C7A15A] hover:text-white' : 'text-[#B87333] hover:text-[#181818]'
-                    }`}
-                  >
-                    Book a Walkthrough →
-                  </Link>
-                  <span className="opacity-30">|</span>
-                  <span className={`flex items-center gap-1 ${isDark ? 'text-[#B7B7B5]/85' : 'text-[#5C5C5C]'}`}>
-                    <CheckCircle2 className="w-3.5 h-3.5 text-[#C7A15A]" /> 9-Section Executive PDF
-                  </span>
-                  <span className={`flex items-center gap-1 ${isDark ? 'text-[#B7B7B5]/85' : 'text-[#5C5C5C]'}`}>
-                    <ShieldCheck className="w-3.5 h-3.5 text-[#B87333]" /> Multi-Client Workspaces
-                  </span>
-                </div>
-              </form>
-
-              {/* Centered Agency Trust Strip */}
-              <div className="pt-6">
-                <p
-                  className={`text-[10px] uppercase tracking-[0.22em] font-mono font-bold mb-3 ${
-                    isDark ? 'text-[#B7B7B5]/60' : 'text-[#5C5C5C]/70'
-                  }`}
-                >
-                  Trusted by high-growth agencies &amp; digital teams
-                </p>
-                <div className="flex flex-wrap items-center justify-center gap-x-6 gap-y-2 opacity-80">
-                  {['Apex Digital Partners', 'Vanguard Growth', 'Northstar Studio', 'Krypton Demand', 'Aura Performance'].map(
-                    (client, idx) => (
-                      <span
-                        key={idx}
-                        className={`text-xs font-bold tracking-wider ${
-                          isDark ? 'text-[#B7B7B5]' : 'text-[#5C5C5C]'
-                        }`}
-                      >
-                        • {client}
-                      </span>
-                    )
-                  )}
-                </div>
-              </div>
-            </ScrollReveal>
-          </div>
-        </section>
+        {/* SECTION 1: LIVING MEMBRANE PROMPT-BOND HERO SECTION */}
+        <TangentHero
+          isDark={isDark}
+          searchUrl={searchUrl}
+          onSearchUrlChange={setSearchUrl}
+          onAuditDomain={(cleanDomain) => {
+            setPendingDomain(cleanDomain);
+            setIsLeadModalOpen(true);
+          }}
+        />
 
 
         {/* SECTION 2: LIVE SCANNED ENGINE STRIP & TICKER */}
