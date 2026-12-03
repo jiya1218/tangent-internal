@@ -52,11 +52,11 @@ export default function AboutPage() {
           </div>
 
           <h1 className={`text-4xl sm:text-6xl font-extrabold tracking-tight ${isDark ? 'text-white' : 'text-[#181818]'}`}>
-            Building the Future of AI Visibility
+            Built for Digital Teams Leading the AI Search Era
           </h1>
 
           <p className={`text-lg sm:text-xl leading-relaxed ${isDark ? 'text-[#B7B7B5]' : 'text-[#5C5C5C]'}`}>
-            TangentCore is a Scalezix Venture entity and a flagship AI visibility & GEO product under{' '}
+            TangentCore is a Scalezix Venture entity and flagship AI visibility &amp; GEO platform under{' '}
             <a
               href="https://scalezix.com"
               target="_blank"
@@ -65,11 +65,11 @@ export default function AboutPage() {
             >
               scalezix.com
             </a>
-            . As search evolves from traditional search engines to AI-powered conversations, businesses face a new challenge: ensuring their brand is recognised, understood, and recommended by AI.
+            . As decision-makers move from traditional search links to AI-powered vendor shortlists, agencies need a concrete way to prove citation gaps, earn bigger retainers, and drive measurable client growth.
           </p>
 
           <p className={`text-sm sm:text-base leading-relaxed ${isDark ? 'text-[#B7B7B5]/80' : 'text-[#5C5C5C]/80'} max-w-3xl mx-auto`}>
-            Tangent was built to solve this challenge. We help organisations monitor, measure, and improve their visibility across AI-powered search platforms, providing the intelligence needed to succeed in an increasingly conversational web.
+            TangentCore empowers digital, SEO, and performance agencies to audit client domains in seconds, deploy automated GEO &amp; schema engineering, and turn AI recommendations into recurring pipeline.
           </p>
         </div>
 
@@ -83,8 +83,8 @@ export default function AboutPage() {
               <h2 className="text-2xl font-bold">Our Mission</h2>
             </div>
             <p className={`text-sm ${isDark ? 'text-[#B7B7B5]' : 'text-[#5C5C5C]'} leading-relaxed`}>
-              <strong>Empower Every Business to Be Discoverable in AI Search.</strong> <br />
-              Our mission is to make AI visibility measurable, actionable, and accessible. We believe every organisation should understand how AI platforms perceive their brand and have the tools to improve their presence through data-driven insights.
+              <strong>Help Every Agency Turn AI Search Into Measurable Client Pipeline.</strong> <br />
+              Our mission is to give agencies the diagnostics, automation, and executive reporting they need to win new accounts, expand revenue, and prove undeniable ROI across AI search.
             </p>
           </div>
 
@@ -96,8 +96,8 @@ export default function AboutPage() {
               <h2 className="text-2xl font-bold">Our Vision</h2>
             </div>
             <p className={`text-sm ${isDark ? 'text-[#B7B7B5]' : 'text-[#5C5C5C]'} leading-relaxed`}>
-              <strong>Defining the Next Generation of Search Intelligence.</strong> <br />
-              The future of search extends beyond rankings and keywords. AI systems are becoming the primary gateway to information. Our vision is to become the leading intelligence platform enabling organisations worldwide to grow across every major AI search ecosystem.
+              <strong>Powering the Operating System for AI-First Agencies.</strong> <br />
+              AI assistants are becoming the front door for brand discovery and software procurement. Our vision is to be the core intelligence platform enabling agencies worldwide to scale high-margin GEO services across every major answer engine.
             </p>
           </div>
         </div>
@@ -134,15 +134,15 @@ export default function AboutPage() {
             ? 'luxury-gradient-card border-[#C7A15A]/40' 
             : 'bg-white border-[#E5E3DF]'
         }`}>
-          <h3 className={`text-3xl font-bold ${isDark ? 'text-white' : 'text-[#181818]'}`}>Ready to See How AI Platforms Perceive Your Brand?</h3>
+          <h3 className={`text-3xl font-bold ${isDark ? 'text-white' : 'text-[#181818]'}`}>Ready to Turn Prospect Audits Into Recurring Agency Retainers?</h3>
           <div className="flex flex-wrap items-center justify-center gap-4 pt-2">
             <Link href="/contact" className="px-8 py-4 rounded-2xl luxury-btn-primary font-bold text-sm shadow-xl hover:scale-105 transition-transform">
-              Book a Demo
+              Book Agency Demo
             </Link>
             <Link href="/tools/brand-auditor" className={`px-8 py-4 rounded-2xl border font-bold text-sm transition-colors ${
               isDark ? 'border-white/20 text-white hover:border-[#C7A15A]' : 'border-[#E5E3DF] text-[#181818] hover:border-[#B87333]'
             }`}>
-              Start Free AI Visibility Audit
+              Run Free Prospect Audit
             </Link>
           </div>
         </div>

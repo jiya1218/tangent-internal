@@ -78,7 +78,7 @@ export function Footer({ isDark = false }: FooterProps) {
           <div className="lg:col-span-4 space-y-5">
             {/* Brand Logo & Venture Badge */}
             <div className="space-y-3">
-              <BrandLogo isDark={isDark} size="lg" subtitle="AI VISIBILITY INTELLIGENCE" />
+              <BrandLogo isDark={true} size="lg" subtitle="AI SEARCH & GROWTH OS" />
               <a
                 href="https://scalezix.com"
                 target="_blank"
@@ -92,7 +92,7 @@ export function Footer({ isDark = false }: FooterProps) {
             </div>
             
             <p className={`text-sm ${isDark ? 'text-[#B7B7B5]' : 'text-[#A0A0A5]'} leading-relaxed max-w-sm`}>
-              Enterprise AI Visibility Intelligence platform by Scalezix Ventures. Tangent is a product under{' '}
+              The AI Search Intelligence &amp; Agency Growth OS by Scalezix Ventures. Built under{' '}
               <a
                 href="https://scalezix.com"
                 target="_blank"
@@ -101,7 +101,7 @@ export function Footer({ isDark = false }: FooterProps) {
               >
                 scalezix.com
               </a>{' '}
-              built for monitoring, analysing, and optimising brand discovery across AI search engines.
+              to help digital teams measure AI visibility, ship citation-ready content, and scale client revenue.
             </p>
 
             {/* Newsletter Inline Subscription Box */}
@@ -223,7 +223,7 @@ export function Footer({ isDark = false }: FooterProps) {
           </div>
           
           <div className="flex items-center gap-2">
-            <span className="text-[#B7B7B5]">Enterprise AI Visibility Intelligence for the Next Generation of Search.</span>
+            <span className="text-[#B7B7B5]">AI Search Visibility, Content Automation &amp; Client Growth OS.</span>
           </div>
         </div>
 

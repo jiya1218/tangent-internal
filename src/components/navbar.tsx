@@ -73,11 +73,11 @@ export function Navbar({
   };
 
   const navLinks = [
-    { label: 'Features', href: '/#capabilities' },
-    { label: 'Tools Hub', href: '/tools' },
-    { label: 'Prices', href: '/pricing' },
-    { label: 'EEAT Analyses', href: '/tools/eeat-analyzer' },
-    { label: 'Blog', href: '/blog' },
+    { label: 'Agency Features', href: '/#capabilities' },
+    { label: 'Lead Tools Hub', href: '/tools' },
+    { label: 'Agency Pricing', href: '/pricing' },
+    { label: 'Case Studies', href: '/case-studies' },
+    { label: 'Partners', href: '/partners' },
   ];
 
   return (
@@ -90,7 +90,7 @@ export function Navbar({
         
         {/* Left: Brand Logo */}
         <div className="flex items-center shrink-0">
-          <BrandLogo isDark={isDark} size="md" subtitle="INTELLIGENT ROUTING ENGINE" />
+          <BrandLogo isDark={isDark} size="md" subtitle="AI SEARCH & AGENCY OS" />
         </div>
 
         {/* Center: Main Navigation Menu Links (Responsive Flex without Absolute Overlap) */}

@@ -52,7 +52,7 @@ export function LeadDeliveryBadge({
           type="button"
           className={`flex items-center gap-3 px-4 py-2.5 rounded-2xl border shadow-2xl transition-all transform hover:scale-105 active:scale-95 ${
             isDark
-              ? 'bg-[#121217]/95 border-[#2A2A38] text-white hover:border-[#C7A15A]/50 shadow-black/80'
+              ? 'bg-[#121217]/95 border-[#2A2A38] text-white hover:border-[#C88339]/50 shadow-black/80'
               : 'bg-white/95 border-slate-200 text-slate-800 hover:border-slate-300 shadow-xl'
           } backdrop-blur-md`}
         >

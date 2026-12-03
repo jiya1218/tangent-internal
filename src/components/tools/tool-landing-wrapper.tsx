@@ -155,7 +155,7 @@ export function ToolLandingWrapper({ toolId, children }: ToolLandingWrapperProps
             className="w-full sm:w-auto px-8 py-3.5 rounded-2xl luxury-btn-primary font-bold text-xs sm:text-sm flex items-center justify-center gap-2 shadow-xl hover:scale-105 transition-all cursor-pointer group"
           >
             <Zap className="w-4 h-4 text-[#111111]" />
-            <span>Launch Free Interactive Audit</span>
+            <span>Run Live Client / Prospect Audit</span>
             <ArrowRight className="w-4 h-4 group-hover:translate-x-1 transition-transform" />
           </button>
 

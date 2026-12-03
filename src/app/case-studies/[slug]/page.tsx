@@ -160,16 +160,16 @@ export default function CaseStudyDetailPage() {
 
         {/* CTA Bottom Banner */}
         <div className="mt-16 text-center space-y-6 p-10 rounded-3xl border border-[#C7A15A]/40 bg-gradient-to-r from-[#121315] via-[#1B1C1F] to-[#121315]">
-          <h2 className="text-3xl font-extrabold text-white">Ready to Become Our Next Success Story?</h2>
+          <h2 className="text-3xl font-extrabold text-white">Ready to Win Your Next Client Account?</h2>
           <p className="text-xs sm:text-sm text-[#B7B7B5] max-w-xl mx-auto">
-            Book a demo or launch your brand AI search audit today to capture #1 citations across ChatGPT, Gemini, Perplexity & Claude.
+            Book an agency demo or launch a live prospect AI visibility audit today to turn ChatGPT, Gemini, Perplexity &amp; Claude recommendations into qualified client leads.
           </p>
           <div className="flex flex-col sm:flex-row items-center justify-center gap-4 pt-2">
             <Link href="/pricing" className="px-8 py-3.5 rounded-2xl luxury-btn-primary font-bold text-xs">
-              View Pricing & Plans
+              View Agency Plans
             </Link>
             <Link href="/dashboard" className="px-8 py-3.5 rounded-2xl luxury-btn-secondary font-bold text-xs">
-              Launch Free AI Audit
+              Run Free Prospect Audit
             </Link>
           </div>
         </div>

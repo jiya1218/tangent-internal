@@ -10,7 +10,8 @@ import {
 } from 'lucide-react';
 import { AiBackground } from '@/components/ui/ai-background';
 import { ScrollProgress } from '@/components/ui/scroll-progress';
-import { Sculpture3D } from '@/components/ui/sculpture-3d';
+import { HeroAmbientCanvas } from '@/components/ui/hero-ambient-canvas';
+import { AgencyPipelineDiagram } from '@/components/ui/agency-pipeline-diagram';
 import { Footer } from '@/components/footer';
 import { ScrollReveal, StaggerContainer, StaggerItem } from '@/components/ui/scroll-reveal';
 
@@ -53,60 +54,60 @@ export default function HomePage() {
       sessionStorage.setItem('pendingSendWhatsapp', leadData.sendWhatsapp ? '1' : '0');
     }
     setIsLeadModalOpen(false);
-    router.push('/dashboard');
+    router.push('/dashboard/aeo');
   };
 
   const industries = [
     {
-      title: 'Enterprise SaaS & Cloud',
-      metrics: '3.8x Citation Rate Lift',
-      description: 'Command brand positioning in AI evaluation responses for B2B software purchasing queries.',
-      features: ['Software comparison matrix displacement', 'Integration & API schema injection', 'SOC2 & compliance entity mapping'],
+      title: 'SEO & Performance Agencies',
+      metrics: '3.8x Average Retainer Expansion',
+      description: 'Add measurable AI Search & GEO intelligence to your core SEO service—expanding account value and elevating monthly client reporting.',
+      features: ['60-second prospect pitch decks for discovery calls', 'Live citation tracking across 6 AI engines', 'Automated JSON-LD & entity gap remediation'],
       icon: Layers,
     },
     {
-      title: 'Global E-Commerce & Retail',
-      metrics: '94.2% AI Recommendation Share',
-      description: 'Ensure direct product recommendations when consumers prompt ChatGPT or Perplexity for purchasing guidance.',
-      features: ['Product schema structured data', 'Category buying guide placement', 'Real-time inventory vector feed'],
+      title: 'Demand & Pipeline Teams',
+      metrics: '4.5x Qualified Inbound Pipeline',
+      description: 'Capture high-intent buyers asking ChatGPT and Perplexity who to shortlist—turning conversational discovery into warm pipeline for every client.',
+      features: ['Commercial prompt & shortlist tracking', 'Competitor displacement content briefs', 'Interactive AI visibility audit lead funnels'],
+      icon: TrendingUp,
+    },
+    {
+      title: 'E-Commerce & D2C Studios',
+      metrics: '94.2% AI Product Citation Share',
+      description: 'Put your clients’ hero products and buying guides at the center of ChatGPT Shopping and Perplexity category answers.',
+      features: ['Product & FAQPage schema automation', 'Agentic commerce & UCP readiness checks', 'Category recommendation share benchmarking'],
       icon: ShoppingCart,
     },
     {
-      title: 'Healthcare & Life Sciences',
-      metrics: '100% Medical Schema Accuracy',
-      description: 'Validate authoritative clinical sources cited by AI engines for medical and bio-tech queries.',
-      features: ['Clinical trial & study citations', 'Medical entity density optimization', 'Regulatory compliant AI briefs'],
-      icon: HeartPulse,
-    },
-    {
-      title: 'Financial Services & Banking',
-      metrics: '4.5x Share of Voice Expansion',
-      description: 'Secure trusted brand citations in AI responses for wealth management, credit, and enterprise fintech searches.',
-      features: ['Financial metric schema validation', 'Risk & compliance vector mapping', 'Executive leadership citations'],
-      icon: Landmark,
+      title: 'PR, Brand & Web Studios',
+      metrics: '100% Executive Client Reporting',
+      description: 'Prove the tangible search impact of every PR sprint, site launch, and editorial push with polished 9-section executive reports.',
+      features: ['E-E-A-T & knowledge graph authority scoring', '1-click executive PDF & stakeholder export', 'Multi-domain portfolio health monitoring'],
+      icon: Building2,
     },
   ];
 
   const faqs = [
     {
-      q: 'What is Generative Engine Optimization (GEO) and how does it differ from traditional SEO?',
-      a: 'Traditional SEO focuses on earning links and keywords to rank on 10 blue links in Google search results. Generative Engine Optimization (GEO) focuses on structuring brand entity knowledge, JSON-LD schemas, and vector content so that Large Language Models (ChatGPT, Gemini, Perplexity, Claude, DeepSeek, Grok) directly cite and recommend your brand when users ask conversational questions.',
+      q: 'How does TangentCore help agencies attract and retain clients?',
+      a: 'Walk into any sales conversation with proof instead of promises. Run a 60-second scan on a prospect domain to show exactly where rivals get recommended in ChatGPT, Gemini, and Perplexity—then package ongoing GEO execution, schema repair, and monthly reporting into a recurring client program.',
     },
     {
-      q: 'Which AI engines does TangentCore scan and audit in real-time?',
-      a: 'TangentCore continuously monitors 6 major generative AI engines: ChatGPT-4o (OpenAI), Google Gemini 1.5 Pro, Perplexity Pro, Claude 3.5 Sonnet (Anthropic), DeepSeek R1, and xAI Grok 2.',
+      q: 'What is Generative Engine Optimization (GEO) and why do clients invest in it?',
+      a: 'Classic SEO competes for ten links on a results page. Today, buyers ask AI assistants directly for recommendations, comparisons, and shortlists. GEO aligns a brand’s structured data, entity authority, and source citations so answer engines cite and recommend them first.',
     },
     {
-      q: 'How quickly can TangentCore improve our brand citation frequency in AI responses?',
-      a: 'Initial AI audit and schema gap detection complete within 2 minutes. Once recommended JSON-LD schema fixes and competitor displacement briefs are implemented, brands typically observe measurable citation frequency increases within 7 to 14 days.',
+      q: 'Which AI engines does TangentCore monitor across client workspaces?',
+      a: 'TangentCore continuously benchmarks 6 leading generative AI platforms: ChatGPT-4o (OpenAI), Google Gemini, Perplexity Pro, Claude Sonnet (Anthropic), DeepSeek R1, and xAI Grok.',
     },
     {
-      q: 'Can TangentCore integrate directly into our CMS or web infrastructure?',
-      a: 'Yes. TangentCore offers direct JSON-LD schema injection scripts, REST API endpoints, and automated webhooks for Vercel, Next.js, WordPress, Webflow, Shopify, and enterprise CMS platforms.',
+      q: 'How quickly can an agency deliver measurable improvements for a client?',
+      a: 'Full 106-signal baseline diagnostics finish in under two minutes. With automated JSON-LD generation, llms.txt configuration, and direct WordPress or Shopify publishing, teams regularly surface measurable citation gains within 7 to 14 days.',
     },
     {
-      q: 'Is there a money-back guarantee for enterprise subscriptions?',
-      a: 'Yes. The Flagship GEO Dominator plan includes a 14-day 100% money-back guarantee and dedicated onboarding support from a senior GEO AI strategist.',
+      q: 'Can we evaluate TangentCore across our team before committing long term?',
+      a: 'Yes. Agency Growth includes a 14-day 100% money-back guarantee so your strategists can audit domains, test workflows, and present client reports risk-free.',
     },
   ];
 
@@ -121,115 +122,130 @@ export default function HomePage() {
       <AiBackground isDark={isDark} />
 
       {/* Navigation Header */}
-      <Navbar ctaText="Audit Your Brand" ctaHref="/dashboard" />
+      <Navbar ctaText="Audit a Domain" ctaHref="/dashboard/aeo" />
 
       {/* Main Content Sections */}
       <main className="flex-1">
 
-        {/* SECTION 1: HERO SECTION (Equal 50/50 Unified Section) */}
-        <section className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-10 sm:pt-14 pb-16 relative z-10">
-          <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-center">
+        {/* SECTION 1: CENTERED EDITORIAL HERO SECTION WITH ANIMATED AMBIENT BACKDROP */}
+        <section className="relative overflow-hidden pt-14 sm:pt-20 pb-20 sm:pb-24">
+          <HeroAmbientCanvas isDark={isDark} />
 
-            {/* Left 50% Content Column (Columns 1-6) */}
-            <ScrollReveal variant="fadeRight" duration={0.8} className="lg:col-span-6 space-y-8 text-left">
-              <div className="space-y-4">
-                <div className={`inline-flex items-center gap-2.5 px-4 py-1.5 rounded-full border text-xs font-bold ${
-                  isDark ? 'bg-[#121315] border-white/10 text-[#C7A15A]' : 'bg-[#F6F5F3] border-[#E5E3DF] text-[#B87333]'
-                } backdrop-blur-md shadow-sm`}>
+          <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10 text-center">
+            <ScrollReveal variant="fadeUp" duration={0.75} className="space-y-6">
+              {/* Centered Eyebrow Pill */}
+              <div className="flex justify-center">
+                <div
+                  className={`inline-flex items-center gap-2 px-4 py-1.5 rounded-full border text-[10px] font-mono font-bold uppercase tracking-[0.2em] ${
+                    isDark
+                      ? 'bg-[#121315]/90 border-[#C7A15A]/30 text-[#C7A15A]'
+                      : 'bg-white/90 border-[#B87333]/30 text-[#B87333]'
+                  } backdrop-blur-md shadow-sm`}
+                >
                   <Sparkles className="w-3.5 h-3.5 text-[#C7A15A] animate-pulse" />
-                  <span className="uppercase tracking-widest text-[10px]">AI Visibility Intelligence Platform</span>
+                  <span>AI Search &amp; Agency Growth OS</span>
                 </div>
-
-                <h1 className={`text-4xl sm:text-6xl lg:text-7xl font-extrabold tracking-tight leading-[1.08] ${
-                  isDark ? 'text-[#F6F6F4]' : 'text-[#181818]'
-                }`}>
-                  Become the Brand{' '}
-                  <span className={isDark ? 'champagne-gradient-text' : 'text-[#B87333]'}>
-                    AI Recommends.
-                  </span>
-                </h1>
-
-                <p className={`text-base sm:text-lg leading-[1.7] ${
-                  isDark ? 'text-[#B7B7B5]' : 'text-[#5C5C5C]'
-                } max-w-xl`}>
-                  TangentCore helps enterprises measure, monitor, and improve how their brand appears across AI-powered search platforms including ChatGPT, Gemini, Claude, Perplexity, Grok, and DeepSeek. Gain actionable insights into AI citations, Generative Engine Optimisation (GEO), structured data, and competitive visibility from a single enterprise platform.
-                </p>
               </div>
 
-              {/* Instant Hero Scan Input & CTAs */}
-              <form onSubmit={handleHeroSearch} className="space-y-4 max-w-xl">
-                <div className="relative">
-                  <Globe className={`absolute left-4 top-4 h-4 w-4 ${isDark ? 'text-[#B7B7B5]' : 'text-[#5C5C5C]'}`} />
-                  <input
-                    suppressHydrationWarning
-                    type="text"
-                    value={searchUrl}
-                    onChange={(e) => setSearchUrl(e.target.value)}
-                    placeholder="Enter your domain (e.g. company.com)"
-                    className={`w-full ${
-                      isDark
-                        ? 'bg-[#121315] border-white/10 text-white placeholder-[#B7B7B5]/60 focus:border-[#C7A15A]'
-                        : 'bg-white border-[#E5E3DF] text-[#181818] placeholder-[#5C5C5C]/60 focus:border-[#B87333]'
-                    } border rounded-2xl pl-11 pr-4 py-3.5 text-xs focus:outline-none transition-all shadow-md`}
-                  />
-                </div>
+              {/* Balanced, Crisp Centered Headline */}
+              <h1
+                className={`text-3xl sm:text-5xl lg:text-[3.35rem] font-extrabold tracking-tight leading-[1.12] max-w-3xl mx-auto ${
+                  isDark ? 'text-[#F6F6F4]' : 'text-[#181818]'
+                }`}
+              >
+                Command AI Answers.
+                <br />
+                <span className={isDark ? 'champagne-gradient-text' : 'bronze-gradient-text'}>
+                  Multiply Client Growth.
+                </span>
+              </h1>
 
-                <div className="flex flex-wrap items-center gap-3">
+              {/* Short, High-Impact 2-Line Subtitle */}
+              <p
+                className={`text-sm sm:text-base leading-relaxed max-w-2xl mx-auto ${
+                  isDark ? 'text-[#B7B7B5]' : 'text-[#5C5C5C]'
+                }`}
+              >
+                Benchmark any domain across 6 frontier AI engines in seconds, deploy citation-ready content and schema, and turn visibility gains into qualified pipeline across every client workspace.
+              </p>
+
+              {/* Centered Unified Command Input Bar */}
+              <form onSubmit={handleHeroSearch} className="max-w-2xl mx-auto pt-2 space-y-4">
+                <div
+                  className={`p-1.5 rounded-2xl border flex flex-col sm:flex-row items-stretch sm:items-center gap-2 backdrop-blur-xl transition-all ${
+                    isDark
+                      ? 'bg-[#121315]/95 border-[#C7A15A]/30 shadow-2xl shadow-black/70 focus-within:border-[#C7A15A]'
+                      : 'bg-white/95 border-[#E5E3DF] shadow-xl focus-within:border-[#B87333]'
+                  }`}
+                >
+                  <div className="relative flex-1 flex items-center">
+                    <Globe className={`absolute left-3.5 h-4 w-4 ${isDark ? 'text-[#C7A15A]' : 'text-[#B87333]'}`} />
+                    <input
+                      suppressHydrationWarning
+                      type="text"
+                      value={searchUrl}
+                      onChange={(e) => setSearchUrl(e.target.value)}
+                      placeholder="Enter a client or prospect domain (e.g. acme.com)"
+                      className={`w-full bg-transparent pl-10 pr-3 py-3 text-xs sm:text-sm focus:outline-none ${
+                        isDark ? 'text-white placeholder-[#B7B7B5]/60' : 'text-[#181818] placeholder-[#5C5C5C]/60'
+                      }`}
+                    />
+                  </div>
                   <button
                     suppressHydrationWarning
                     type="submit"
-                    className="px-6 py-3.5 rounded-2xl luxury-btn-primary text-xs font-bold flex items-center gap-2 shadow-md hover:scale-[1.02] transition-transform"
+                    className="px-6 py-3 rounded-xl luxury-btn-primary text-xs font-bold flex items-center justify-center gap-2 shrink-0 shadow-md"
                   >
-                    <span>Run Free AI Visibility Audit</span>
+                    <span>Analyze Domain</span>
                     <ArrowRight className="w-3.5 h-3.5" />
                   </button>
-                  <Link
-                    href="/contact"
-                    className={`px-6 py-3.5 rounded-2xl border text-xs font-bold ${
-                      isDark ? 'bg-[#121315] border-white/10 text-white hover:border-[#C7A15A]' : 'bg-white border-[#E5E3DF] text-[#181818] hover:border-[#B87333]'
-                    } transition-all`}
-                  >
-                    Book a Demo
-                  </Link>
                 </div>
 
-                <div className={`flex flex-wrap items-center gap-4 text-[11px] ${isDark ? 'text-[#B7B7B5]/80' : 'text-[#5C5C5C]'}`}>
-                  <span className="flex items-center gap-1">
-                    <CheckCircle2 className="w-3.5 h-3.5 text-[#C7A15A]" /> Instant AI Visibility Report
+                {/* Secondary Action + Trust Micro-Strip */}
+                <div className="flex flex-wrap items-center justify-center gap-4 text-[11px]">
+                  <Link
+                    href="/contact"
+                    className={`font-bold underline underline-offset-4 transition-colors ${
+                      isDark ? 'text-[#C7A15A] hover:text-white' : 'text-[#B87333] hover:text-[#181818]'
+                    }`}
+                  >
+                    Book a Walkthrough →
+                  </Link>
+                  <span className="opacity-30">|</span>
+                  <span className={`flex items-center gap-1 ${isDark ? 'text-[#B7B7B5]/85' : 'text-[#5C5C5C]'}`}>
+                    <CheckCircle2 className="w-3.5 h-3.5 text-[#C7A15A]" /> 9-Section Executive PDF
                   </span>
-                  <span className="flex items-center gap-1">
-                    <CheckCircle2 className="w-3.5 h-3.5 text-[#C7A15A]" /> No Credit Card Required
-                  </span>
-                  <span className="flex items-center gap-1">
-                    <ShieldCheck className="w-3.5 h-3.5 text-[#B87333]" /> Enterprise Ready
+                  <span className={`flex items-center gap-1 ${isDark ? 'text-[#B7B7B5]/85' : 'text-[#5C5C5C]'}`}>
+                    <ShieldCheck className="w-3.5 h-3.5 text-[#B87333]" /> Multi-Client Workspaces
                   </span>
                 </div>
               </form>
 
-              {/* Client Logos / Trust Strip */}
-              <div className="pt-4 border-t border-white/10 dark:border-white/10">
-                <p className={`text-[10px] uppercase tracking-widest font-mono font-bold mb-3 ${
-                  isDark ? 'text-[#B7B7B5]/60' : 'text-[#5C5C5C]/70'
-                }`}>
-                  Trusted by innovative teams worldwide
+              {/* Centered Agency Trust Strip */}
+              <div className="pt-6">
+                <p
+                  className={`text-[10px] uppercase tracking-[0.22em] font-mono font-bold mb-3 ${
+                    isDark ? 'text-[#B7B7B5]/60' : 'text-[#5C5C5C]/70'
+                  }`}
+                >
+                  Trusted by high-growth agencies &amp; digital teams
                 </p>
-                <div className="flex flex-wrap items-center gap-6 opacity-80 hover:opacity-100 transition-all">
-                  {['Apex Global', 'Vanguard SaaS', 'Soma Health', 'Krypton Financial', 'Aura Commerce'].map((client, idx) => (
-                    <span key={idx} className={`text-xs font-extrabold tracking-wider ${
-                      isDark ? 'text-[#B7B7B5]' : 'text-[#5C5C5C]'
-                    }`}>
-                      • {client}
-                    </span>
-                  ))}
+                <div className="flex flex-wrap items-center justify-center gap-x-6 gap-y-2 opacity-80">
+                  {['Apex Digital Partners', 'Vanguard Growth', 'Northstar Studio', 'Krypton Demand', 'Aura Performance'].map(
+                    (client, idx) => (
+                      <span
+                        key={idx}
+                        className={`text-xs font-bold tracking-wider ${
+                          isDark ? 'text-[#B7B7B5]' : 'text-[#5C5C5C]'
+                        }`}
+                      >
+                        • {client}
+                      </span>
+                    )
+                  )}
                 </div>
               </div>
             </ScrollReveal>
-
-            {/* Right 50% 3D Sculpture Column (Columns 7-12) */}
-            <ScrollReveal variant="fadeLeft" duration={0.9} delay={0.2} className="lg:col-span-6">
-              <Sculpture3D isDark={isDark} />
-            </ScrollReveal>
-
           </div>
         </section>
 
@@ -250,7 +266,7 @@ export default function HomePage() {
                 <span className={`text-xs font-mono font-bold uppercase tracking-widest ${
                   isDark ? 'text-[#F6F6F4]' : 'text-[#181818]'
                 }`}>
-                  Live Matrix Scanning Active Across 6 AI Engines:
+                  Live Prospect &amp; Client Matrix Scanning Across 6 AI Engines:
                 </span>
               </div>
 
@@ -282,32 +298,32 @@ export default function HomePage() {
             <ScrollReveal variant="fadeUp" className="grid grid-cols-1 lg:grid-cols-12 gap-12 items-center">
               <div className="lg:col-span-5 space-y-6">
                 <span className="text-xs font-mono text-[#B87333] font-bold uppercase tracking-widest">
-                  01 // AI CITATION INTELLIGENCE
+                  01 // LIVE VISIBILITY &amp; PITCH INTELLIGENCE
                 </span>
                 <h2 className={`text-3xl sm:text-5xl font-extrabold tracking-tight ${
                   isDark ? 'text-[#F6F6F4]' : 'text-[#181818]'
                 }`}>
-                  AI Search Citation Intelligence
+                  Win Clients With Live AI Proof
                 </h2>
                 <p className={`text-base leading-[1.7] ${isDark ? 'text-[#B7B7B5]' : 'text-[#5C5C5C]'}`}>
-                  Understand how leading AI platforms reference, rank, and recommend your brand. Compare citation performance across ChatGPT, Gemini, Claude, Perplexity, Grok, and DeepSeek to uncover visibility gaps, benchmark competitors, and strengthen AI discoverability.
+                  Replace static slide decks with live evidence. Scan any prospect domain across 6 answer engines in real time, uncover who ChatGPT and Perplexity recommend today, and turn clear citation gaps into signed growth retainers.
                 </p>
                 <ul className="space-y-3 text-xs font-bold">
                   <li className="flex items-center gap-2">
                     <Check className="w-4 h-4 text-[#C7A15A]" />
-                    <span>Compare AI citations across every major LLM</span>
+                    <span>Turn cold domains into instant discovery-call audits</span>
                   </li>
                   <li className="flex items-center gap-2">
                     <Check className="w-4 h-4 text-[#C7A15A]" />
-                    <span>Track citation sources and answer references</span>
+                    <span>Benchmark brand citations against top 4 market rivals</span>
                   </li>
                   <li className="flex items-center gap-2">
                     <Check className="w-4 h-4 text-[#C7A15A]" />
-                    <span>Benchmark competitor visibility in real time</span>
+                    <span>Capture inbound buyers asking AI who to hire</span>
                   </li>
                   <li className="flex items-center gap-2">
                     <Check className="w-4 h-4 text-[#C7A15A]" />
-                    <span>Identify missing AI visibility opportunities</span>
+                    <span>Export 9-section executive PDFs built for stakeholders</span>
                   </li>
                 </ul>
               </div>
@@ -317,9 +333,9 @@ export default function HomePage() {
                   isDark ? 'bg-[#1B1C1F] border-white/10' : 'bg-white border-[#E5E3DF] shadow-xl'
                 } space-y-4 hover-luxury-lift`}>
                   <div className="flex items-center justify-between pb-4 border-b border-white/10">
-                    <span className="text-xs font-mono text-[#C7A15A] font-bold">AI CITATION OVERVIEW</span>
+                    <span className="text-xs font-mono text-[#C7A15A] font-bold">PROSPECT &amp; CLIENT AI OVERVIEW</span>
                     <span className="px-3 py-1 rounded-full bg-[#C7A15A]/15 text-[#C7A15A] text-[10px] font-mono font-bold uppercase">
-                      LIVE ANALYSIS
+                      CLIENT-READY AUDIT
                     </span>
                   </div>
                   <div className="grid grid-cols-3 gap-3 text-xs font-mono">
@@ -401,32 +417,32 @@ export default function HomePage() {
 
               <div className="lg:col-span-5 space-y-6 lg:order-2">
                 <span className="text-xs font-mono text-[#B87333] font-bold uppercase tracking-widest">
-                  02 // STRUCTURED DATA INTELLIGENCE
+                  02 // SCALABLE AGENCY DELIVERY
                 </span>
                 <h2 className={`text-3xl sm:text-5xl font-extrabold tracking-tight ${
                   isDark ? 'text-[#F6F6F4]' : 'text-[#181818]'
                 }`}>
-                  Structured Data Intelligence
+                  Deliver GEO &amp; Schema Fixes at Agency Scale
                 </h2>
                 <p className={`text-base leading-[1.7] ${isDark ? 'text-[#B7B7B5]' : 'text-[#5C5C5C]'}`}>
-                  Analyse structured data, entity relationships, and schema coverage to help AI platforms better understand your brand. Detect missing schema, validate structured markup, and optimise content for stronger AI visibility across modern answer engines.
+                  Scale client fulfillment without expanding your engineering payroll. Automatically validate JSON-LD schemas, repair broken entity markup, and generate AI-ready structured data across dozens of client domains so every client earns faster AI recommendations and measurable lead flow.
                 </p>
                 <ul className="space-y-3 text-xs font-bold">
                   <li className="flex items-center gap-2">
                     <Check className="w-4 h-4 text-[#C7A15A]" />
-                    <span>Automatic JSON-LD validation</span>
+                    <span>1-click JSON-LD schema validation &amp; auto-repair</span>
                   </li>
                   <li className="flex items-center gap-2">
                     <Check className="w-4 h-4 text-[#C7A15A]" />
-                    <span>Entity relationship detection</span>
+                    <span>Client entity relationship &amp; Knowledge Graph mapping</span>
                   </li>
                   <li className="flex items-center gap-2">
                     <Check className="w-4 h-4 text-[#C7A15A]" />
-                    <span>Missing schema recommendations</span>
+                    <span>Automated llms.txt &amp; AI crawler access audits</span>
                   </li>
                   <li className="flex items-center gap-2">
                     <Check className="w-4 h-4 text-[#C7A15A]" />
-                    <span>AI-ready structured data optimisation</span>
+                    <span>High-margin recurring fulfillment in minutes, not weeks</span>
                   </li>
                 </ul>
               </div>
@@ -443,15 +459,15 @@ export default function HomePage() {
           <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-16">
             <ScrollReveal variant="fadeUp" className="text-center max-w-3xl mx-auto space-y-4">
               <span className="text-xs font-mono text-[#C7A15A] font-bold uppercase tracking-widest">
-                Enterprise AI Platform
+                Full-Stack Growth Operating System
               </span>
               <h2 className={`text-3xl sm:text-5xl font-extrabold tracking-tight ${
                 isDark ? 'text-[#F6F6F4]' : 'text-[#181818]'
               }`}>
-                Built for AI Visibility Leadership
+                Designed for Modern Agency Scale
               </h2>
               <p className={`text-base leading-[1.7] ${isDark ? 'text-[#B7B7B5]' : 'text-[#5C5C5C]'}`}>
-                Enterprise tools to monitor AI citations, analyse competitor visibility, and strengthen brand discoverability across modern answer engines.
+                Unify AI search diagnostics, content creation, digital PR, and client reporting under one workspace—built to drive lead flow and expand account margins.
               </p>
             </ScrollReveal>
 
@@ -459,25 +475,25 @@ export default function HomePage() {
             <div className="grid grid-cols-1 md:grid-cols-3 gap-8">
               {[
                 {
-                  title: 'AI Citation Share of Voice',
-                  desc: 'Track the percentage of AI search responses where your brand is referenced versus top competitors across all major LLMs.',
+                  title: 'Live Prospect Audit Engine',
+                  desc: 'Run 60-second visibility checks during sales calls to show prospects exact competitor citation gaps and convert them fast.',
                   icon: TrendingUp,
-                  metric: '4.2x Avg. Lift',
-                  href: '/tools/citation-sov',
+                  metric: '3.4x Higher Close Rate',
+                  href: '/tools/brand-auditor',
                 },
                 {
-                  title: 'Competitive Visibility Intelligence',
-                  desc: 'Analyse competitor AI visibility patterns and identify actionable opportunities to strengthen your brand positioning.',
+                  title: 'Competitor Displacement Briefs',
+                  desc: 'Pinpoint the exact buyer-intent prompts where competitors rank in ChatGPT & Perplexity—and publish content built to overtake them.',
                   icon: Zap,
-                  metric: 'Real-Time Insights',
+                  metric: '4.2x Client Lead Lift',
                   href: '/tools/prompt-research',
                 },
                 {
-                  title: 'Entity & Schema Coverage',
-                  desc: 'Validate structured data coverage and entity relationships to ensure AI platforms accurately represent your brand.',
+                  title: 'Multi-Client Schema & Share of Voice',
+                  desc: 'Deploy validated JSON-LD schemas and track Share of Voice across every workspace to prove monthly ROI effortlessly.',
                   icon: Cpu,
-                  metric: '100% Schema Coverage',
-                  href: '/tools/brand-auditor',
+                  metric: '10x Faster Delivery',
+                  href: '/tools/citation-sov',
                 },
               ].map((solution, idx) => (
                 <ScrollReveal key={idx} variant="fadeUp" delay={idx * 0.15}>
@@ -514,52 +530,44 @@ export default function HomePage() {
         <section id="architecture" className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-28 sm:py-36">
           <ScrollReveal variant="fadeUp" className="text-center max-w-3xl mx-auto space-y-4 mb-16">
             <span className="text-xs font-mono text-[#B87333] font-bold uppercase tracking-widest">
-              Platform Architecture
+              Agency Revenue Architecture
             </span>
             <h2 className={`text-3xl sm:text-5xl font-extrabold tracking-tight ${
               isDark ? 'text-[#F6F6F4]' : 'text-[#181818]'
             }`}>
-              How TangentCore Works
+              How Agencies Turn AI Search Into Pipeline
             </h2>
             <p className={`text-base leading-[1.7] ${isDark ? 'text-[#B7B7B5]' : 'text-[#5C5C5C]'}`}>
-              TangentCore continuously monitors how AI platforms perceive your brand, analyses citation patterns, and delivers actionable visibility intelligence.
+              TangentCore connects your clients&apos; web infrastructure directly to real-time AI citation diagnostics—giving your agency repeatable lead-gen proof and scalable execution.
             </p>
           </ScrollReveal>
 
           {/* Interactive Flow Diagram */}
-          <div className={`p-8 sm:p-12 rounded-3xl border ${
-            isDark ? 'bg-[#1B1C1F] border-white/10' : 'bg-white border-[#E5E3DF] shadow-2xl'
-          } relative overflow-hidden`}>
-            <div className="grid grid-cols-1 lg:grid-cols-3 gap-8 items-center text-center">
+          <AgencyPipelineDiagram isDark={isDark} />
 
-              {/* Source 1: Enterprise Web Infrastructure */}
-              <div className={`p-6 rounded-2xl border ${isDark ? 'bg-[#121315] border-white/10' : 'bg-[#F6F5F3] border-[#E5E3DF]'} space-y-3`}>
-                <Building2 className="w-8 h-8 text-[#B87333] mx-auto" />
-                <h4 className="text-sm font-bold">Brand Infrastructure</h4>
-                <p className="text-xs text-[#B7B7B5]">JSON-LD Schemas, Meta Tags & Editorial Content</p>
-              </div>
-
-              {/* Center: TangentCore Core Engine */}
-              <div className={`p-8 rounded-3xl border-2 border-[#C7A15A] ${
-                isDark ? 'bg-[#242529] shadow-xl shadow-[#C7A15A]/10' : 'bg-[#FCFCFB] shadow-xl'
-              } space-y-4 relative`}>
-                <div className="w-12 h-12 rounded-2xl bg-[#C7A15A] text-[#111111] flex items-center justify-center mx-auto shadow-md">
-                  <Brain className="w-6 h-6" />
-                </div>
-                <h3 className="text-lg font-extrabold champagne-gradient-text">TangentCore AI Engine</h3>
-                <span className="inline-block px-3 py-1 rounded-full bg-[#B87333]/20 text-[#C7A15A] text-[10px] font-mono font-bold">
-                  AI Visibility Intelligence Pipeline
-                </span>
-              </div>
-
-              {/* Source 3: 6 Generative Search Engines */}
-              <div className={`p-6 rounded-2xl border ${isDark ? 'bg-[#121315] border-white/10' : 'bg-[#F6F5F3] border-[#E5E3DF]'} space-y-3`}>
-                <Bot className="w-8 h-8 text-[#C7A15A] mx-auto" />
-                <h4 className="text-sm font-bold">6 Generative Search Engines</h4>
-                <p className="text-xs text-[#B7B7B5]">ChatGPT, Gemini, Perplexity, Claude, DeepSeek, Grok</p>
-              </div>
-
-            </div>
+          {/* Complete 12-Module Agency Bento Grid */}
+          <div className="mt-12 grid grid-cols-2 md:grid-cols-3 lg:grid-cols-6 gap-3.5">
+            {[
+              { title: 'AEO / GEO Suite', desc: '6-LLM Citations & Fan-Outs', href: '/dashboard/aeo' },
+              { title: 'SEO & Rank Tracker', desc: 'Vitals, Fixes & Keywords', href: '/dashboard/seo' },
+              { title: 'Brand & Competitors', desc: 'Voice & Rivals Matrix', href: '/dashboard/brand' },
+              { title: 'Claude Content Studio', desc: 'Articles + WP/Shopify Push', href: '/dashboard/content' },
+              { title: 'PR Outreach & Links', desc: 'Pitch Automation & Verifier', href: '/dashboard/backlinks' },
+              { title: 'Social, Media & Ads', desc: 'Calendar, Visuals & ROAS', href: '/dashboard/social' },
+            ].map((mod) => (
+              <Link
+                key={mod.href}
+                href={mod.href}
+                className={`p-4 rounded-2xl border transition-all hover:-translate-y-1 ${
+                  isDark
+                    ? 'bg-[#15171C]/90 border-white/10 hover:border-[#C7A15A]/50'
+                    : 'bg-white border-[#E5E3DF] hover:border-[#B87333]/50 shadow-sm'
+                }`}
+              >
+                <div className="text-xs font-extrabold text-[#C7A15A]">{mod.title}</div>
+                <div className={`text-[11px] mt-1 ${isDark ? 'text-[#B7B7B5]' : 'text-[#5C5C5C]'}`}>{mod.desc}</div>
+              </Link>
+            ))}
           </div>
         </section>
 
@@ -571,12 +579,12 @@ export default function HomePage() {
           <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-12">
             <ScrollReveal variant="fadeUp" className="text-center max-w-3xl mx-auto space-y-4">
               <span className="text-xs font-mono text-[#C7A15A] font-bold uppercase tracking-widest">
-                Tailored Industry Solutions
+                Tailored for Every Agency Model
               </span>
               <h2 className={`text-3xl sm:text-5xl font-extrabold tracking-tight ${
                 isDark ? 'text-[#F6F6F4]' : 'text-[#181818]'
               }`}>
-                Built for High-Stakes Verticals
+                Built for Agencies Driving Client Revenue
               </h2>
             </ScrollReveal>
 
@@ -641,15 +649,15 @@ export default function HomePage() {
         <section className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-28 sm:py-36">
           <ScrollReveal variant="fadeUp" className="text-center max-w-3xl mx-auto space-y-4 mb-16">
             <span className="text-xs font-mono text-[#B87333] font-bold uppercase tracking-widest">
-              Enterprise AI Workflow
+              Execution Workflow
             </span>
             <h2 className={`text-3xl sm:text-5xl font-extrabold tracking-tight ${
               isDark ? 'text-[#F6F6F4]' : 'text-[#181818]'
             }`}>
-              Enterprise AI Visibility Workflow
+              From First Audit to Compounding Growth
             </h2>
             <p className={`text-base leading-[1.7] ${isDark ? 'text-[#B7B7B5]' : 'text-[#5C5C5C]'}`}>
-              From continuous AI search monitoring to structured data optimisation and executive reporting, TangentCore provides an end-to-end workflow for improving your brand&apos;s visibility across modern AI search platforms.
+              Use TangentCore as both your front-end sales diagnostic and your automated delivery engine—turning AI search visibility into recurring account revenue.
             </p>
           </ScrollReveal>
 
@@ -657,27 +665,27 @@ export default function HomePage() {
             {[
               {
                 step: '01',
-                title: 'AI Platform Monitoring',
-                desc: 'Continuously monitor how ChatGPT, Gemini, Claude, Perplexity, Grok, and DeepSeek discover, reference, and recommend your brand across relevant prompts and customer journeys.',
-                badge: 'Live Monitoring',
+                title: 'Benchmark Domains in Seconds',
+                desc: 'Run a 106-signal scan on any client or prospect site before your call. Pinpoint exactly where they drop out of ChatGPT, Gemini, Claude, Perplexity, Grok & DeepSeek answers.',
+                badge: 'Lead Discovery',
               },
               {
                 step: '02',
-                title: 'AI Citation Intelligence',
-                desc: 'Analyse citation frequency, competitor mentions, answer quality, and visibility gaps to understand where your brand gains—or loses—AI exposure.',
-                badge: 'AI Analysis',
+                title: 'Surface Competitor Shortlist Gaps',
+                desc: 'Compare visibility side by side against up to 4 rivals and isolate high-intent commercial queries where competitors get cited instead.',
+                badge: 'Sales Proof',
               },
               {
                 step: '03',
-                title: 'Structured Data & Entity Optimisation',
-                desc: 'Validate structured data, strengthen entity relationships, optimise knowledge signals, and improve how AI platforms interpret your website and content.',
-                badge: 'Optimisation Ready',
+                title: 'Automate Technical GEO & Content',
+                desc: 'Ship validated JSON-LD schemas, llms.txt files, AI-ready editorial drafts, and one-click WordPress or Shopify updates in minutes.',
+                badge: 'Rapid Fulfillment',
               },
               {
                 step: '04',
-                title: 'Continuous Performance Intelligence',
-                desc: 'Track AI visibility trends, benchmark competitors, measure citation growth, and generate executive-ready reports that demonstrate long-term business impact.',
-                badge: 'Executive Reporting',
+                title: 'Deliver Executive ROI Reporting',
+                desc: 'Send client-ready 9-section executive PDFs showing citation growth, Share of Voice lifts, and qualified inbound pipeline impact.',
+                badge: 'Client Retention',
               },
             ].map((st, idx) => (
               <ScrollReveal key={idx} variant="fadeUp" delay={idx * 0.1} className="flex gap-6 items-start">
@@ -710,10 +718,10 @@ export default function HomePage() {
           <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
             <div className="grid grid-cols-2 lg:grid-cols-4 gap-8 text-center">
               {[
-                { number: '6', label: 'AI Platforms Monitored' },
-                { number: '100+', label: 'AI Visibility Signals' },
-                { number: '24/7', label: 'Continuous Monitoring' },
-                { number: '99.9%', label: 'Uptime SLA' },
+                { number: '6', label: 'AI Engines Audited' },
+                { number: '106+', label: 'Client Audit Signals' },
+                { number: '12', label: 'Free Agency Lead Tools' },
+                { number: '99.9%', label: 'Agency Platform Uptime' },
               ].map((stat, idx) => (
                 <ScrollReveal key={idx} variant="scaleUp" delay={idx * 0.1} className="space-y-2">
                   <span className="text-4xl sm:text-6xl font-black champagne-gradient-text block">
@@ -735,20 +743,20 @@ export default function HomePage() {
         <section className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-28 sm:py-36 space-y-16">
           <ScrollReveal variant="fadeUp" className="text-center max-w-3xl mx-auto space-y-4">
             <span className="text-xs font-mono text-[#C7A15A] font-bold uppercase tracking-widest">
-              Why TangentCore
+              Why Teams Choose TangentCore
             </span>
             <h2 className={`text-3xl sm:text-5xl font-extrabold tracking-tight ${
               isDark ? 'text-[#F6F6F4]' : 'text-[#181818]'
             }`}>
-              Built for Enterprise AI Visibility
+              Higher Close Rates. Stronger Margins.
             </h2>
             <p className={`text-base leading-[1.7] ${isDark ? 'text-[#B7B7B5]' : 'text-[#5C5C5C]'}`}>
-              Everything your organisation needs to monitor, analyse, optimise, and improve brand visibility across modern AI search and answer engines.
+              Everything your agency needs to win ambitious clients, automate AI visibility execution, and demonstrate clear revenue lift without growing headcount.
             </p>
           </ScrollReveal>
 
           <div className="grid grid-cols-1 lg:grid-cols-2 gap-8">
-            {/* Card 1: AI Visibility Intelligence */}
+            {/* Card 1: Win & Retain Clients */}
             <ScrollReveal variant="fadeUp">
               <div className={`p-8 sm:p-10 rounded-3xl border ${
                 isDark ? 'bg-[#1B1C1F] border-white/10' : 'bg-white border-[#E5E3DF] shadow-xl'
@@ -757,13 +765,13 @@ export default function HomePage() {
                   <BarChart3 className="w-6 h-6" />
                 </div>
                 <div className="space-y-2">
-                  <h3 className="text-xl font-extrabold">Enterprise AI Visibility Intelligence</h3>
+                  <h3 className="text-xl font-extrabold">Built to Win &amp; Retain High-Value Accounts</h3>
                   <p className={`text-sm leading-[1.7] ${isDark ? 'text-[#B7B7B5]' : 'text-[#5C5C5C]'}`}>
-                    Monitor how leading AI platforms discover, reference, and recommend your brand across ChatGPT, Gemini, Claude, Perplexity, Grok, and DeepSeek.
+                    Turn AI search audits into your team&apos;s sharpest sales asset. Show decision-makers how buyers discover vendors inside ChatGPT, Gemini, Claude, Perplexity, Grok, and DeepSeek—and prove progress every month.
                   </p>
                 </div>
                 <div className="pt-4 space-y-2.5 flex-1">
-                  {['Real-time AI visibility monitoring', 'Cross-platform citation intelligence', 'Competitor benchmarking', 'Executive-ready reporting'].map((feat, fIdx) => (
+                  {['Instant prospect pitch & gap audits', 'Cross-LLM Share of Voice benchmarking', 'Client-ready 9-section executive PDFs', 'Clear lead & inbound pipeline attribution'].map((feat, fIdx) => (
                     <div key={fIdx} className="flex items-center gap-2 text-xs font-semibold">
                       <CheckCircle2 className="w-4 h-4 text-[#B87333] shrink-0" />
                       <span>{feat}</span>
@@ -772,13 +780,13 @@ export default function HomePage() {
                 </div>
                 <div className="pt-4 border-t border-white/10">
                   <span className="inline-block px-3 py-1 rounded-full bg-[#B87333]/15 text-[#C7A15A] text-[10px] font-mono font-bold uppercase tracking-wide">
-                    Continuous Intelligence
+                    New Client Acquisition
                   </span>
                 </div>
               </div>
             </ScrollReveal>
 
-            {/* Card 2: Structured Data & Knowledge Optimisation */}
+            {/* Card 2: Scale Agency Margins */}
             <ScrollReveal variant="fadeUp" delay={0.15}>
               <div className={`p-8 sm:p-10 rounded-3xl border ${
                 isDark ? 'bg-[#1B1C1F] border-white/10' : 'bg-white border-[#E5E3DF] shadow-xl'
@@ -787,13 +795,13 @@ export default function HomePage() {
                   <Cpu className="w-6 h-6" />
                 </div>
                 <div className="space-y-2">
-                  <h3 className="text-xl font-extrabold">Structured Data & Knowledge Optimisation</h3>
+                  <h3 className="text-xl font-extrabold">Automated Delivery at Agency Margins</h3>
                   <p className={`text-sm leading-[1.7] ${isDark ? 'text-[#B7B7B5]' : 'text-[#5C5C5C]'}`}>
-                    Strengthen structured data, entity relationships, and knowledge signals to improve how AI platforms interpret, rank, and reference your content.
+                    Deliver technical GEO engineering across multiple client domains in minutes—with automated JSON-LD repair, llms.txt creation, E-E-A-T scoring, and competitor displacement briefs.
                   </p>
                 </div>
                 <div className="pt-4 space-y-2.5 flex-1">
-                  {['JSON-LD validation', 'Entity relationship optimisation', 'Knowledge graph enhancement', 'AI-ready content recommendations'].map((feat, fIdx) => (
+                  {['Automated JSON-LD schema auto-repair', '12 free interactive client audit tools', 'Knowledge graph & entity gap detection', 'Fast multi-domain agency execution'].map((feat, fIdx) => (
                     <div key={fIdx} className="flex items-center gap-2 text-xs font-semibold">
                       <CheckCircle2 className="w-4 h-4 text-[#B87333] shrink-0" />
                       <span>{feat}</span>
@@ -802,7 +810,7 @@ export default function HomePage() {
                 </div>
                 <div className="pt-4 border-t border-white/10">
                   <span className="inline-block px-3 py-1 rounded-full bg-[#B87333]/15 text-[#C7A15A] text-[10px] font-mono font-bold uppercase tracking-wide">
-                    Enterprise Ready
+                    High-Margin Fulfillment
                   </span>
                 </div>
               </div>
@@ -818,43 +826,43 @@ export default function HomePage() {
           <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-16">
             <ScrollReveal variant="fadeUp" className="text-center max-w-3xl mx-auto space-y-4">
               <span className="text-xs font-mono text-[#B87333] font-bold uppercase tracking-widest">
-                Plans & Pricing
+                Agency Plans &amp; Pricing
               </span>
               <h2 className={`text-3xl sm:text-5xl font-extrabold tracking-tight ${
                 isDark ? 'text-[#F6F6F4]' : 'text-[#181818]'
               }`}>
-                Choose the Right Plan for Your Business
+                Scale Your Agency&apos;s AI Growth Revenue
               </h2>
               <p className={`text-base leading-[1.7] ${isDark ? 'text-[#B7B7B5]' : 'text-[#5C5C5C]'}`}>
-                Start with an AI Visibility Audit and scale your monitoring, optimisation, and reporting as your organisation grows.
+                Win one new client engagement and TangentCore pays for itself many times over. Start auditing today and expand smoothly as your client portfolio grows.
               </p>
             </ScrollReveal>
 
             <div className="grid grid-cols-1 lg:grid-cols-3 gap-8">
-              {/* Starter Plan */}
+              {/* Agency Starter Plan */}
               <ScrollReveal variant="fadeUp">
                 <div className={`p-8 rounded-3xl border ${
                   isDark ? 'bg-[#1B1C1F] border-white/10' : 'bg-white border-[#E5E3DF] shadow-lg'
                 } space-y-6 hover-luxury-lift flex flex-col justify-between h-full`}>
                   <div className="space-y-4">
-                    <span className="text-xs font-mono text-[#B7B7B5] font-bold uppercase">Starter</span>
-                    <h3 className="text-2xl font-extrabold">Starter</h3>
+                    <span className="text-xs font-mono text-[#B7B7B5] font-bold uppercase">Boutique &amp; Consultants</span>
+                    <h3 className="text-2xl font-extrabold">Agency Starter</h3>
                     <div className="text-3xl font-black text-[#C7A15A]">$39 <span className="text-xs text-[#B7B7B5] font-normal">/mo</span></div>
                     <ul className="space-y-2.5 text-xs font-medium pt-4 border-t border-white/10">
                       <li className="flex items-center gap-2"><Check className="w-4 h-4 text-[#C7A15A]" /> Monitor 2 AI Search Platforms</li>
-                      <li className="flex items-center gap-2"><Check className="w-4 h-4 text-[#C7A15A]" /> 15 AI Search Prompts</li>
-                      <li className="flex items-center gap-2"><Check className="w-4 h-4 text-[#C7A15A]" /> AI Visibility Dashboard</li>
-                      <li className="flex items-center gap-2"><Check className="w-4 h-4 text-[#C7A15A]" /> JSON-LD Validation</li>
-                      <li className="flex items-center gap-2"><Check className="w-4 h-4 text-[#C7A15A]" /> Monthly AI Visibility Report</li>
+                      <li className="flex items-center gap-2"><Check className="w-4 h-4 text-[#C7A15A]" /> 15 Buyer-Intent Prospect Prompts</li>
+                      <li className="flex items-center gap-2"><Check className="w-4 h-4 text-[#C7A15A]" /> Live Client Visibility Dashboard</li>
+                      <li className="flex items-center gap-2"><Check className="w-4 h-4 text-[#C7A15A]" /> JSON-LD Schema Validation</li>
+                      <li className="flex items-center gap-2"><Check className="w-4 h-4 text-[#C7A15A]" /> Monthly Client Summary Report</li>
                     </ul>
                   </div>
                   <Link href="/pricing" className="w-full py-3.5 rounded-2xl luxury-btn-secondary text-center text-xs font-bold block">
-                    Start Free Audit
+                    Start Prospect Audits
                   </Link>
                 </div>
               </ScrollReveal>
 
-              {/* Professional Plan */}
+              {/* Agency Growth Plan */}
               <ScrollReveal variant="fadeUp" delay={0.15}>
                 <div className={`p-8 rounded-3xl border-2 border-[#C7A15A] ${
                   isDark ? 'bg-[#242529] shadow-2xl shadow-[#C7A15A]/15' : 'bg-white shadow-2xl'
@@ -862,46 +870,46 @@ export default function HomePage() {
                   <div className="absolute top-0 inset-x-0 h-1.5 bg-gradient-to-r from-[#B87333] via-[#C7A15A] to-[#F5E8C7]" />
                   <div className="space-y-4">
                     <span className="text-xs font-mono text-[#C7A15A] font-bold uppercase flex items-center gap-1">
-                      <Star className="w-3.5 h-3.5 fill-[#C7A15A]" /> Most Popular
+                      <Star className="w-3.5 h-3.5 fill-[#C7A15A]" /> Most Popular for Agencies
                     </span>
-                    <h3 className="text-2xl font-extrabold">Professional</h3>
+                    <h3 className="text-2xl font-extrabold">Agency Growth</h3>
                     <div className="text-4xl font-black champagne-gradient-text">$149 <span className="text-xs text-[#B7B7B5] font-normal">/mo</span></div>
                     <ul className="space-y-2.5 text-xs font-medium pt-4 border-t border-white/10">
                       <li className="flex items-center gap-2"><Check className="w-4 h-4 text-[#C7A15A]" /> Monitor All 6 AI Platforms</li>
-                      <li className="flex items-center gap-2"><Check className="w-4 h-4 text-[#C7A15A]" /> 100 AI Search Prompts</li>
-                      <li className="flex items-center gap-2"><Check className="w-4 h-4 text-[#C7A15A]" /> AI Citation Intelligence</li>
-                      <li className="flex items-center gap-2"><Check className="w-4 h-4 text-[#C7A15A]" /> Automated Schema Optimisation</li>
-                      <li className="flex items-center gap-2"><Check className="w-4 h-4 text-[#C7A15A]" /> Competitor Intelligence Reports</li>
-                      <li className="flex items-center gap-2"><Check className="w-4 h-4 text-[#C7A15A]" /> Weekly Visibility Reports</li>
+                      <li className="flex items-center gap-2"><Check className="w-4 h-4 text-[#C7A15A]" /> 100 Client &amp; Prospect Prompts</li>
+                      <li className="flex items-center gap-2"><Check className="w-4 h-4 text-[#C7A15A]" /> Competitor Displacement Pitch Briefs</li>
+                      <li className="flex items-center gap-2"><Check className="w-4 h-4 text-[#C7A15A]" /> Automated JSON-LD Schema Auto-Repair</li>
+                      <li className="flex items-center gap-2"><Check className="w-4 h-4 text-[#C7A15A]" /> Share of Voice (SoV) Client Analytics</li>
+                      <li className="flex items-center gap-2"><Check className="w-4 h-4 text-[#C7A15A]" /> 14-Day 100% Money-Back Guarantee</li>
                     </ul>
                   </div>
                   <Link href="/pricing" className="w-full py-3.5 rounded-2xl luxury-btn-primary text-center text-xs font-bold block shadow-md">
-                    Choose Professional
+                    Launch Agency Growth
                   </Link>
                 </div>
               </ScrollReveal>
 
-              {/* Enterprise Plan */}
+              {/* Agency Scale Plan */}
               <ScrollReveal variant="fadeUp" delay={0.3}>
                 <div className={`p-8 rounded-3xl border ${
                   isDark ? 'bg-[#1B1C1F] border-white/10' : 'bg-white border-[#E5E3DF] shadow-lg'
                 } space-y-6 hover-luxury-lift flex flex-col justify-between h-full`}>
                   <div className="space-y-4">
-                    <span className="text-xs font-mono text-[#B7B7B5] font-bold uppercase">Enterprise</span>
-                    <h3 className="text-2xl font-extrabold">Enterprise</h3>
+                    <span className="text-xs font-mono text-[#B7B7B5] font-bold uppercase">Multi-Client Portfolio</span>
+                    <h3 className="text-2xl font-extrabold">Agency Scale</h3>
                     <div className="text-3xl font-black text-[#C7A15A]">$399 <span className="text-xs text-[#B7B7B5] font-normal">/mo</span></div>
                     <ul className="space-y-2.5 text-xs font-medium pt-4 border-t border-white/10">
-                      <li className="flex items-center gap-2"><Check className="w-4 h-4 text-[#C7A15A]" /> Unlimited Brands</li>
-                      <li className="flex items-center gap-2"><Check className="w-4 h-4 text-[#C7A15A]" /> Unlimited Monitoring</li>
-                      <li className="flex items-center gap-2"><Check className="w-4 h-4 text-[#C7A15A]" /> API Access</li>
-                      <li className="flex items-center gap-2"><Check className="w-4 h-4 text-[#C7A15A]" /> Custom Integrations</li>
-                      <li className="flex items-center gap-2"><Check className="w-4 h-4 text-[#C7A15A]" /> Dedicated Customer Success Manager</li>
-                      <li className="flex items-center gap-2"><Check className="w-4 h-4 text-[#C7A15A]" /> Priority Support</li>
+                      <li className="flex items-center gap-2"><Check className="w-4 h-4 text-[#C7A15A]" /> Multi-Client Domain Portfolio (5+ Brands)</li>
+                      <li className="flex items-center gap-2"><Check className="w-4 h-4 text-[#C7A15A]" /> Unlimited Prospect &amp; Client Prompts</li>
+                      <li className="flex items-center gap-2"><Check className="w-4 h-4 text-[#C7A15A]" /> API Access &amp; Schema Webhooks</li>
+                      <li className="flex items-center gap-2"><Check className="w-4 h-4 text-[#C7A15A]" /> Custom Agency Workflow Integrations</li>
+                      <li className="flex items-center gap-2"><Check className="w-4 h-4 text-[#C7A15A]" /> Dedicated Senior GEO Partner Strategist</li>
+                      <li className="flex items-center gap-2"><Check className="w-4 h-4 text-[#C7A15A]" /> Priority Slack &amp; Onboarding Support</li>
                       <li className="flex items-center gap-2"><Check className="w-4 h-4 text-[#C7A15A]" /> Enterprise SLA</li>
                     </ul>
                   </div>
-                  <Link href="/contact" className="w-full py-3.5 rounded-2xl luxury-btn-secondary text-center text-xs font-bold block">
-                    Contact Sales
+                  <Link href="/pricing" className="w-full py-3.5 rounded-2xl luxury-btn-secondary text-center text-xs font-bold block">
+                    Scale Your Agency
                   </Link>
                 </div>
               </ScrollReveal>
@@ -910,13 +918,13 @@ export default function HomePage() {
             {/* Bottom Note */}
             <ScrollReveal variant="fadeUp" className="text-center max-w-2xl mx-auto space-y-4 pt-4">
               <p className={`text-sm leading-[1.7] ${isDark ? 'text-[#B7B7B5]' : 'text-[#5C5C5C]'}`}>
-                Need custom deployments, higher usage limits, or tailored onboarding? Contact our enterprise team for a personalised solution.
+                Managing 10+ client workspaces or looking for custom volume terms? Connect with our partnerships team for tailored licensing.
               </p>
               <Link
                 href="/contact"
                 className="inline-block px-8 py-3.5 rounded-2xl luxury-btn-secondary text-xs font-bold"
               >
-                Contact Sales
+                Talk to Partnerships
               </Link>
             </ScrollReveal>
           </div>
@@ -927,12 +935,12 @@ export default function HomePage() {
         <section className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 py-28 sm:py-36 space-y-12">
           <ScrollReveal variant="fadeUp" className="text-center space-y-4">
             <span className="text-xs font-mono text-[#C7A15A] font-bold uppercase tracking-widest">
-              Frequently Asked Questions
+              Questions &amp; Answers
             </span>
             <h2 className={`text-3xl sm:text-5xl font-extrabold tracking-tight ${
               isDark ? 'text-[#F6F6F4]' : 'text-[#181818]'
             }`}>
-              AI Visibility Intelligence FAQ
+              Everything Agencies Need to Know
             </h2>
           </ScrollReveal>
 
@@ -971,17 +979,17 @@ export default function HomePage() {
           <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 text-center space-y-8 relative z-10">
             <ScrollReveal variant="fadeUp" className="space-y-4">
               <span className="text-xs font-mono text-[#C7A15A] font-bold uppercase tracking-widest">
-                Get Started Today
+                Turn AI Search Into Retainer Revenue
               </span>
               <h2 className={`text-4xl sm:text-6xl font-extrabold tracking-tight ${
                 isDark ? 'text-[#F6F6F4]' : 'text-[#181818]'
               }`}>
-                Discover How AI Platforms See Your Brand
+                See How AI Engines Rank Any Domain
               </h2>
               <p className={`text-base leading-[1.7] max-w-xl mx-auto ${
                 isDark ? 'text-[#B7B7B5]' : 'text-[#5C5C5C]'
               }`}>
-                Run a free AI visibility audit across ChatGPT, Gemini, Claude, Perplexity, DeepSeek, and Grok in under 2 minutes.
+                Run a free 6-LLM prospect audit across ChatGPT, Gemini, Claude, Perplexity, DeepSeek, and Grok in under 2 minutes—and download a pitch-ready executive report.
               </p>
             </ScrollReveal>
 
@@ -990,14 +998,14 @@ export default function HomePage() {
                 href="/dashboard"
                 className="w-full sm:w-auto px-8 py-4 rounded-2xl luxury-btn-primary text-sm font-bold shadow-xl shadow-[#C7A15A]/30 flex items-center justify-center gap-2"
               >
-                <span>Run Free AI Visibility Audit</span>
+                <span>Run Free Prospect Audit</span>
                 <ArrowRight className="w-4 h-4" />
               </Link>
               <Link
                 href="/pricing"
                 className="w-full sm:w-auto px-8 py-4 rounded-2xl luxury-btn-secondary text-sm font-bold flex items-center justify-center gap-2"
               >
-                <span>View Enterprise Plans</span>
+                <span>View Agency Plans</span>
               </Link>
             </ScrollReveal>
           </div>

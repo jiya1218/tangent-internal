@@ -57,76 +57,74 @@ export function AuditChecklistView({
   return (
     <div className="space-y-6">
       {/* Header Banner */}
-      <div className={`relative overflow-hidden rounded-3xl border p-5 sm:p-7 transition-all ${
-        isDark ? 'bg-[#181818] border-[#2A2A2A] shadow-md' : 'bg-white border-slate-200 shadow-sm'
+      <div className={`relative overflow-hidden rounded-2xl border p-4 sm:p-5 transition-all ${
+        isDark ? 'bg-[#121419] border-white/10 shadow-md' : 'bg-white border-[#E4E5E9] shadow-sm'
       }`}>
-        <div className="flex flex-col lg:flex-row items-start lg:items-center justify-between gap-6">
+        <div className="flex flex-col lg:flex-row items-start lg:items-center justify-between gap-4">
           <div className="space-y-1">
             <div className="flex items-center gap-2">
-              <span className="flex h-2.5 w-2.5 rounded-full bg-emerald-500 animate-pulse" />
-              <span className={`text-xs font-mono font-extrabold uppercase tracking-wider ${
-                isDark ? 'text-emerald-400' : 'text-emerald-700'
-              }`}>
+              <span className="flex h-2 w-2 rounded-full bg-emerald-500 animate-pulse" />
+              <span className="text-[10px] font-mono font-extrabold uppercase tracking-wider text-[#B9732F]">
                 106-Point GEO Audit Matrix
               </span>
             </div>
-            <h3 className={`text-2xl sm:text-3xl font-black tracking-tight ${
-              isDark ? 'text-white' : 'text-slate-900'
+            <h3 className={`text-base sm:text-lg font-extrabold tracking-tight ${
+              isDark ? 'text-white' : 'text-[#181818]'
             }`}>
-              Audit Matrix & Check Inspection
+              Audit Matrix &amp; Check Inspection
             </h3>
-            <p className={`text-xs sm:text-sm font-medium leading-relaxed max-w-2xl ${
-              isDark ? 'text-zinc-300' : 'text-slate-600'
+            <p className={`text-xs font-medium leading-relaxed max-w-2xl ${
+              isDark ? 'text-[#9CA3AF]' : 'text-[#52565E]'
             }`}>
-              Transparent, itemized checks evaluating raw pre-JS crawlability, JSON-LD schemas, LLM entity clarity, and direct answerability.
+              Itemized checks evaluating pre-JS crawlability, JSON-LD schemas, LLM entity clarity, and direct answerability.
             </p>
           </div>
 
           {/* Quick Metrics */}
-          <div className="grid grid-cols-3 gap-2 sm:gap-3 w-full lg:w-auto shrink-0 font-mono text-center">
+          <div className="grid grid-cols-3 gap-2 w-full lg:w-auto shrink-0 font-mono text-center">
             <button
               onClick={() => setStatusFilter(statusFilter === 'pass' ? 'all' : 'pass')}
-              className={`p-3 rounded-2xl border transition-all ${
+              className={`px-3.5 py-2 rounded-xl border transition-all ${
                 statusFilter === 'pass' ? 'ring-2 ring-emerald-500' : ''
               } ${
                 isDark ? 'bg-emerald-500/10 border-emerald-500/30 text-emerald-400' : 'bg-emerald-50 border-emerald-200 text-emerald-800'
               }`}
             >
-              <div className="font-black text-xl sm:text-2xl">{passCount}</div>
-              <div className="text-[11px] font-bold uppercase tracking-wider">Passed</div>
+              <div className="font-extrabold text-base sm:text-lg">{passCount}</div>
+              <div className="text-[10px] font-bold uppercase tracking-wider">Passed</div>
             </button>
 
             <button
               onClick={() => setStatusFilter(statusFilter === 'warn' ? 'all' : 'warn')}
-              className={`p-3 rounded-2xl border transition-all ${
+              className={`px-3.5 py-2 rounded-xl border transition-all ${
                 statusFilter === 'warn' ? 'ring-2 ring-amber-500' : ''
               } ${
                 isDark ? 'bg-amber-500/10 border-amber-500/30 text-amber-400' : 'bg-amber-50 border-amber-200 text-amber-800'
               }`}
             >
-              <div className="font-black text-xl sm:text-2xl">{warnCount}</div>
-              <div className="text-[11px] font-bold uppercase tracking-wider">Warnings</div>
+              <div className="font-extrabold text-base sm:text-lg">{warnCount}</div>
+              <div className="text-[10px] font-bold uppercase tracking-wider">Warnings</div>
             </button>
 
             <button
               onClick={() => setStatusFilter(statusFilter === 'fail' ? 'all' : 'fail')}
-              className={`p-3 rounded-2xl border transition-all ${
+              className={`px-3.5 py-2 rounded-xl border transition-all ${
                 statusFilter === 'fail' ? 'ring-2 ring-rose-500' : ''
               } ${
                 isDark ? 'bg-rose-500/10 border-rose-500/30 text-rose-400' : 'bg-rose-50 border-rose-200 text-rose-800'
               }`}
             >
-              <div className="font-black text-xl sm:text-2xl">{failCount}</div>
-              <div className="text-[11px] font-bold uppercase tracking-wider">Fixes Needed</div>
+              <div className="font-extrabold text-base sm:text-lg">{failCount}</div>
+              <div className="text-[10px] font-bold uppercase tracking-wider">Fixes Needed</div>
             </button>
           </div>
         </div>
 
         {/* Filter bar */}
-        <div className={`mt-6 flex flex-col md:flex-row items-stretch md:items-center justify-between gap-4 border-t pt-4 ${
-          isDark ? 'border-white/10' : 'border-slate-200'
+        <div className={`mt-4 flex flex-col md:flex-row items-stretch md:items-center justify-between gap-3 border-t pt-3 ${
+          isDark ? 'border-white/10' : 'border-[#E4E5E9]'
         }`}>
-          <div className="flex items-center gap-2 overflow-x-auto pb-1 no-scrollbar">
+          <div className="flex flex-wrap items-center gap-1.5">
             {categories.map(cat => {
               const Icon = cat.icon;
               const isSelected = selectedCategory === cat.key;
@@ -134,14 +132,12 @@ export function AuditChecklistView({
                 <button
                   key={cat.key}
                   onClick={() => setSelectedCategory(cat.key)}
-                  className={`inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-xl text-xs font-bold transition-all shrink-0 border ${
+                  className={`inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl text-xs font-bold transition-all border ${
                     isSelected
-                      ? isDark
-                        ? 'bg-white text-black border-white shadow-xs'
-                        : 'bg-slate-900 text-white border-slate-900 shadow-xs'
+                      ? 'bg-[#17181C] text-[#E5A956] border-[#17181C]'
                       : isDark
-                      ? 'bg-[#121315] text-zinc-300 border-white/10 hover:border-white/20'
-                      : 'bg-slate-100 text-slate-700 border-slate-200 hover:bg-slate-200'
+                      ? 'bg-[#0B0C10] text-[#9CA3AF] border-white/10 hover:text-white'
+                      : 'bg-[#F7F7F9] text-[#524C44] border-[#E4E5E9] hover:text-[#181818]'
                   }`}
                 >
                   <Icon className="w-3.5 h-3.5" />
@@ -154,9 +150,9 @@ export function AuditChecklistView({
           <div className="flex items-center gap-2 shrink-0">
             <button
               onClick={() => setStatusFilter(statusFilter === 'fail' ? 'all' : 'fail')}
-              className={`px-3.5 py-1.5 rounded-xl text-xs font-bold transition-all border ${
+              className={`px-3 py-1.5 rounded-xl text-xs font-bold transition-all border ${
                 statusFilter === 'fail'
-                  ? 'bg-rose-600 text-white border-rose-600 shadow-xs'
+                  ? 'bg-rose-600 text-white border-rose-600'
                   : isDark
                   ? 'bg-rose-500/10 text-rose-300 border-rose-500/20 hover:bg-rose-500/20'
                   : 'bg-rose-50 text-rose-800 border-rose-200 hover:bg-rose-100'
@@ -167,11 +163,11 @@ export function AuditChecklistView({
             {statusFilter !== 'all' && (
               <button
                 onClick={() => setStatusFilter('all')}
-                className={`px-3.5 py-1.5 rounded-xl text-xs font-bold border transition-all ${
-                  isDark ? 'bg-white/5 border-white/10 text-zinc-300' : 'bg-slate-100 border-slate-200 text-slate-700'
+                className={`px-3 py-1.5 rounded-xl text-xs font-bold border transition-all ${
+                  isDark ? 'bg-white/5 border-white/10 text-[#9CA3AF]' : 'bg-[#F7F7F9] border-[#E4E5E9] text-[#524C44]'
                 }`}
               >
-                Reset Filter
+                Reset
               </button>
             )}
           </div>
@@ -179,8 +175,8 @@ export function AuditChecklistView({
       </div>
 
       {/* Checks List */}
-      <div className={`rounded-3xl border overflow-hidden transition-all ${
-        isDark ? 'border-[#2A2A2A] bg-[#181818] divide-y divide-white/5' : 'border-slate-200 bg-white divide-y divide-slate-100 shadow-sm'
+      <div className={`rounded-2xl border overflow-hidden transition-all ${
+        isDark ? 'border-white/10 bg-[#121419] divide-y divide-white/5' : 'border-[#E4E5E9] bg-white divide-y divide-[#EFE9DE] shadow-sm'
       }`}>
         {filteredItems.length === 0 ? (
           <div className={`p-12 text-center text-sm font-medium ${isDark ? 'text-zinc-400' : 'text-slate-500'}`}>

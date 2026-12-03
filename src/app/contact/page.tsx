@@ -32,10 +32,10 @@ export default function ContactPage() {
   };
 
   const contacts = [
-    { label: 'Sales Enquiries', email: 'tangentcoreindia@gmail.com', desc: 'Interested in TangentCore for your organisation?' },
-    { label: 'Customer Support', email: 'tangentcoreindia@gmail.com', desc: 'Need help using the platform or dashboard?' },
-    { label: 'Technical Support', email: 'tangentcoreindia@gmail.com', desc: 'Questions about REST API or webhooks?' },
-    { label: 'Enterprise Solutions', email: 'tangentcoreindia@gmail.com', desc: 'Discuss custom enterprise deployments & SSO.' },
+    { label: 'Agency Sales & Demos', email: 'tangentcoreindia@gmail.com', desc: 'Book a live agency walkthrough & prospect audit demo.' },
+    { label: 'Partner Programme', email: 'tangentcoreindia@gmail.com', desc: 'Explore multi-client agency licensing and co-selling.' },
+    { label: 'Technical & API Support', email: 'tangentcoreindia@gmail.com', desc: 'Questions about REST API, webhooks, or schema scripts?' },
+    { label: 'Enterprise Portfolios', email: 'tangentcoreindia@gmail.com', desc: 'Discuss custom high-volume agency deployments & SSO.' },
   ];
 
   return (
@@ -58,11 +58,11 @@ export default function ContactPage() {
           </div>
 
           <h1 className={`text-4xl sm:text-5xl font-extrabold tracking-tight ${isDark ? 'text-white' : 'text-[#181818]'}`}>
-            We'd Love to Hear From You
+            Scale Your Agency With TangentCore
           </h1>
 
           <p className={`text-base sm:text-lg leading-relaxed ${isDark ? 'text-[#B7B7B5]' : 'text-[#5C5C5C]'}`}>
-            Whether you have questions about the platform, pricing, partnerships, enterprise deployments, or technical support, our team is here to help.
+            Looking to add AI Search &amp; GEO services to your agency, book a live walkthrough, or discuss multi-client partner pricing? Our team is ready to help.
           </p>
         </div>
 
@@ -144,13 +144,13 @@ export default function ContactPage() {
                 <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
                   <div className="space-y-1.5">
                     <label className={`block text-xs font-mono font-bold uppercase ${isDark ? 'text-white' : 'text-[#181818]'}`}>
-                      Company Name
+                      Agency / Company Name
                     </label>
                     <input
                       type="text"
                       value={company}
                       onChange={(e) => setCompany(e.target.value)}
-                      placeholder="Acme Corp"
+                      placeholder="Apex Digital Agency"
                       className={`w-full ${
                         isDark ? 'bg-[#1B1C1F] border-white/10 text-white' : 'bg-[#F6F5F3] border-[#E5E3DF] text-[#181818]'
                       } border rounded-2xl px-4 py-3 text-sm focus:outline-none focus:border-[#C7A15A]`}
@@ -165,7 +165,7 @@ export default function ContactPage() {
                       type="text"
                       value={subject}
                       onChange={(e) => setSubject(e.target.value)}
-                      placeholder="Product Demo / Enterprise Inquiry"
+                      placeholder="Agency Demo / Partner Licensing"
                       className={`w-full ${
                         isDark ? 'bg-[#1B1C1F] border-white/10 text-white' : 'bg-[#F6F5F3] border-[#E5E3DF] text-[#181818]'
                       } border rounded-2xl px-4 py-3 text-sm focus:outline-none focus:border-[#C7A15A]`}
@@ -182,7 +182,7 @@ export default function ContactPage() {
                     required
                     value={message}
                     onChange={(e) => setMessage(e.target.value)}
-                    placeholder="Tell us about your team's AI visibility requirements..."
+                    placeholder="Tell us about your agency, number of client accounts, and growth goals..."
                     className={`w-full ${
                       isDark ? 'bg-[#1B1C1F] border-white/10 text-white' : 'bg-[#F6F5F3] border-[#E5E3DF] text-[#181818]'
                     } border rounded-2xl p-4 text-sm focus:outline-none focus:border-[#C7A15A]`}

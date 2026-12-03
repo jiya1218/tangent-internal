@@ -12,7 +12,7 @@ interface SiteCrawlerProps {
 export function SiteCrawlerView({ pageAudit, isDark = true }: SiteCrawlerProps) {
   if (!pageAudit) {
     return (
-      <div className={`p-8 text-center rounded-2xl border ${isDark ? 'bg-slate-900/60 border-slate-800 text-slate-400' : 'bg-white border-slate-200 text-slate-500 shadow-xs'}`}>
+      <div className={`p-6 text-center rounded-2xl border text-xs ${isDark ? 'bg-[#121419] border-white/10 text-[#9CA3AF]' : 'bg-white border-[#E4E5E9] text-[#52565E] shadow-2xs'}`}>
         No crawl data available yet. Run a website scan above to inspect site structure and schemas.
       </div>
     );
@@ -23,26 +23,26 @@ export function SiteCrawlerView({ pageAudit, isDark = true }: SiteCrawlerProps) 
   const totalScanned = pageAudit.totalPagesScanned || (crawledPages.length + 1);
 
   return (
-    <ScrollReveal variant="fadeUp" duration={0.55} className="space-y-6">
-      {/* Foundational GEO Signals Banner (GEO Studio Parity) */}
-      <div className={`p-6 rounded-3xl border ${isDark ? 'bg-[#181818] border-[#2A2A2A]' : 'bg-white border-slate-200 shadow-sm'} space-y-4`}>
-        <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 border-b pb-3 border-slate-200/80 dark:border-[#2A2A2A]">
+    <ScrollReveal variant="fadeUp" duration={0.55} className="space-y-5">
+      {/* Foundational GEO Signals Banner */}
+      <div className={`p-4 sm:p-5 rounded-2xl border ${isDark ? 'bg-[#121419] border-white/10' : 'bg-white border-[#E4E5E9] shadow-sm'} space-y-4`}>
+        <div className={`flex flex-col sm:flex-row sm:items-center justify-between gap-3 border-b pb-3 ${isDark ? 'border-white/10' : 'border-[#E4E5E9]'}`}>
           <div>
-            <span className={`text-[11px] font-black uppercase tracking-wider ${isDark ? 'text-[#D4AF37]' : 'text-blue-600'}`}>
+            <span className="text-[10px] font-mono font-extrabold uppercase tracking-wider text-[#B9732F]">
               Foundational GEO Signals
             </span>
-            <h4 className={`text-base font-extrabold ${isDark ? 'text-white' : 'text-slate-900'}`}>
+            <h4 className={`text-sm sm:text-base font-extrabold ${isDark ? 'text-white' : 'text-[#181818]'}`}>
               Core Technical Infrastructure
             </h4>
           </div>
           <div className="flex items-center gap-2">
-            <span className={`px-3 py-1 rounded-full text-xs font-bold border ${
-              isDark ? 'bg-[#0A0A0A] border-[#2A2A2A] text-zinc-300' : 'bg-slate-100 border-slate-300 text-slate-800'
+            <span className={`px-2.5 py-0.5 rounded-full text-[11px] font-bold border ${
+              isDark ? 'bg-[#0B0C10] border-white/10 text-[#9CA3AF]' : 'bg-[#F7F7F9] border-[#E4E5E9] text-[#524C44]'
             }`}>
               {totalScanned} Pages Scanned
             </span>
             {pageAudit.totalIssuesCount !== undefined && (
-              <span className="px-3 py-1 rounded-full text-xs font-bold bg-amber-500/10 text-amber-500 border border-amber-500/20">
+              <span className="px-2.5 py-0.5 rounded-full text-[11px] font-bold bg-amber-500/10 text-amber-500 border border-amber-500/20">
                 {pageAudit.totalIssuesCount} Issues Detected
               </span>
             )}
@@ -52,8 +52,8 @@ export function SiteCrawlerView({ pageAudit, isDark = true }: SiteCrawlerProps) 
         {/* 4 Foundation Pills */}
         <div className="grid grid-cols-2 sm:grid-cols-4 gap-3 text-xs">
           {/* robots.txt */}
-          <div className={`p-3.5 rounded-2xl border flex items-center justify-between ${
-            isDark ? 'bg-[#0A0A0A] border-[#2A2A2A]' : 'bg-slate-50 border-slate-200'
+          <div className={`p-3 rounded-xl border flex items-center justify-between ${
+            isDark ? 'bg-[#0B0C10] border-white/10' : 'bg-[#F7F7F9] border-[#E4E5E9]'
           }`}>
             <div className="flex items-center gap-2">
               <FileText className={`w-4 h-4 ${isDark ? 'text-zinc-400' : 'text-slate-500'}`} />

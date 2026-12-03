@@ -145,13 +145,13 @@ export default function LoginPage() {
         {/* Header Branding */}
         <div className="text-center mb-8 flex flex-col items-center">
           <div className="mb-4">
-            <BrandLogo isDark={isDark} size="lg" subtitle="INTELLIGENT ROUTING ENGINE" />
+            <BrandLogo isDark={isDark} size="lg" subtitle="AI SEARCH & AGENCY OS" />
           </div>
           <h1 className={`text-3xl sm:text-4xl font-extrabold tracking-tight ${isDark ? 'text-[#F6F6F4]' : 'text-[#181818]'}`}>
-            {isSignUp ? 'Create your Account' : 'Welcome Back'}
+            {isSignUp ? 'Create Your Agency Workspace' : 'Agency Portal Sign In'}
           </h1>
           <p className={`${isDark ? 'text-[#B7B7B5]' : 'text-[#5C5C5C]'} text-sm mt-2 font-normal`}>
-            Analyze, monitor, and dominate AI search citations across ChatGPT, Gemini, Claude & Perplexity.
+            Audit client domains, automate GEO execution, and accelerate growth across ChatGPT, Gemini, Claude &amp; Perplexity.
           </p>
         </div>
 

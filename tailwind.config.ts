@@ -8,16 +8,38 @@ const config: Config = {
   ],
   theme: {
     extend: {
+      fontFamily: {
+        sans: ['var(--font-sans)', 'system-ui', '-apple-system', 'sans-serif'],
+        display: ['var(--font-display)', 'var(--font-sans)', 'system-ui', 'sans-serif'],
+        mono: ['var(--font-mono)', 'ui-monospace', 'SFMono-Regular', 'monospace'],
+      },
       colors: {
         background: "var(--background)",
         foreground: "var(--foreground)",
+        champagne: {
+          100: '#F5E8C7',
+          400: '#D4B26F',
+          500: '#C7A15A',
+          600: '#9B7832',
+        },
+        bronze: {
+          400: '#D08B4B',
+          500: '#B87333',
+          700: '#8A511B',
+        },
+        obsidian: {
+          950: '#08090B',
+          900: '#0E1014',
+          800: '#15171C',
+          700: '#1D2027',
+        },
         brand: {
           50: '#f0f4ff',
           100: '#e0e9fe',
           200: '#bae6fd',
-          500: '#0284c7',
-          600: '#0369a1',
-          700: '#075985',
+          500: '#C7A15A',
+          600: '#B87333',
+          700: '#8A511B',
         }
       },
       keyframes: {

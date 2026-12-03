@@ -82,52 +82,52 @@ export default function PricingPage() {
   const customerReviews = [
     {
       name: 'Marcus Vance',
-      role: 'VP of Digital Growth',
-      company: 'Apex Global SaaS',
+      role: 'Managing Partner',
+      company: 'Apex Digital Partners',
       avatar: 'https://images.unsplash.com/photo-1534528741775-53994a69daeb?auto=format&fit=crop&q=80&w=200',
       rating: 5,
-      metric: '+380% ChatGPT Citations',
-      review: 'TangentCore completely transformed our AI search presence. Within 3 weeks of implementing their schema fixes, our SaaS platform became the #1 recommended solution across ChatGPT software evaluation prompts.',
+      metric: '+14 Accounts Closed',
+      review: 'Running live TangentCore prospect audits on discovery calls completely changed our close rate. Prospects immediately see where competitors beat them in ChatGPT, and we have added 14 new recurring GEO engagements this quarter.',
     },
     {
       name: 'Elena Rostova',
-      role: 'Chief Marketing Officer',
-      company: 'Soma Health',
+      role: 'Founder & Growth Director',
+      company: 'Northstar Studio',
       avatar: 'https://images.unsplash.com/photo-1580489944761-15a19d654956?auto=format&fit=crop&q=80&w=200',
       rating: 5,
-      metric: '4.8x Share of Voice Lift',
-      review: 'The automated JSON-LD schema repair and competitor displacement content briefs gave our team the exact playbook needed to outrank legacy competitors on Perplexity and Gemini.',
+      metric: '4.8x Client Lead Lift',
+      review: 'Our clients care about qualified pipeline above everything else. TangentCore’s automated JSON-LD schema repair and displacement briefs got our top accounts recommended on Perplexity and Gemini within weeks.',
     },
     {
       name: 'David Chen',
-      role: 'Head of SEO & AEO',
-      company: 'Krypton E-Commerce',
+      role: 'VP of Search & AEO',
+      company: 'Krypton Demand Agency',
       avatar: 'https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?auto=format&fit=crop&q=80&w=200',
       rating: 5,
-      metric: '94.2% AI Recommendation Rate',
-      review: 'We tried traditional SEO agencies for months with zero impact on AI search answers. TangentCore solved our entity mapping issues in 48 hours. The ROI on the $149/mo Growth plan is incredible.',
+      metric: '94% Client Retention',
+      review: 'Clients were questioning traditional SEO reports. Switching to TangentCore’s 9-section executive AI visibility reports proved undeniable ROI and let us upsell existing clients into $3,500/mo GEO packages.',
     },
   ];
 
   const faqs = [
     {
       category: 'billing',
-      question: 'What is included in the $149 / month Growth Dominator Plan?',
-      answer: 'The flagship $149/mo plan includes continuous scanning across all 6 major LLM engines (ChatGPT, Google Gemini, Claude, Perplexity, DeepSeek, Grok), up to 100 target prompt keywords, automated JSON-LD schema auto-repair, real-time Share of Voice tracking, and competitor displacement content briefs.',
+      question: 'What is included in the $149 / month Agency Growth Plan?',
+      answer: 'The flagship $149/mo Agency Growth plan includes continuous scanning across all 6 major LLM engines (ChatGPT, Google Gemini, Claude, Perplexity, DeepSeek, Grok), up to 100 buyer-intent prompt keywords, automated JSON-LD schema auto-repair, real-time Share of Voice tracking, and competitor displacement pitch briefs.',
     },
     {
       category: 'billing',
-      question: 'Can I switch or cancel my subscription anytime?',
-      answer: 'Yes! There are no long-term contracts for monthly subscriptions. You can upgrade, downgrade, or cancel your subscription anytime directly from your billing portal with one click.',
+      question: 'Can our agency switch plans or cancel anytime as our client roster changes?',
+      answer: 'Yes! There are no long-term lock-in contracts on monthly agency plans. You can upgrade to Agency Scale as you onboard more client accounts, downgrade, or cancel anytime with one click.',
     },
     {
       category: 'roi',
-      question: 'Is there a money-back guarantee?',
-      answer: 'Yes. We offer an unconditional 14-Day 100% Money-Back Guarantee on all plans. If our GEO audit and schema recommendations do not provide actionable clarity to improve AI citations, we will refund your investment in full.',
+      question: 'Is there a money-back guarantee so our agency can test it on prospect calls?',
+      answer: 'Yes. Every plan includes an unconditional 14-Day 100% Money-Back Guarantee. Run live prospect audits, generate executive PDF reports, and test the platform on sales calls completely risk-free.',
     },
     {
       category: 'llms',
-      question: 'Which LLM search engines are monitored?',
+      question: 'Which AI engines does TangentCore audit for our agency clients?',
       answer: 'We continuously monitor OpenAI ChatGPT-4o, Google Gemini 1.5, Perplexity Pro, Anthropic Claude 3.5, DeepSeek R1, and xAI Grok 2.',
     },
   ];
@@ -170,14 +170,14 @@ export default function PricingPage() {
             }`}
           >
             <Sparkles className="w-3.5 h-3.5 text-[#C7A15A] animate-pulse" />
-            <span>TRANSPARENT ENTERPRISE GEO PLANS</span>
+            <span>TRANSPARENT AGENCY GEO PLANS</span>
           </motion.div>
 
           <motion.h1
             variants={fadeInUpVariants}
             className={`text-4xl sm:text-6xl font-extrabold tracking-tight leading-tight ${isDark ? 'text-[#F6F6F4]' : 'text-[#181818]'}`}
           >
-            Dominate AI Search Citations Across{' '}
+            Scale Client Retainers Across{' '}
             <span className={isDark ? 'champagne-gradient-text' : 'text-[#B87333]'}>
               All Generative Engines
             </span>
@@ -187,7 +187,7 @@ export default function PricingPage() {
             variants={fadeInUpVariants}
             className={`text-base sm:text-lg ${isDark ? 'text-[#B7B7B5]' : 'text-[#5C5C5C]'} leading-relaxed`}
           >
-            Capture brand recommendations, automate JSON-LD schemas, and outrank competitors across ChatGPT, Gemini, Perplexity, Claude, DeepSeek & Grok.
+            Turn prospect audits into recurring client engagements, automate JSON-LD schemas, and drive high-intent pipeline across ChatGPT, Gemini, Perplexity, Claude, DeepSeek &amp; Grok.
           </motion.p>
 
           {/* Billing Cycle Toggle */}
@@ -282,13 +282,13 @@ export default function PricingPage() {
               {/* Header */}
               <div className="space-y-1">
                 <span className={`text-[11px] font-mono font-bold uppercase tracking-wider ${isDark ? 'text-[#B7B7B5]' : 'text-[#5C5C5C]'}`}>
-                  Starter GEO Audit
+                  Boutique &amp; Consultants
                 </span>
                 <h3 className={`text-2xl font-extrabold ${isDark ? 'text-white' : 'text-[#181818]'}`}>
-                  Starter Plan
+                  Agency Starter
                 </h3>
                 <p className={`text-xs ${isDark ? 'text-[#B7B7B5]' : 'text-[#5C5C5C]'} leading-relaxed min-h-[36px]`}>
-                  Essential GEO scanning for startups & single product websites.
+                  Essential prospect audit &amp; GEO scanning toolkit for solo consultants &amp; boutique agencies.
                 </p>
               </div>
 
@@ -364,7 +364,7 @@ export default function PricingPage() {
                 onClick={() => handleOpenCheckout('starter', isAnnual ? '$31' : '$39')}
                 className="w-full py-3.5 rounded-2xl luxury-btn-secondary font-bold text-xs transition-all cursor-pointer"
               >
-                Select Starter Plan ({isAnnual ? '₹31,499/yr' : '₹3,299/mo'})
+                Select Agency Starter ({isAnnual ? '₹31,499/yr' : '₹3,299/mo'})
               </button>
             </div>
           </motion.div>
@@ -386,13 +386,13 @@ export default function PricingPage() {
               <div className="space-y-1">
                 <div className="text-xs font-mono font-extrabold uppercase tracking-wider text-[#C7A15A] flex items-center gap-1.5">
                   <Star className="w-4 h-4 fill-[#C7A15A] text-[#C7A15A]" />
-                  <span>Flagship Most Popular</span>
+                  <span>Most Popular for Agencies</span>
                 </div>
                 <h3 className={`text-2xl font-black ${isDark ? 'text-white' : 'text-[#181818]'}`}>
-                  Growth Dominator
+                  Agency Growth
                 </h3>
                 <p className={`text-xs ${isDark ? 'text-[#B7B7B5]' : 'text-[#5C5C5C]'} leading-relaxed min-h-[36px]`}>
-                  Complete GEO suite for growing brands seeking #1 recommendations on AI search.
+                  Complete 6-LLM growth suite for agencies closing recurring GEO retainers &amp; scaling client pipeline.
                 </p>
               </div>
 
@@ -502,13 +502,13 @@ export default function PricingPage() {
               {/* Header */}
               <div className="space-y-1">
                 <span className={`text-[11px] font-mono font-bold uppercase tracking-wider ${isDark ? 'text-[#B7B7B5]' : 'text-[#5C5C5C]'}`}>
-                  Multi-Brand Enterprise
+                  Multi-Client Agency Portfolio
                 </span>
                 <h3 className={`text-2xl font-extrabold ${isDark ? 'text-white' : 'text-[#181818]'}`}>
-                  Enterprise Scale
+                  Agency Scale
                 </h3>
                 <p className={`text-xs ${isDark ? 'text-[#B7B7B5]' : 'text-[#5C5C5C]'} leading-relaxed min-h-[36px]`}>
-                  Tailored GEO infrastructure for agencies & multi-domain portfolios.
+                  Tailored multi-domain GEO infrastructure for scaling digital agencies &amp; partner networks.
                 </p>
               </div>
 
@@ -586,7 +586,7 @@ export default function PricingPage() {
                 onClick={() => handleOpenCheckout('enterprise', isAnnual ? '$319' : '$399')}
                 className="w-full py-3.5 rounded-2xl luxury-btn-secondary font-bold text-xs transition-all cursor-pointer"
               >
-                Select Enterprise ({isAnnual ? '₹3,19,999/yr' : '₹32,999/mo'})
+                Select Agency Scale ({isAnnual ? '₹3,19,999/yr' : '₹32,999/mo'})
               </button>
             </div>
           </motion.div>
@@ -606,13 +606,13 @@ export default function PricingPage() {
             <div className="text-center max-w-2xl mx-auto space-y-3">
               <div className="inline-flex items-center gap-2 px-3.5 py-1 rounded-full text-xs font-mono font-bold bg-[#B87333]/15 text-[#C7A15A] border border-[#B87333]/30">
                 <Star className="w-3.5 h-3.5 fill-[#C7A15A]" />
-                <span>CUSTOMER PROOF & REVIEWS</span>
+                <span>AGENCY PROOF &amp; RESULTS</span>
               </div>
               <h2 className={`text-3xl sm:text-5xl font-extrabold tracking-tight ${isDark ? 'text-white' : 'text-[#181818]'}`}>
-                Loved by High-Growth AI Pioneers
+                Trusted by High-Growth Agencies
               </h2>
               <p className={`text-xs sm:text-sm ${isDark ? 'text-[#B7B7B5]' : 'text-[#5C5C5C]'}`}>
-                See how marketing leaders and growth executives capture direct recommendations across ChatGPT & Perplexity.
+                See how agency founders and growth directors close more retainers and capture qualified leads across ChatGPT &amp; Perplexity.
               </p>
             </div>
 
@@ -673,13 +673,13 @@ export default function PricingPage() {
             <div className="text-center max-w-2xl mx-auto space-y-3">
               <div className="inline-flex items-center gap-2 px-3.5 py-1 rounded-full text-xs font-mono font-bold bg-[#C7A15A]/15 text-[#C7A15A] border border-[#C7A15A]/30">
                 <Calculator className="w-3.5 h-3.5 text-[#C7A15A]" />
-                <span>INTERACTIVE REVENUE CALCULATOR</span>
+                <span>CLIENT PIPELINE &amp; ROI CALCULATOR</span>
               </div>
               <h2 className={`text-3xl sm:text-4xl font-extrabold tracking-tight ${isDark ? 'text-white' : 'text-[#181818]'}`}>
-                Calculate Your AI Search ROI
+                Prove Your Client&apos;s AI Search ROI
               </h2>
               <p className={`text-xs sm:text-sm ${isDark ? 'text-[#B7B7B5]' : 'text-[#5C5C5C]'}`}>
-                Estimate additional revenue generated when your domain is cited in ChatGPT & Perplexity.
+                Use this pitch estimator on sales calls to project your client&apos;s monthly lead &amp; revenue lift from ChatGPT &amp; Perplexity citations.
               </p>
             </div>
 
@@ -688,7 +688,7 @@ export default function PricingPage() {
               <div className="lg:col-span-6 space-y-6">
                 <div>
                   <div className="flex justify-between text-xs font-mono font-bold mb-2">
-                    <span className={isDark ? 'text-[#B7B7B5]' : 'text-[#5C5C5C]'}>Monthly Domain Traffic</span>
+                    <span className={isDark ? 'text-[#B7B7B5]' : 'text-[#5C5C5C]'}>Client Monthly Website Traffic</span>
                     <span className="text-[#C7A15A] font-extrabold">{monthlyVisits.toLocaleString()} visits</span>
                   </div>
                   <input
@@ -704,7 +704,7 @@ export default function PricingPage() {
 
                 <div>
                   <div className="flex justify-between text-xs font-mono font-bold mb-2">
-                    <span className={isDark ? 'text-[#B7B7B5]' : 'text-[#5C5C5C]'}>Average Order / Deal Value (AOV)</span>
+                    <span className={isDark ? 'text-[#B7B7B5]' : 'text-[#5C5C5C]'}>Average Client Deal / Lead Value</span>
                     <span className="text-[#C7A15A] font-extrabold">${avgOrderValue}</span>
                   </div>
                   <input
@@ -724,7 +724,7 @@ export default function PricingPage() {
                 <div className={`p-6 sm:p-8 rounded-2xl border ${
                   isDark ? 'bg-[#121315] border-white/10' : 'bg-[#F6F5F3] border-[#E5E3DF]'
                 } space-y-6 text-center`}>
-                  <span className="text-xs font-mono text-[#B87333] font-bold uppercase">Estimated Monthly Revenue Lift</span>
+                  <span className="text-xs font-mono text-[#B87333] font-bold uppercase">Projected Client Monthly Revenue Lift</span>
                   <div className="text-4xl sm:text-5xl font-black champagne-gradient-text">
                     +${roiMetrics.monthlyRevenueGain.toLocaleString()}
                   </div>
@@ -753,7 +753,7 @@ export default function PricingPage() {
               <span>Frequently Asked Questions</span>
             </div>
             <h2 className={`text-3xl sm:text-4xl font-extrabold tracking-tight ${isDark ? 'text-white' : 'text-[#181818]'}`}>
-              Got Questions About Our <span className="text-[#C7A15A]">Pricing</span>?
+              Got Questions About Our <span className="text-[#C7A15A]">Agency Plans</span>?
             </h2>
           </div>
 

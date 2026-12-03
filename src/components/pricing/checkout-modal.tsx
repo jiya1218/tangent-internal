@@ -308,7 +308,7 @@ export function CheckoutModal({
                   Activate {plan.name}
                 </h3>
                 <p className={`text-xs ${isDark ? 'text-[#B7B7B5]' : 'text-[#5C5C5C]'}`}>
-                  Instant 6-LLM Citation Audit, Schema Repair & Priority Support.
+                  Instant 6-LLM Prospect &amp; Client Audits, Schema Auto-Repair &amp; Agency Support.
                 </p>
               </div>
 
@@ -411,13 +411,13 @@ export function CheckoutModal({
                       isDark ? 'text-[#B7B7B5]' : 'text-[#4A4A4A]'
                     }`}>
                       <Globe className="w-3 h-3 text-[#C7A15A]" />
-                      <span>Website Domain</span>
+                      <span>Agency or Client Domain</span>
                     </label>
                     <input
                       type="text"
                       value={formData.websiteUrl}
                       onChange={(e) => setFormData({ ...formData, websiteUrl: e.target.value })}
-                      placeholder="e.g. yourbrand.com"
+                      placeholder="e.g. youragency.com"
                       className={`w-full text-xs px-3.5 py-2.5 rounded-xl border ${
                         isDark 
                           ? 'bg-[#1B1C1F] border-white/10 text-white placeholder-[#85858A] focus:border-[#C7A15A]' 

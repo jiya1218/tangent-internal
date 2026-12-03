@@ -104,43 +104,41 @@ export function ActionQueueView({ actions: initialActions = [], domain, onOpenSd
   return (
     <div className="space-y-6">
       {/* Top Banner: Autonomous Execution Stats */}
-      <div className={`relative overflow-hidden rounded-3xl border p-5 sm:p-7 transition-all ${
+      <div className={`relative overflow-hidden rounded-2xl border p-4 sm:p-5 transition-all ${
         isDark
-          ? 'bg-[#181818] border-[#2A2A2A] shadow-md'
-          : 'bg-white border-slate-200 shadow-sm'
+          ? 'bg-[#121419] border-white/10 shadow-md'
+          : 'bg-white border-[#E4E5E9] shadow-sm'
       }`}>
-        <div className="flex flex-col lg:flex-row items-start lg:items-center justify-between gap-6">
-          <div className="space-y-1.5 max-w-2xl">
+        <div className="flex flex-col lg:flex-row items-start lg:items-center justify-between gap-4">
+          <div className="space-y-1 max-w-2xl">
             <div className="flex items-center gap-2">
-              <span className="flex h-2.5 w-2.5 rounded-full bg-emerald-500 animate-pulse" />
-              <span className={`text-xs font-mono font-extrabold uppercase tracking-wider ${
-                isDark ? 'text-emerald-400' : 'text-emerald-700'
-              }`}>
+              <span className="flex h-2 w-2 rounded-full bg-emerald-500 animate-pulse" />
+              <span className="text-[10px] font-mono font-extrabold uppercase tracking-wider text-[#B9732F]">
                 Autonomous GEO Fix Executor
               </span>
             </div>
-            <h3 className={`text-2xl sm:text-3xl font-black tracking-tight ${
-              isDark ? 'text-white' : 'text-slate-900'
+            <h3 className={`text-base sm:text-lg font-extrabold tracking-tight ${
+              isDark ? 'text-white' : 'text-[#181818]'
             }`}>
               Deployable Action Queue
             </h3>
-            <p className={`text-xs sm:text-sm font-medium leading-relaxed ${
-              isDark ? 'text-zinc-300' : 'text-slate-600'
+            <p className={`text-xs font-medium leading-relaxed ${
+              isDark ? 'text-[#9CA3AF]' : 'text-[#52565E]'
             }`}>
-              Don't just read an audit report. Deploy verified JSON-LD schema, meta optimization, and answerability markup directly to your website with 1-click execution or instant rollback.
+              Deploy verified JSON-LD schema, meta optimization, and answerability markup directly to your website with 1-click execution or instant rollback.
             </p>
           </div>
 
-          <div className="flex flex-wrap sm:flex-nowrap items-center gap-3 w-full lg:w-auto justify-between lg:justify-end shrink-0">
-            <div className={`rounded-2xl border px-4 py-2.5 flex-1 sm:flex-none text-left sm:text-right ${
-              isDark ? 'bg-[#121315] border-white/10' : 'bg-slate-50 border-slate-200'
+          <div className="flex flex-wrap sm:flex-nowrap items-center gap-2.5 w-full lg:w-auto justify-between lg:justify-end shrink-0">
+            <div className={`rounded-xl border px-3.5 py-2 flex-1 sm:flex-none text-left sm:text-right ${
+              isDark ? 'bg-[#0B0C10] border-white/10' : 'bg-[#F7F7F9] border-[#E4E5E9]'
             }`}>
-              <div className={`text-[11px] font-bold uppercase tracking-wider ${
-                isDark ? 'text-zinc-400' : 'text-slate-500'
+              <div className={`text-[10px] font-mono font-bold uppercase tracking-wider ${
+                isDark ? 'text-[#9CA3AF]' : 'text-[#52565E]'
               }`}>
                 Potential Boost
               </div>
-              <div className="text-xl sm:text-2xl font-black text-emerald-500 font-mono">
+              <div className="text-base sm:text-lg font-extrabold text-emerald-500 font-mono">
                 +{totalImpact.toFixed(1)} pts
               </div>
             </div>
@@ -148,76 +146,74 @@ export function ActionQueueView({ actions: initialActions = [], domain, onOpenSd
             {onOpenSdkModal && (
               <button
                 onClick={onOpenSdkModal}
-                className="inline-flex items-center justify-center gap-2 px-5 py-3.5 rounded-2xl bg-emerald-600 hover:bg-emerald-500 text-white font-extrabold text-xs tracking-wider uppercase transition-all shadow-md active:scale-95 shrink-0"
+                className="inline-flex items-center justify-center gap-1.5 px-4 py-2.5 rounded-xl luxury-btn-primary text-xs font-bold shrink-0"
               >
-                <Code className="w-4 h-4" /> Install 1-Line SDK
+                <Code className="w-3.5 h-3.5" /> Install 1-Line SDK
               </button>
             )}
           </div>
         </div>
 
         {/* Filter Navigation */}
-        <div className={`mt-6 flex items-center gap-2 overflow-x-auto pb-1 pt-4 border-t no-scrollbar ${
-          isDark ? 'border-white/10' : 'border-slate-200'
+        <div className={`mt-4 flex flex-wrap items-center gap-1.5 pt-3 border-t ${
+          isDark ? 'border-white/10' : 'border-[#E4E5E9]'
         }`}>
           <button
             onClick={() => setActiveFilter('all')}
-            className={`px-3.5 py-1.5 rounded-xl text-xs font-bold transition-all shrink-0 border ${
+            className={`px-3 py-1.5 rounded-xl text-xs font-bold transition-all border ${
               activeFilter === 'all'
-                ? isDark
-                  ? 'bg-white text-black border-white'
-                  : 'bg-slate-900 text-white border-slate-900 shadow-xs'
+                ? 'bg-[#17181C] text-[#E5A956] border-[#17181C]'
                 : isDark
-                ? 'bg-[#121315] text-zinc-300 border-white/10 hover:border-white/20'
-                : 'bg-slate-100 text-slate-700 border-slate-200 hover:bg-slate-200'
+                ? 'bg-[#0B0C10] text-[#9CA3AF] border-white/10 hover:text-white'
+                : 'bg-[#F7F7F9] text-[#524C44] border-[#E4E5E9] hover:text-[#181818]'
             }`}
           >
             All Actions ({actions.length})
           </button>
           <button
             onClick={() => setActiveFilter('critical')}
-            className={`px-3.5 py-1.5 rounded-xl text-xs font-bold transition-all shrink-0 border ${
+            className={`px-3 py-1.5 rounded-xl text-xs font-bold transition-all border ${
               activeFilter === 'critical'
-                ? 'bg-rose-600 text-white border-rose-600 shadow-xs'
+                ? 'bg-rose-600 text-white border-rose-600'
                 : isDark
                 ? 'bg-rose-500/10 text-rose-300 border-rose-500/20 hover:bg-rose-500/20'
-                : 'bg-rose-50 text-rose-800 border-rose-200 hover:bg-rose-100'
+                : 'bg-rose-50 text-rose-700 border-rose-200 hover:bg-rose-100'
             }`}
           >
-            Critical Issues ({actions.filter(a => a.severity === 'critical').length})
+            Critical ({actions.filter(a => a.severity === 'critical').length})
           </button>
           <button
             onClick={() => setActiveFilter('schema')}
-            className={`px-3.5 py-1.5 rounded-xl text-xs font-bold transition-all shrink-0 border ${
+            className={`px-3 py-1.5 rounded-xl text-xs font-bold transition-all border ${
               activeFilter === 'schema'
-                ? 'bg-emerald-600 text-white border-emerald-600 shadow-xs'
+                ? 'bg-emerald-600 text-white border-emerald-600'
                 : isDark
                 ? 'bg-emerald-500/10 text-emerald-300 border-emerald-500/20 hover:bg-emerald-500/20'
-                : 'bg-emerald-50 text-emerald-800 border-emerald-200 hover:bg-emerald-100'
+                : 'bg-emerald-50 text-emerald-700 border-emerald-200 hover:bg-emerald-100'
             }`}
           >
             Structured Data ({actions.filter(a => a.category === 'schema').length})
           </button>
           <button
             onClick={() => setActiveFilter('metadata')}
-            className={`px-3.5 py-1.5 rounded-xl text-xs font-bold transition-all shrink-0 border ${
+            className={`px-3 py-1.5 rounded-xl text-xs font-bold transition-all border ${
               activeFilter === 'metadata'
-                ? 'bg-sky-600 text-white border-sky-600 shadow-xs'
+                ? 'bg-[#B87333] text-white border-[#B87333]'
                 : isDark
-                ? 'bg-sky-500/10 text-sky-300 border-sky-500/20 hover:bg-sky-500/20'
-                : 'bg-sky-50 text-sky-800 border-sky-200 hover:bg-sky-100'
+                ? 'bg-[#C7A15A]/10 text-[#E5A956] border-[#C88339]/20 hover:bg-[#C7A15A]/20'
+                : 'bg-[#F7F7F9] text-[#8A511B] border-[#E4E5E9] hover:bg-[#F3EBDC]'
             }`}
           >
             Metadata ({actions.filter(a => a.category === 'metadata').length})
           </button>
           <button
             onClick={() => setActiveFilter('deployed')}
-            className={`px-3.5 py-1.5 rounded-xl text-xs font-bold transition-all shrink-0 border ${
+            className={`px-3 py-1.5 rounded-xl text-xs font-bold transition-all border ${
               activeFilter === 'deployed'
-                ? 'bg-purple-600 text-white border-purple-600 shadow-xs'
+                ? 'bg-[#B87333] text-white border-[#B87333]'
                 : isDark
-                ? 'bg-purple-500/10 text-purple-300 border-purple-500/20 hover:bg-purple-500/20'
-                : 'bg-purple-50 text-purple-800 border-purple-200 hover:bg-purple-100'
+                ? 'bg-white/5 text-[#9CA3AF] border-white/10 hover:text-white'
+                : 'bg-[#F7F7F9] text-[#524C44] border-[#E4E5E9]'
             }`}
           >
             Active Deployed ({deployedCount})
@@ -228,14 +224,14 @@ export function ActionQueueView({ actions: initialActions = [], domain, onOpenSd
       {/* Action Cards Grid */}
       <div className="space-y-4">
         {filteredActions.length === 0 ? (
-          <div className={`rounded-3xl border p-12 text-center ${
-            isDark ? 'bg-[#181818] border-[#2A2A2A]' : 'bg-white border-slate-200 shadow-sm'
+          <div className={`rounded-2xl border p-8 text-center ${
+            isDark ? 'bg-[#121419] border-white/10' : 'bg-white border-[#E4E5E9] shadow-sm'
           }`}>
-            <CheckCircle2 className="w-12 h-12 text-emerald-500 mx-auto mb-3" />
-            <h4 className={`text-xl font-bold ${isDark ? 'text-white' : 'text-slate-900'}`}>
+            <CheckCircle2 className="w-8 h-8 text-emerald-500 mx-auto mb-2" />
+            <h4 className={`text-sm font-extrabold ${isDark ? 'text-white' : 'text-[#181818]'}`}>
               No actions match this filter
             </h4>
-            <p className={`text-xs mt-1 font-medium ${isDark ? 'text-zinc-400' : 'text-slate-500'}`}>
+            <p className={`text-xs mt-1 font-medium ${isDark ? 'text-[#9CA3AF]' : 'text-[#52565E]'}`}>
               All issues in this category are resolved or up to date.
             </p>
           </div>

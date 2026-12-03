@@ -16,7 +16,7 @@ export function GapAnalysisTable({ gaps = [], isDark = true }: GapProps) {
 
   if (!gaps || gaps.length === 0) {
     return (
-      <div className={`p-8 text-center rounded-2xl border ${isDark ? 'bg-slate-900/60 border-slate-800 text-slate-400' : 'bg-white border-slate-200 text-slate-500 shadow-sm'}`}>
+      <div className={`p-6 text-center rounded-2xl border text-xs ${isDark ? 'bg-[#121419] border-white/10 text-[#9CA3AF]' : 'bg-white border-[#E4E5E9] text-[#52565E] shadow-sm'}`}>
         No content gaps detected. Your domain is well cited across tested prompt categories!
       </div>
     );
@@ -29,58 +29,58 @@ export function GapAnalysisTable({ gaps = [], isDark = true }: GapProps) {
   };
 
   return (
-    <ScrollReveal variant="fadeUp" duration={0.55} className={`p-6 sm:p-8 rounded-3xl border ${
-      isDark ? 'bg-[#181818] border-[#2A2A2A]' : 'bg-white border-slate-200/90 shadow-xl shadow-slate-900/5'
+    <ScrollReveal variant="fadeUp" duration={0.55} className={`p-4 sm:p-5 rounded-2xl border ${
+      isDark ? 'bg-[#121419] border-white/10' : 'bg-white border-[#E4E5E9] shadow-sm'
     } backdrop-blur-2xl relative`}>
-      <div className="flex items-center justify-between mb-6">
+      <div className="flex items-center justify-between mb-4">
         <div>
-          <h3 className={`text-lg font-extrabold ${isDark ? 'text-white' : 'text-slate-900'} flex items-center gap-2`}>
-            <Target className={`w-5 h-5 ${isDark ? 'text-[#D4AF37]' : 'text-amber-500'}`} /> Gap Detection & GEO Content Briefs
+          <h3 className={`text-sm sm:text-base font-extrabold ${isDark ? 'text-white' : 'text-[#181818]'} flex items-center gap-2`}>
+            <Target className="w-4 h-4 text-[#B9732F]" /> Gap Detection &amp; GEO Content Briefs
           </h3>
-          <p className={`text-xs ${isDark ? 'text-[#CFCFCF]' : 'text-slate-600'} mt-1 font-medium`}>
+          <p className={`text-xs ${isDark ? 'text-[#9CA3AF]' : 'text-[#52565E]'} mt-0.5 font-medium`}>
             Queries where competitors are cited in AI answers but your brand is missing
           </p>
         </div>
-        <span className={`px-3 py-1 rounded-full text-xs font-bold ${
-          isDark ? 'bg-[#121212] border border-[#D4AF37]/30 text-[#D4AF37]' : 'bg-amber-500/10 border border-amber-500/30 text-amber-600'
+        <span className={`px-2.5 py-0.5 rounded-full text-[11px] font-bold border ${
+          isDark ? 'bg-[#C7A15A]/15 border-[#C88339]/30 text-[#E5A956]' : 'bg-[#F7F7F9] border-[#E4E5E9] text-[#8A511B]'
         }`}>
           {gaps.length} Opportunities
         </span>
       </div>
 
-      <div className="space-y-4">
+      <div className="space-y-3">
         {gaps.map((gap) => {
           const compUrl = gap.competitorDomain.startsWith('http') ? gap.competitorDomain : `https://${gap.competitorDomain}`;
           return (
             <div
               key={gap.id}
-              className={`p-5 rounded-2xl border transition-all flex flex-col md:flex-row md:items-center justify-between gap-4 ${
-                isDark ? 'bg-[#0A0A0A] border-[#2A2A2A] hover-luxury-lift' : 'bg-amber-50/30 border-amber-200/80 hover:border-amber-300 shadow-2xs'
+              className={`p-4 rounded-xl border transition-all flex flex-col md:flex-row md:items-center justify-between gap-3 ${
+                isDark ? 'bg-[#0B0C10] border-white/10 hover:border-[#C88339]/40' : 'bg-[#F7F7F9] border-[#E4E5E9] hover:border-[#B87333]/40'
               }`}
             >
-              <div className="space-y-2 flex-1">
+              <div className="space-y-1.5 flex-1">
                 <div className="flex items-center gap-2">
-                  <span className={`px-2.5 py-0.5 rounded-full text-[10px] font-extrabold uppercase ${
-                    isDark ? 'bg-[#D4AF37]/10 text-[#D4AF37] border border-[#D4AF37]/30' : 'bg-amber-500/10 text-amber-600 border border-amber-500/20'
+                  <span className={`px-2 py-0.5 rounded-full text-[10px] font-bold uppercase border ${
+                    isDark ? 'bg-[#E5A956]/15 text-[#C88339] border-[#C88339]/30' : 'bg-[#F7F7F9] text-[#8A511B] border-[#E4E5E9]'
                   }`}>
-                    Opportunity Score: {gap.opportunityScore}/100
+                    Opportunity: {gap.opportunityScore}/100
                   </span>
-                  <span className={`text-xs font-medium ${isDark ? 'text-[#9E9E9E]' : 'text-slate-600'}`}>Category: {gap.category}</span>
+                  <span className={`text-[11px] font-medium ${isDark ? 'text-[#9CA3AF]' : 'text-[#52565E]'}`}>Category: {gap.category}</span>
                 </div>
-                <h4 className={`text-sm font-bold ${isDark ? 'text-white' : 'text-slate-900'}`}>
+                <h4 className={`text-xs sm:text-sm font-bold ${isDark ? 'text-white' : 'text-[#181818]'}`}>
                   &quot;{gap.missingPrompt}&quot;
                 </h4>
-                <p className={`text-xs ${isDark ? 'text-[#CFCFCF]' : 'text-slate-600'} flex items-center gap-1.5`}>
+                <p className={`text-xs ${isDark ? 'text-[#9CA3AF]' : 'text-[#52565E]'} flex items-center gap-1.5`}>
                   <span>Competitor cited:</span>
                   <a
                     href={compUrl}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className={`font-extrabold ${isDark ? 'text-[#D4AF37] hover:text-[#F5D76E]' : 'text-amber-500 hover:text-amber-400'} hover:underline flex items-center gap-1`}
+                    className="font-bold text-[#B9732F] hover:text-[#E5A956] hover:underline flex items-center gap-1"
                     title={`Open ${gap.competitorDomain} in new tab`}
                   >
                     <span>{gap.competitorDomain}</span>
-                    <ExternalLink className={`w-3 h-3 ${isDark ? 'text-[#D4AF37]' : 'text-amber-500'}`} />
+                    <ExternalLink className="w-3 h-3" />
                   </a>
                 </p>
               </div>

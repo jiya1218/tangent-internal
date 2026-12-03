@@ -166,17 +166,17 @@ export default function ToolsHubPage() {
             isDark ? 'bg-[#121315] border-white/10 text-[#C7A15A]' : 'bg-[#F6F5F3] border-[#E5E3DF] text-[#B87333]'
           } shadow-sm`}>
             <Sparkles className="w-3.5 h-3.5 text-[#C7A15A] animate-pulse" />
-            <span className="uppercase tracking-wider">Free AI Search & Brand Optimization Suite (12 Micro-Tools)</span>
+            <span className="uppercase tracking-wider">12 Free Agency Audit &amp; Lead-Gen Utilities</span>
           </div>
 
           <h1 className={`text-4xl sm:text-5xl lg:text-6xl font-extrabold tracking-tight ${
             isDark ? 'text-[#F6F6F4]' : 'text-[#181818]'
           }`}>
-            Instant, Real-Data AI Micro-Tools
+            Agency Prospect &amp; Client Audit Tools
           </h1>
 
           <p className={`text-base sm:text-lg leading-relaxed ${isDark ? 'text-[#B7B7B5]' : 'text-[#5C5C5C]'}`}>
-            Explore our suite of 12 free intelligence utilities. Click any tool to view its dedicated landing page, complete capabilities guide, and live interactive studio.
+            Run live AI visibility audits on discovery calls, diagnose prospect schema gaps, and generate client-ready deliverables in seconds with our suite of 12 free agency tools.
           </p>
         </div>
 

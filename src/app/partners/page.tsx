@@ -15,22 +15,22 @@ export default function PartnersPage() {
   const { isDark } = useTheme();
 
   const benefits = [
-    'Early access to new features', 'Dedicated partner support', 'Technical enablement', 'Co-marketing opportunities',
-    'Sales collaboration', 'Product training', 'Partner resources', 'Business growth opportunities'
+    'Agency pitch & sales decks', 'Multi-client volume licensing', 'Dedicated partner strategist', 'Co-branded lead generation',
+    'Sales call co-selling support', 'Team GEO certification', '12 free lead-magnet micro-tools', 'Recurring revenue share'
   ];
 
   const programmes = [
-    { title: 'Agency Partners', desc: 'Help clients improve AI visibility through TangentCore\'s enterprise platform while expanding your agency service offerings.' },
-    { title: 'Technology Partners', desc: 'Integrate your products and services with TangentCore to deliver a seamless customer experience.' },
-    { title: 'Consulting Partners', desc: 'Support organisations with AI search strategies, implementation, and GEO optimisation using TangentCore.' },
-    { title: 'Referral Partners', desc: 'Recommend TangentCore to your network and earn rewards for successful client referrals.' },
+    { title: 'SEO & Growth Agency Partners', desc: 'Package TangentCore into high-margin monthly GEO retainers—win new clients with live 6-LLM audits and deliver measurable lead growth.' },
+    { title: 'Demand & Pipeline Agencies', desc: 'Capture high-intent buyers researching solutions on ChatGPT & Perplexity and convert AI recommendations into qualified client pipeline.' },
+    { title: 'Consulting & Advisory Partners', desc: 'Equip your strategists with executive AI visibility scorecards, competitor displacement playbooks, and E-E-A-T authority audits.' },
+    { title: 'Technology & Referral Partners', desc: 'Integrate TangentCore REST APIs or refer agencies and digital teams in your network to earn recurring partner commissions.' },
   ];
 
   const steps = [
-    { num: '01', title: 'Apply', desc: 'Submit your partnership application.' },
-    { num: '02', title: 'Review', desc: 'Our team reviews your business and partnership goals.' },
-    { num: '03', title: 'Onboarding', desc: 'Receive training, resources, and platform access.' },
-    { num: '04', title: 'Launch', desc: 'Start delivering AI visibility solutions to your customers.' },
+    { num: '01', title: 'Apply', desc: 'Submit your agency or consultancy details.' },
+    { num: '02', title: 'Enablement', desc: 'Get pitch decks, audit workflows, and partner pricing.' },
+    { num: '03', title: 'Pitch & Close', desc: 'Run live prospect audits to win new GEO accounts.' },
+    { num: '04', title: 'Scale Margin', desc: 'Automate client fulfillment and grow recurring revenue.' },
   ];
 
   return (
@@ -49,15 +49,15 @@ export default function PartnersPage() {
             isDark ? 'bg-[#121315] border-white/10 text-[#C7A15A]' : 'bg-[#F6F5F3] border-[#E5E3DF] text-[#B87333]'
           } shadow-sm`}>
             <Users className="w-3.5 h-3.5 text-[#C7A15A]" />
-            <span className="uppercase tracking-wider">PARTNER PROGRAMME</span>
+            <span className="uppercase tracking-wider">AGENCY PARTNER PROGRAMME</span>
           </div>
 
           <h1 className={`text-4xl sm:text-6xl font-extrabold tracking-tight ${isDark ? 'text-white' : 'text-[#181818]'}`}>
-            Grow Together with TangentCore
+            Turn AI Search Into Your Agency&apos;s Fastest-Growing Revenue Stream
           </h1>
 
           <p className={`text-lg sm:text-xl leading-relaxed ${isDark ? 'text-[#B7B7B5]' : 'text-[#5C5C5C]'}`}>
-            Partner with TangentCore to help organisations improve their visibility across AI-powered search. Whether you're a digital agency, technology provider, systems integrator, or consulting firm, our partner programme is designed for mutual growth.
+            Partner with TangentCore to launch a high-margin AI Search &amp; GEO practice. Built for SEO agencies, demand-gen teams, performance studios, and digital consultancies looking to close bigger engagements and keep clients longer.
           </p>
         </div>
 
@@ -109,9 +109,9 @@ export default function PartnersPage() {
             ? 'luxury-gradient-card border-[#C7A15A]/40' 
             : 'bg-white border-[#E5E3DF]'
         }`}>
-          <h3 className={`text-3xl font-extrabold ${isDark ? 'text-white' : 'text-[#181818]'}`}>Become a TangentCore Partner</h3>
+          <h3 className={`text-3xl font-extrabold ${isDark ? 'text-white' : 'text-[#181818]'}`}>Become a Certified TangentCore Agency Partner</h3>
           <p className={`text-xs leading-relaxed ${isDark ? 'text-[#E5E3DF]/80' : 'text-[#5C5C5C]'}`}>
-            Interested in joining our growing partner network? Contact our partnerships team to receive sales enablement materials and platform access.
+            Ready to add AI visibility audits and recurring GEO retainers to your agency offer? Reach out to our partnerships team for agency pricing and pitch enablement kits.
           </p>
           <a
             href="mailto:tangentcoreindia@gmail.com"

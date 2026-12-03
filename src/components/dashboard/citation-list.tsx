@@ -20,7 +20,7 @@ interface CitationListProps {
   isDark?: boolean;
 }
 
-export function CitationList({ citations = [], promptScans = [], domain = 'solospider.ai', isDark = true }: CitationListProps) {
+export function CitationList({ citations = [], promptScans = [], domain = 'tangentcore.in', isDark = true }: CitationListProps) {
   // Extract all citations from promptScans if available
   const allUrls: string[] = useMemo(() => {
     const urls: string[] = [];
@@ -101,72 +101,72 @@ export function CitationList({ citations = [], promptScans = [], domain = 'solos
   const avgResearchDepth = (allUrls.length / Math.max(1, totalAnswersScanned)).toFixed(1);
 
   return (
-    <ScrollReveal variant="fadeUp" duration={0.55} className="space-y-6">
+    <ScrollReveal variant="fadeUp" duration={0.55} className="space-y-4">
       {/* Header */}
       <div>
-        <h3 className={`text-2xl font-black tracking-tight ${isDark ? 'text-white' : 'text-slate-900'}`}>
-          Citations overview
+        <h3 className={`text-base sm:text-lg font-extrabold tracking-tight ${isDark ? 'text-white' : 'text-[#181818]'}`}>
+          Citations Overview
         </h3>
-        <p className={`text-xs ${isDark ? 'text-[#B7B7B5]' : 'text-slate-600'} mt-1 font-medium`}>
+        <p className={`text-xs ${isDark ? 'text-[#9CA3AF]' : 'text-[#52565E]'} mt-0.5 font-medium`}>
           Track how AI engines cite sources when answering your tracked prompts.
         </p>
       </div>
 
-      {/* PingAura 4 Stat Cards */}
-      <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
+      {/* Stat Cards */}
+      <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3.5">
         {/* Card 1: Unique URLs */}
-        <div className={`p-5 rounded-2xl border ${
-          isDark ? 'bg-[#181818] border-[#2A2A2A]' : 'bg-white border-slate-200 shadow-xs'
+        <div className={`p-4 rounded-2xl border ${
+          isDark ? 'bg-[#121419] border-white/10' : 'bg-white border-[#E4E5E9] shadow-2xs'
         }`}>
-          <div className="flex items-center gap-1.5 text-xs font-semibold text-slate-400 mb-2">
+          <div className={`flex items-center gap-1.5 text-[11px] font-semibold mb-1.5 ${isDark ? 'text-[#9CA3AF]' : 'text-[#52565E]'}`}>
             <span>Unique URLs Cited</span>
             <HelpCircle className="w-3.5 h-3.5 opacity-60" />
           </div>
-          <div className={`text-3xl font-black ${isDark ? 'text-white' : 'text-slate-900'}`}>
+          <div className={`text-xl sm:text-2xl font-extrabold ${isDark ? 'text-white' : 'text-[#181818]'}`}>
             {uniqueUrlsCount}
           </div>
-          <span className={`text-[11px] font-medium ${isDark ? 'text-[#9E9E9E]' : 'text-slate-500'} mt-1 block`}>
+          <span className={`text-[11px] font-medium ${isDark ? 'text-[#9CA3AF]' : 'text-[#52565E]'} mt-0.5 block`}>
             Across all sources
           </span>
         </div>
 
         {/* Card 2: Answers with Sources */}
-        <div className={`p-5 rounded-2xl border ${
-          isDark ? 'bg-[#181818] border-[#2A2A2A]' : 'bg-white border-slate-200 shadow-xs'
+        <div className={`p-4 rounded-2xl border ${
+          isDark ? 'bg-[#121419] border-white/10' : 'bg-white border-[#E4E5E9] shadow-2xs'
         }`}>
-          <div className="flex items-center gap-1.5 text-xs font-semibold text-slate-400 mb-2">
+          <div className={`flex items-center gap-1.5 text-[11px] font-semibold mb-1.5 ${isDark ? 'text-[#9CA3AF]' : 'text-[#52565E]'}`}>
             <span>Answers with Sources</span>
             <HelpCircle className="w-3.5 h-3.5 opacity-60" />
           </div>
-          <div className={`text-3xl font-black ${isDark ? 'text-white' : 'text-slate-900'}`}>
+          <div className={`text-xl sm:text-2xl font-extrabold ${isDark ? 'text-white' : 'text-[#181818]'}`}>
             {answersWithSourcesPercent}%
           </div>
-          <span className={`text-[11px] font-medium ${isDark ? 'text-[#9E9E9E]' : 'text-slate-500'} mt-1 block`}>
+          <span className={`text-[11px] font-medium ${isDark ? 'text-[#9CA3AF]' : 'text-[#52565E]'} mt-0.5 block`}>
             Of all AI answers
           </span>
         </div>
 
         {/* Card 3: Research Depth */}
-        <div className={`p-5 rounded-2xl border ${
-          isDark ? 'bg-[#181818] border-[#2A2A2A]' : 'bg-white border-slate-200 shadow-xs'
+        <div className={`p-4 rounded-2xl border ${
+          isDark ? 'bg-[#121419] border-white/10' : 'bg-white border-[#E4E5E9] shadow-2xs'
         }`}>
-          <div className="flex items-center gap-1.5 text-xs font-semibold text-slate-400 mb-2">
+          <div className={`flex items-center gap-1.5 text-[11px] font-semibold mb-1.5 ${isDark ? 'text-[#9CA3AF]' : 'text-[#52565E]'}`}>
             <span>Research Depth</span>
             <HelpCircle className="w-3.5 h-3.5 opacity-60" />
           </div>
-          <div className={`text-3xl font-black ${isDark ? 'text-white' : 'text-slate-900'}`}>
+          <div className={`text-xl sm:text-2xl font-extrabold ${isDark ? 'text-white' : 'text-[#181818]'}`}>
             {avgResearchDepth}
           </div>
-          <span className={`text-[11px] font-medium ${isDark ? 'text-[#9E9E9E]' : 'text-slate-500'} mt-1 block`}>
+          <span className={`text-[11px] font-medium ${isDark ? 'text-[#9CA3AF]' : 'text-[#52565E]'} mt-0.5 block`}>
             Avg citations per answer
           </span>
         </div>
 
         {/* Card 4: Unique Sources */}
-        <div className={`p-5 rounded-2xl border ${
-          isDark ? 'bg-[#181818] border-[#2A2A2A]' : 'bg-white border-slate-200 shadow-xs'
+        <div className={`p-4 rounded-2xl border ${
+          isDark ? 'bg-[#121419] border-white/10' : 'bg-white border-[#E4E5E9] shadow-2xs'
         }`}>
-          <div className="flex items-center gap-1.5 text-xs font-semibold text-slate-400 mb-2">
+          <div className={`flex items-center gap-1.5 text-[11px] font-semibold mb-1.5 ${isDark ? 'text-[#9CA3AF]' : 'text-[#52565E]'}`}>
             <span>Unique Sources</span>
             <HelpCircle className="w-3.5 h-3.5 opacity-60" />
           </div>

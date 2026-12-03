@@ -1,11 +1,12 @@
 import type { Metadata } from 'next';
 import { Toaster } from 'sonner';
 import { ThemeProvider } from '@/components/theme-provider';
+import { QueryProvider } from '@/components/providers/query-provider';
 import './globals.css';
 
 export const metadata: Metadata = {
-  title: 'TangentCore — Multi-Model AI Search Optimization & GEO Platform',
-  description: 'TangentCore is a Scalezix Venture entity and an enterprise AI Search Optimization & GEO platform under scalezix.com. Analyze, audit, and optimize website Answer Engine Optimization (AEO) and Generative Engine Optimization (GEO) across ChatGPT, Gemini, Claude & Perplexity at tangentcore.in.',
+  title: 'TangentCore — AI Search Intelligence & Agency Growth OS',
+  description: 'TangentCore is a Scalezix Venture entity under scalezix.com. Benchmark how ChatGPT, Gemini, Claude, Perplexity, Grok & DeepSeek rank your clients, ship AI-ready content & schema, and turn visibility into qualified pipeline at tangentcore.in.',
   verification: {
     google: [
       '1Pi90OpG7fMdyDpdXEsy8htYND4h-eWxgBoSqJsbqhY',
@@ -27,6 +28,12 @@ export default function RootLayout({
   return (
     <html lang="en" className="light" suppressHydrationWarning>
       <head>
+        <link rel="preconnect" href="https://fonts.googleapis.com" />
+        <link rel="preconnect" href="https://fonts.gstatic.com" crossOrigin="anonymous" />
+        <link
+          href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600;700&family=Inter:wght@400;500;600;700;800&family=Outfit:wght@500;600;700;800&display=swap"
+          rel="stylesheet"
+        />
         <script
           dangerouslySetInnerHTML={{
             __html: `
@@ -47,11 +54,13 @@ export default function RootLayout({
           }}
         />
       </head>
-      <body className="antialiased bg-[#FCFCFB] text-[#181818] dark:bg-[#0B0B0C] dark:text-[#F6F6F4] min-h-screen overflow-x-hidden w-full max-w-full" suppressHydrationWarning>
-        <ThemeProvider>
-          {children}
-          <Toaster position="top-right" richColors />
-        </ThemeProvider>
+      <body className="antialiased bg-[#FCFCFB] text-[#181818] dark:bg-[#08090B] dark:text-[#F6F6F4] min-h-screen overflow-x-hidden w-full max-w-full" suppressHydrationWarning>
+        <QueryProvider>
+          <ThemeProvider>
+            {children}
+            <Toaster position="top-right" richColors />
+          </ThemeProvider>
+        </QueryProvider>
       </body>
     </html>
   );

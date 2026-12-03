@@ -115,112 +115,112 @@ export function AeoScoreCard({
         {/* Overall GEO Score Card */}
         <div
           onClick={() => setActiveMetricModal('overall')}
-          className={`p-6 rounded-3xl border ${
-            isDark ? 'bg-[#1B1C1F] border-white/10 hover-luxury-lift' : 'bg-white border-[#E5E3DF] shadow-lg hover:border-[#B87333]'
-          } relative overflow-hidden backdrop-blur-2xl cursor-pointer transition-all duration-300 group`}
+          className={`p-4 sm:p-5 rounded-2xl border ${
+            isDark ? 'bg-[#121419] border-white/10 hover:border-[#C88339]/50' : 'bg-white border-[#E4E5E9] shadow-sm hover:border-[#B87333]'
+          } relative overflow-hidden cursor-pointer transition-all duration-300 group`}
         >
           <div className="flex items-center justify-between">
-            <span className={`text-xs font-mono font-bold ${isDark ? 'text-[#B7B7B5]' : 'text-[#5C5C5C]'} uppercase tracking-wider`}>Overall GEO Score</span>
-            <Award className={`w-5 h-5 ${isDark ? 'text-[#C7A15A]' : 'text-[#B87333]'} group-hover:scale-110 transition-transform`} />
+            <span className={`text-[11px] font-mono font-bold ${isDark ? 'text-[#9CA3AF]' : 'text-[#52565E]'} uppercase tracking-wider`}>Overall GEO Score</span>
+            <Award className={`w-4 h-4 ${isDark ? 'text-[#E5A956]' : 'text-[#B9732F]'} group-hover:scale-110 transition-transform`} />
           </div>
-          <div className="mt-4 flex items-baseline gap-2">
-            <span className={`text-4xl font-black ${isDark ? 'champagne-gradient-text' : 'text-[#181818]'}`}>
+          <div className="mt-2.5 flex items-baseline gap-1.5">
+            <span className={`text-2xl font-extrabold ${isDark ? 'champagne-gradient-text' : 'text-[#181818]'}`}>
               {safeOverallGeo}
             </span>
-            <span className={`${isDark ? 'text-[#B7B7B5]' : 'text-[#5C5C5C]'} text-sm font-semibold`}>/ 100</span>
+            <span className={`${isDark ? 'text-[#9CA3AF]' : 'text-[#52565E]'} text-xs font-semibold`}>/ 100</span>
           </div>
-          <div className={`mt-3 w-full ${isDark ? 'bg-[#121315]' : 'bg-[#F6F5F3]'} h-2 rounded-full overflow-hidden`}>
+          <div className={`mt-2.5 w-full ${isDark ? 'bg-[#0B0C10]' : 'bg-[#F7F7F9]'} h-1.5 rounded-full overflow-hidden`}>
             <div
-              className={`h-full ${isDark ? 'bg-gradient-to-r from-[#B87333] to-[#C7A15A]' : 'bg-[#B87333]'} transition-all duration-1000`}
+              className="h-full bg-gradient-to-r from-[#B26C26] to-[#E5A956] transition-all duration-1000"
               style={{ width: `${safeOverallGeo}%` }}
             />
           </div>
-          <p className={`${isDark ? 'text-[#B7B7B5]' : 'text-[#5C5C5C]'} text-xs font-medium mt-3 flex items-center justify-between`}>
-            <span>Direct Answer AI Readiness</span>
-            <span className={`${isDark ? 'text-[#C7A15A]' : 'text-[#B87333]'} text-[11px] font-bold group-hover:underline`}>View Breakdown →</span>
+          <p className={`${isDark ? 'text-[#9CA3AF]' : 'text-[#52565E]'} text-[11px] font-medium mt-2.5 flex items-center justify-between`}>
+            <span>Direct Answer Readiness</span>
+            <span className={`${isDark ? 'text-[#E5A956]' : 'text-[#B9732F]'} font-bold group-hover:underline`}>Breakdown →</span>
           </p>
         </div>
 
         {/* Share of Voice Card */}
         <div
           onClick={() => setActiveMetricModal('sov')}
-          className={`p-6 rounded-3xl border ${
-            isDark ? 'bg-[#1B1C1F] border-white/10 hover-luxury-lift' : 'bg-white border-[#E5E3DF] shadow-lg hover:border-[#B87333]'
-          } relative overflow-hidden backdrop-blur-2xl cursor-pointer transition-all duration-300 group`}
+          className={`p-4 sm:p-5 rounded-2xl border ${
+            isDark ? 'bg-[#121419] border-white/10 hover:border-[#C88339]/50' : 'bg-white border-[#E4E5E9] shadow-sm hover:border-[#B87333]'
+          } relative overflow-hidden cursor-pointer transition-all duration-300 group`}
         >
           <div className="flex items-center justify-between">
-            <span className={`text-xs font-mono font-bold ${isDark ? 'text-[#B7B7B5]' : 'text-[#5C5C5C]'} uppercase tracking-wider`}>AI Share of Voice (SoV)</span>
-            <Zap className={`w-5 h-5 ${isDark ? 'text-[#C7A15A]' : 'text-[#B87333]'} group-hover:scale-110 transition-transform`} />
+            <span className={`text-[11px] font-mono font-bold ${isDark ? 'text-[#9CA3AF]' : 'text-[#52565E]'} uppercase tracking-wider`}>AI Share of Voice</span>
+            <Zap className={`w-4 h-4 ${isDark ? 'text-[#E5A956]' : 'text-[#B9732F]'} group-hover:scale-110 transition-transform`} />
           </div>
-          <div className="mt-4 flex items-baseline gap-2">
-            <span className={`text-4xl font-black ${isDark ? 'text-white' : 'text-[#181818]'}`}>{safeSoV}%</span>
-            <span className={`text-xs font-bold ${safeSoV > 0 ? (isDark ? 'text-[#C7A15A]' : 'text-[#B87333]') : 'text-[#B7B7B5]'}`}>
-              {safeSoV > 0 ? 'Organic Recommendations' : '0% Mentions'}
+          <div className="mt-2.5 flex items-baseline gap-2">
+            <span className={`text-2xl font-extrabold ${isDark ? 'text-white' : 'text-[#181818]'}`}>{safeSoV}%</span>
+            <span className={`text-[11px] font-bold ${safeSoV > 0 ? (isDark ? 'text-[#E5A956]' : 'text-[#B9732F]') : 'text-[#8A8275]'}`}>
+              {safeSoV > 0 ? 'Organic Citations' : '0% Mentions'}
             </span>
           </div>
-          <div className={`mt-3 w-full ${isDark ? 'bg-[#121315]' : 'bg-[#F6F5F3]'} h-2 rounded-full overflow-hidden`}>
+          <div className={`mt-2.5 w-full ${isDark ? 'bg-[#0B0C10]' : 'bg-[#F7F7F9]'} h-1.5 rounded-full overflow-hidden`}>
             <div
-              className={`h-full ${isDark ? 'bg-[#C7A15A]' : 'bg-[#B87333]'} transition-all duration-1000`}
+              className="h-full bg-gradient-to-r from-[#B26C26] to-[#E5A956] transition-all duration-1000"
               style={{ width: `${safeSoV}%` }}
             />
           </div>
-          <p className={`${isDark ? 'text-[#B7B7B5]' : 'text-[#5C5C5C]'} text-xs font-medium mt-3 flex items-center justify-between`}>
-            <span>Percentage of LLM prompts citing brand</span>
-            <span className={`${isDark ? 'text-[#C7A15A]' : 'text-[#B87333]'} text-[11px] font-bold group-hover:underline`}>View Breakdown →</span>
+          <p className={`${isDark ? 'text-[#9CA3AF]' : 'text-[#52565E]'} text-[11px] font-medium mt-2.5 flex items-center justify-between`}>
+            <span>Prompts citing brand</span>
+            <span className={`${isDark ? 'text-[#E5A956]' : 'text-[#B9732F]'} font-bold group-hover:underline`}>Breakdown →</span>
           </p>
         </div>
 
         {/* Schema Score Card */}
         <div
           onClick={() => setActiveMetricModal('schema')}
-          className={`p-6 rounded-3xl border ${
-            isDark ? 'bg-[#1B1C1F] border-white/10 hover-luxury-lift' : 'bg-white border-[#E5E3DF] shadow-lg hover:border-[#B87333]'
-          } relative overflow-hidden backdrop-blur-2xl cursor-pointer transition-all duration-300 group`}
+          className={`p-4 sm:p-5 rounded-2xl border ${
+            isDark ? 'bg-[#121419] border-white/10 hover:border-[#C88339]/50' : 'bg-white border-[#E4E5E9] shadow-sm hover:border-[#B87333]'
+          } relative overflow-hidden cursor-pointer transition-all duration-300 group`}
         >
           <div className="flex items-center justify-between">
-            <span className={`text-xs font-mono font-bold ${isDark ? 'text-[#B7B7B5]' : 'text-[#5C5C5C]'} uppercase tracking-wider`}>Schema Markup</span>
-            <Layers className={`w-5 h-5 ${isDark ? 'text-[#C7A15A]' : 'text-[#B87333]'} group-hover:scale-110 transition-transform`} />
+            <span className={`text-[11px] font-mono font-bold ${isDark ? 'text-[#9CA3AF]' : 'text-[#52565E]'} uppercase tracking-wider`}>Schema Markup</span>
+            <Layers className={`w-4 h-4 ${isDark ? 'text-[#E5A956]' : 'text-[#B9732F]'} group-hover:scale-110 transition-transform`} />
           </div>
-          <div className="mt-4 flex items-baseline gap-2">
-            <span className={`text-4xl font-black ${isDark ? 'text-white' : 'text-[#181818]'}`}>{safeSchema}</span>
-            <span className={`${isDark ? 'text-[#B7B7B5]' : 'text-[#5C5C5C]'} text-sm font-semibold`}>/ 100</span>
+          <div className="mt-2.5 flex items-baseline gap-1.5">
+            <span className={`text-2xl font-extrabold ${isDark ? 'text-white' : 'text-[#181818]'}`}>{safeSchema}</span>
+            <span className={`${isDark ? 'text-[#9CA3AF]' : 'text-[#52565E]'} text-xs font-semibold`}>/ 100</span>
           </div>
-          <div className={`mt-3 w-full ${isDark ? 'bg-[#121315]' : 'bg-[#F6F5F3]'} h-2 rounded-full overflow-hidden`}>
+          <div className={`mt-2.5 w-full ${isDark ? 'bg-[#0B0C10]' : 'bg-[#F7F7F9]'} h-1.5 rounded-full overflow-hidden`}>
             <div
-              className={`h-full ${isDark ? 'bg-[#B87333]' : 'bg-[#B87333]'} transition-all duration-1000`}
+              className="h-full bg-[#B87333] transition-all duration-1000"
               style={{ width: `${safeSchema}%` }}
             />
           </div>
-          <p className={`${isDark ? 'text-[#B7B7B5]' : 'text-[#5C5C5C]'} text-xs font-medium mt-3 flex items-center justify-between`}>
+          <p className={`${isDark ? 'text-[#9CA3AF]' : 'text-[#52565E]'} text-[11px] font-medium mt-2.5 flex items-center justify-between`}>
             <span>Structured Data Coverage</span>
-            <span className={`${isDark ? 'text-[#C7A15A]' : 'text-[#B87333]'} text-[11px] font-bold group-hover:underline`}>View Breakdown →</span>
+            <span className={`${isDark ? 'text-[#E5A956]' : 'text-[#B9732F]'} font-bold group-hover:underline`}>Breakdown →</span>
           </p>
         </div>
 
         {/* Entity Score Card */}
         <div
           onClick={() => setActiveMetricModal('entity')}
-          className={`p-6 rounded-3xl border ${
-            isDark ? 'bg-[#1B1C1F] border-white/10 hover-luxury-lift' : 'bg-white border-[#E5E3DF] shadow-lg hover:border-[#B87333]'
-          } relative overflow-hidden backdrop-blur-2xl cursor-pointer transition-all duration-300 group`}
+          className={`p-4 sm:p-5 rounded-2xl border ${
+            isDark ? 'bg-[#121419] border-white/10 hover:border-[#C88339]/50' : 'bg-white border-[#E4E5E9] shadow-sm hover:border-[#B87333]'
+          } relative overflow-hidden cursor-pointer transition-all duration-300 group`}
         >
           <div className="flex items-center justify-between">
-            <span className={`text-xs font-mono font-bold ${isDark ? 'text-[#B7B7B5]' : 'text-[#5C5C5C]'} uppercase tracking-wider`}>Entity & Structure</span>
-            <ShieldCheck className={`w-5 h-5 ${isDark ? 'text-[#C7A15A]' : 'text-[#B87333]'} group-hover:scale-110 transition-transform`} />
+            <span className={`text-[11px] font-mono font-bold ${isDark ? 'text-[#9CA3AF]' : 'text-[#52565E]'} uppercase tracking-wider`}>Entity &amp; Structure</span>
+            <ShieldCheck className={`w-4 h-4 ${isDark ? 'text-[#E5A956]' : 'text-[#B9732F]'} group-hover:scale-110 transition-transform`} />
           </div>
-          <div className="mt-4 flex items-baseline gap-2">
-            <span className={`text-4xl font-black ${isDark ? 'text-white' : 'text-[#181818]'}`}>{safeEntity}</span>
-            <span className={`${isDark ? 'text-[#B7B7B5]' : 'text-[#5C5C5C]'} text-sm font-semibold`}>/ 100</span>
+          <div className="mt-2.5 flex items-baseline gap-1.5">
+            <span className={`text-2xl font-extrabold ${isDark ? 'text-white' : 'text-[#181818]'}`}>{safeEntity}</span>
+            <span className={`${isDark ? 'text-[#9CA3AF]' : 'text-[#52565E]'} text-xs font-semibold`}>/ 100</span>
           </div>
-          <div className={`mt-3 w-full ${isDark ? 'bg-[#121315]' : 'bg-[#F6F5F3]'} h-2 rounded-full overflow-hidden`}>
+          <div className={`mt-2.5 w-full ${isDark ? 'bg-[#0B0C10]' : 'bg-[#F7F7F9]'} h-1.5 rounded-full overflow-hidden`}>
             <div
-              className={`h-full ${isDark ? 'bg-[#C7A15A]' : 'bg-[#B87333]'} transition-all duration-1000`}
+              className="h-full bg-[#C7A15A] transition-all duration-1000"
               style={{ width: `${safeEntity}%` }}
             />
           </div>
-          <p className={`${isDark ? 'text-[#B7B7B5]' : 'text-[#5C5C5C]'} text-xs font-medium mt-3 flex items-center justify-between`}>
+          <p className={`${isDark ? 'text-[#9CA3AF]' : 'text-[#52565E]'} text-[11px] font-medium mt-2.5 flex items-center justify-between`}>
             <span>Vector Entity Density</span>
-            <span className={`${isDark ? 'text-[#C7A15A]' : 'text-[#B87333]'} text-[11px] font-bold group-hover:underline`}>View Breakdown →</span>
+            <span className={`${isDark ? 'text-[#E5A956]' : 'text-[#B9732F]'} font-bold group-hover:underline`}>Breakdown →</span>
           </p>
         </div>
       </ScrollReveal>
@@ -228,26 +228,26 @@ export function AeoScoreCard({
       {/* METRIC DETAIL BREAKDOWN MODAL */}
       {selectedData && (
         <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/70 backdrop-blur-md animate-fade-in">
-          <div className={`w-full max-w-lg rounded-3xl border p-6 shadow-2xl ${
-            isDark ? 'bg-[#181818] border-[#2A2A2A] text-white' : 'bg-white border-slate-200 text-slate-900'
-          } relative space-y-5`}>
+          <div className={`w-full max-w-lg rounded-2xl border p-5 shadow-2xl ${
+            isDark ? 'bg-[#121419] border-white/10 text-white' : 'bg-white border-[#E4E5E9] text-[#181818]'
+          } relative space-y-4`}>
             
             {/* Modal Header */}
-            <div className="flex items-center justify-between border-b border-slate-200/80 dark:border-[#2A2A2A] pb-4">
+            <div className={`flex items-center justify-between border-b pb-3 ${isDark ? 'border-white/10' : 'border-[#E4E5E9]'}`}>
               <div className="flex items-center gap-3">
-                <div className={`w-10 h-10 rounded-xl flex items-center justify-center ${
-                  isDark ? 'bg-[#202020] text-[#D4AF37] border border-[#2A2A2A]' : 'bg-cyan-50 text-cyan-700 border border-cyan-200'
+                <div className={`w-9 h-9 rounded-xl flex items-center justify-center ${
+                  isDark ? 'bg-[#181A22] text-[#E5A956] border border-white/10' : 'bg-[#F7F7F9] text-[#B9732F] border border-[#E4E5E9]'
                 }`}>
-                  <selectedData.icon className="w-5 h-5" />
+                  <selectedData.icon className="w-4 h-4" />
                 </div>
                 <div>
-                  <h3 className="text-lg font-black">{selectedData.title}</h3>
-                  <p className={`text-xs ${isDark ? 'text-[#9E9E9E]' : 'text-slate-500'} font-medium`}>Metric Score: {selectedData.score}</p>
+                  <h3 className="text-base font-extrabold">{selectedData.title}</h3>
+                  <p className={`text-xs ${isDark ? 'text-[#9CA3AF]' : 'text-[#52565E]'} font-medium`}>Metric Score: {selectedData.score}</p>
                 </div>
               </div>
               <button
                 onClick={() => setActiveMetricModal(null)}
-                className={`p-2 rounded-xl border ${isDark ? 'border-[#2A2A2A] hover:bg-[#202020] text-[#9E9E9E] hover:text-white' : 'border-slate-300 hover:bg-slate-100'} transition-all`}
+                className={`p-1.5 rounded-xl border ${isDark ? 'border-white/10 hover:bg-white/5 text-[#9CA3AF] hover:text-white' : 'border-[#E4E5E9] hover:bg-[#F7F7F9]'} transition-all`}
               >
                 <X className="w-4 h-4" />
               </button>

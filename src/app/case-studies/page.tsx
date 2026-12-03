@@ -40,13 +40,13 @@ export default function CaseStudiesPage() {
         <div className="text-center max-w-3xl mx-auto space-y-4 mb-16">
           <div className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full border text-xs font-mono font-bold bg-[#121315] border-white/10 text-[#C7A15A]">
             <Award className="w-3.5 h-3.5 text-[#C7A15A]" />
-            <span>VERIFIED CUSTOMER SUCCESS STORIES</span>
+            <span>VERIFIED AGENCY &amp; CLIENT RESULTS</span>
           </div>
           <h1 className={`text-4xl sm:text-6xl font-extrabold tracking-tight ${isDark ? 'text-white' : 'text-[#181818]'}`}>
-            Real Businesses. Real <span className="champagne-gradient-text">AI Visibility Growth</span>.
+            Real Agencies. Real <span className="champagne-gradient-text">Client Lead &amp; Retainer Growth</span>.
           </h1>
           <p className={`text-base sm:text-lg ${isDark ? 'text-[#B7B7B5]' : 'text-[#5C5C5C]'}`}>
-            Discover how organisations across industries improved their presence across ChatGPT, Gemini, Claude, Perplexity, and Google AI using TangentCore.
+            See how modern agencies use TangentCore to close bigger engagements, multiply client inbound demand, and capture top recommendations across ChatGPT, Gemini, Claude, Perplexity, and Google AI.
           </p>
         </div>
 
@@ -151,16 +151,16 @@ export default function CaseStudiesPage() {
 
         {/* Ready to Become Success Story Banner */}
         <div className="p-10 rounded-3xl border border-[#C7A15A]/40 bg-[#121315] text-center space-y-6">
-          <h2 className="text-3xl font-extrabold text-white">Ready to Become Our Next Success Story?</h2>
+          <h2 className="text-3xl font-extrabold text-white">Ready to Win Your Next Client Account?</h2>
           <p className="text-xs sm:text-sm text-[#B7B7B5] max-w-xl mx-auto">
-            Whether your goal is increasing AI visibility, strengthening brand authority, or becoming the preferred recommendation across ChatGPT, Gemini, Claude & Perplexity, TangentCore delivers measurable outcomes.
+            Whether your agency wants to win more outbound pitches, expand existing accounts, or drive qualified leads from ChatGPT, Gemini, Claude &amp; Perplexity, TangentCore powers your growth.
           </p>
           <div className="flex flex-col sm:flex-row items-center justify-center gap-4 pt-2">
             <Link href="/pricing" className="px-8 py-3.5 rounded-2xl luxury-btn-primary font-bold text-xs">
-              View Pricing & Plans
+              View Agency Plans
             </Link>
             <Link href="/dashboard" className="px-8 py-3.5 rounded-2xl luxury-btn-secondary font-bold text-xs">
-              Start Free AI Visibility Audit
+              Run Free Prospect Audit
             </Link>
           </div>
         </div>

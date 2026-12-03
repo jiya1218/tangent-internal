@@ -98,18 +98,18 @@ export function LeadCaptureModal({
 
         {/* Header Badge */}
         <div className="flex items-center gap-2 mb-3">
-          <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-[11px] font-bold uppercase tracking-wider bg-[#C7A15A]/15 text-[#C7A15A] border border-[#C7A15A]/30">
+          <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-[11px] font-bold uppercase tracking-wider bg-[#E5A956]/15 text-[#C88339] border border-[#C88339]/30">
             <Sparkles className="w-3.5 h-3.5" />
-            GEO Studio Instant Delivery
+            Agency Pitch &amp; Audit Report Delivery
           </span>
         </div>
 
         {/* Title */}
         <h2 className="text-2xl font-extrabold tracking-tight mb-1">
-          Where should we send your report?
+          Where should we send this client audit?
         </h2>
         <p className={`text-sm mb-6 ${isDark ? 'text-slate-400' : 'text-slate-600'}`}>
-          Generating a 106-signal audit for <span className="font-semibold text-[#C7A15A]">{domain || 'your website'}</span>. Your executive report will be delivered instantly.
+          Generating a 106-signal AI visibility &amp; lead-gap audit for <span className="font-semibold text-[#E5A956]">{domain || 'your prospect domain'}</span>. Your pitch-ready executive report will be delivered instantly.
         </p>
 
         {/* Lead Form */}
@@ -131,8 +131,8 @@ export function LeadCaptureModal({
                 placeholder="e.g. Alex Sharma"
                 className={`w-full pl-10 pr-4 py-3 rounded-xl border text-sm font-medium transition-all ${
                   isDark
-                    ? 'bg-[#181820] border-[#2A2A35] text-white placeholder-slate-500 focus:border-[#C7A15A] focus:ring-1 focus:ring-[#C7A15A]'
-                    : 'bg-slate-50 border-slate-200 text-slate-900 placeholder-slate-400 focus:border-[#C7A15A]'
+                    ? 'bg-[#181820] border-[#2A2A35] text-white placeholder-slate-500 focus:border-[#C88339] focus:ring-1 focus:ring-[#C7A15A]'
+                    : 'bg-slate-50 border-slate-200 text-slate-900 placeholder-slate-400 focus:border-[#C88339]'
                 } ${errors.name ? 'border-red-500' : ''}`}
               />
             </div>
@@ -156,8 +156,8 @@ export function LeadCaptureModal({
                 placeholder="alex@company.com"
                 className={`w-full pl-10 pr-4 py-3 rounded-xl border text-sm font-medium transition-all ${
                   isDark
-                    ? 'bg-[#181820] border-[#2A2A35] text-white placeholder-slate-500 focus:border-[#C7A15A] focus:ring-1 focus:ring-[#C7A15A]'
-                    : 'bg-slate-50 border-slate-200 text-slate-900 placeholder-slate-400 focus:border-[#C7A15A]'
+                    ? 'bg-[#181820] border-[#2A2A35] text-white placeholder-slate-500 focus:border-[#C88339] focus:ring-1 focus:ring-[#C7A15A]'
+                    : 'bg-slate-50 border-slate-200 text-slate-900 placeholder-slate-400 focus:border-[#C88339]'
                 } ${errors.email ? 'border-red-500' : ''}`}
               />
             </div>
@@ -175,8 +175,8 @@ export function LeadCaptureModal({
                 onChange={(e) => setCountryCode(e.target.value)}
                 className={`px-3 py-3 rounded-xl border text-sm font-bold transition-all ${
                   isDark
-                    ? 'bg-[#181820] border-[#2A2A35] text-white focus:border-[#C7A15A]'
-                    : 'bg-slate-50 border-slate-200 text-slate-900 focus:border-[#C7A15A]'
+                    ? 'bg-[#181820] border-[#2A2A35] text-white focus:border-[#C88339]'
+                    : 'bg-slate-50 border-slate-200 text-slate-900 focus:border-[#C88339]'
                 }`}
               >
                 {COUNTRY_CODES.map((c, i) => (
@@ -197,8 +197,8 @@ export function LeadCaptureModal({
                   placeholder="98765 43210"
                   className={`w-full pl-10 pr-4 py-3 rounded-xl border text-sm font-medium transition-all ${
                     isDark
-                      ? 'bg-[#181820] border-[#2A2A35] text-white placeholder-slate-500 focus:border-[#C7A15A] focus:ring-1 focus:ring-[#C7A15A]'
-                      : 'bg-slate-50 border-slate-200 text-slate-900 placeholder-slate-400 focus:border-[#C7A15A]'
+                      ? 'bg-[#181820] border-[#2A2A35] text-white placeholder-slate-500 focus:border-[#C88339] focus:ring-1 focus:ring-[#C7A15A]'
+                      : 'bg-slate-50 border-slate-200 text-slate-900 placeholder-slate-400 focus:border-[#C88339]'
                   } ${errors.phone ? 'border-red-500' : ''}`}
                 />
               </div>
@@ -213,7 +213,7 @@ export function LeadCaptureModal({
                 type="checkbox"
                 checked={sendWhatsapp}
                 onChange={(e) => setSendWhatsapp(e.target.checked)}
-                className="w-4 h-4 rounded border-[#2A2A35] text-[#C7A15A] focus:ring-[#C7A15A]"
+                className="w-4 h-4 rounded border-[#2A2A35] text-[#E5A956] focus:ring-[#C7A15A]"
               />
               <span className="flex items-center gap-1.5 font-medium">
                 <MessageCircle className="w-3.5 h-3.5 text-emerald-400" />
@@ -226,7 +226,7 @@ export function LeadCaptureModal({
                 type="checkbox"
                 checked={sendEmail}
                 onChange={(e) => setSendEmail(e.target.checked)}
-                className="w-4 h-4 rounded border-[#2A2A35] text-[#C7A15A] focus:ring-[#C7A15A]"
+                className="w-4 h-4 rounded border-[#2A2A35] text-[#E5A956] focus:ring-[#C7A15A]"
               />
               <span className="flex items-center gap-1.5 font-medium">
                 <Mail className="w-3.5 h-3.5 text-blue-400" />
@@ -247,7 +247,7 @@ export function LeadCaptureModal({
 
         {/* Footer Guarantee */}
         <div className="mt-4 pt-4 border-t border-white/5 flex items-center justify-center gap-2 text-[11px] text-slate-400">
-          <ShieldCheck className="w-3.5 h-3.5 text-[#C7A15A]" />
+          <ShieldCheck className="w-3.5 h-3.5 text-[#E5A956]" />
           <span>Zero spam guaranteed. Delivered directly to your verified channels.</span>
         </div>
       </div>

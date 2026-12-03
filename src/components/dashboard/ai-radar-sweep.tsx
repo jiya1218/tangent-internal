@@ -66,41 +66,35 @@ export function AiRadarSweep({ prompts = [], domain, brandName, isDark: propIsDa
   return (
     <div className="space-y-6">
       {/* Top Header Card */}
-      <div className={`relative overflow-hidden rounded-3xl border p-5 sm:p-7 transition-all ${
-        isDark ? 'bg-[#181818] border-[#2A2A2A] shadow-md' : 'bg-white border-slate-200 shadow-sm'
+      <div className={`relative overflow-hidden rounded-2xl border p-4 sm:p-5 transition-all ${
+        isDark ? 'bg-[#121419] border-white/10 shadow-md' : 'bg-white border-[#E4E5E9] shadow-sm'
       }`}>
         <div className="flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4">
           <div className="space-y-1">
             <div className="flex items-center gap-2">
-              <span className="flex h-2.5 w-2.5 rounded-full bg-emerald-500 animate-pulse" />
-              <span className={`text-xs font-mono font-extrabold uppercase tracking-wider ${
-                isDark ? 'text-emerald-400' : 'text-emerald-700'
-              }`}>
+              <span className="flex h-2 w-2 rounded-full bg-emerald-500 animate-pulse" />
+              <span className="text-[10px] font-mono font-extrabold uppercase tracking-wider text-[#B9732F]">
                 Live Answer Engine Monitoring
               </span>
             </div>
-            <h3 className={`text-2xl sm:text-3xl font-black tracking-tight ${
-              isDark ? 'text-white' : 'text-slate-900'
+            <h3 className={`text-base sm:text-lg font-extrabold tracking-tight ${
+              isDark ? 'text-white' : 'text-[#181818]'
             }`}>
-              AI Visibility Radar & Drop Alert Sweep
+              AI Visibility Radar &amp; Drop Alert Sweep
             </h3>
-            <p className={`text-xs sm:text-sm font-medium leading-relaxed max-w-2xl ${
-              isDark ? 'text-zinc-300' : 'text-slate-600'
+            <p className={`text-xs font-medium leading-relaxed max-w-2xl ${
+              isDark ? 'text-[#9CA3AF]' : 'text-[#52565E]'
             }`}>
-              Know the exact moment an AI engine stops citing your brand. Prompts mapped to real-time citation frequency across ChatGPT, Claude, Perplexity, and Gemini.
+              Know the exact moment an AI engine stops citing your brand across ChatGPT, Claude, Perplexity, and Gemini.
             </p>
           </div>
 
           <button
             onClick={handleSimulateSweep}
             disabled={isSweeping}
-            className={`inline-flex items-center justify-center gap-2 px-5 py-3 rounded-2xl font-extrabold text-xs tracking-wider uppercase transition-all shadow-sm shrink-0 w-full sm:w-auto ${
-              isDark
-                ? 'bg-white text-black hover:bg-zinc-200'
-                : 'bg-slate-900 text-white hover:bg-slate-800'
-            }`}
+            className="inline-flex items-center justify-center gap-1.5 px-4 py-2 rounded-xl luxury-btn-primary text-xs font-bold shrink-0 w-full sm:w-auto"
           >
-            <RefreshCw className={`w-4 h-4 ${isSweeping ? 'animate-spin text-emerald-400' : ''}`} />
+            <RefreshCw className={`w-3.5 h-3.5 ${isSweeping ? 'animate-spin' : ''}`} />
             <span>{isSweeping ? 'Sweeping Engines...' : 'Trigger Fresh Sweep'}</span>
           </button>
         </div>

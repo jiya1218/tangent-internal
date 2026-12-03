@@ -90,54 +90,54 @@ export function MultiModelHeatmap({ promptScans = [], isDark = true }: HeatmapPr
 
   if (!promptScans || promptScans.length === 0) {
     return (
-      <div className={`p-10 text-center rounded-3xl border ${
-        isDark ? 'bg-slate-900/60 border-slate-800 text-slate-400' : 'bg-white border-slate-200 text-slate-500 shadow-sm'
+      <div className={`p-8 text-center rounded-2xl border ${
+        isDark ? 'bg-[#121419] border-white/10 text-[#9CA3AF]' : 'bg-white border-[#E4E5E9] text-[#52565E] shadow-sm'
       }`}>
-        <Flame className="w-10 h-10 text-slate-400 mx-auto mb-3 opacity-60" />
-        <h4 className="text-base font-extrabold text-slate-300">No Prompt Heatmap Data Available</h4>
-        <p className="text-xs text-slate-500 mt-1">Run an audit on any target domain to evaluate multi-model AI search engine visibility.</p>
+        <Flame className="w-8 h-8 text-[#E5A956] mx-auto mb-2 opacity-75" />
+        <h4 className="text-sm font-extrabold">No Prompt Heatmap Data Available</h4>
+        <p className="text-xs opacity-75 mt-1">Run an audit on any target domain to evaluate multi-model AI search engine visibility.</p>
       </div>
     );
   }
 
   return (
-    <div className="space-y-6">
+    <div className="space-y-4">
       {/* MODEL PERFORMANCE CARDS (Top Banner) */}
-      <ScrollReveal variant="fadeUp" duration={0.5} className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
+      <ScrollReveal variant="fadeUp" duration={0.5} className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3.5">
         {modelStats.map(stat => (
           <div
             key={stat.name}
-            className={`p-5 rounded-3xl border ${
-              isDark ? 'bg-[#1B1C1F] border-white/10 hover-luxury-lift' : 'bg-white border-[#E5E3DF] shadow-md'
-            } backdrop-blur-2xl transition-all`}
+            className={`p-4 rounded-2xl border ${
+              isDark ? 'bg-[#121419] border-white/10 hover:border-[#C88339]/40' : 'bg-white border-[#E4E5E9] shadow-sm'
+            } transition-all`}
           >
             <div className="flex items-center justify-between mb-2">
               <span className={`text-xs font-mono font-bold ${isDark ? 'text-white' : 'text-[#181818]'} flex items-center gap-1.5`}>
-                <Bot className={`w-4 h-4 ${isDark ? 'text-[#C7A15A]' : 'text-[#B87333]'}`} />
+                <Bot className={`w-4 h-4 ${isDark ? 'text-[#E5A956]' : 'text-[#B9732F]'}`} />
                 {stat.label}
               </span>
               <span className={`px-2 py-0.5 rounded-full text-[10px] font-mono font-bold ${
                 stat.visibilityRate >= 50
-                  ? (isDark ? 'bg-[#C7A15A]/15 text-[#C7A15A] border border-[#C7A15A]/30' : 'bg-[#B87333]/15 text-[#B87333] border border-[#B87333]/30')
+                  ? (isDark ? 'bg-[#E5A956]/15 text-[#C88339] border border-[#C88339]/30' : 'bg-[#B87333]/15 text-[#B9732F] border border-[#B87333]/30')
                   : stat.visibilityRate > 0
-                  ? 'bg-[#B87333]/10 text-[#B87333] border border-[#B87333]/20'
-                  : (isDark ? 'bg-[#121315] text-[#B7B7B5] border border-white/10' : 'bg-[#F6F5F3] text-[#5C5C5C]')
+                  ? 'bg-[#B87333]/10 text-[#B9732F] border border-[#B87333]/20'
+                  : (isDark ? 'bg-[#121315] text-[#9CA3AF] border border-white/10' : 'bg-[#F7F7F9] text-[#52565E]')
               }`}>
                 {stat.visibilityRate}% Visibility
               </span>
             </div>
 
             <div className="mt-3 flex items-baseline justify-between text-xs font-mono">
-              <span className={`font-semibold ${isDark ? 'text-[#B7B7B5]' : 'text-[#5C5C5C]'}`}>
+              <span className={`font-semibold ${isDark ? 'text-[#9CA3AF]' : 'text-[#52565E]'}`}>
                 Cited: <strong className={isDark ? 'text-white' : 'text-[#181818]'}>{stat.mentions}/{promptScans.length}</strong> Prompts
               </span>
-              <span className={`text-[11px] font-bold ${isDark ? 'text-[#C7A15A]' : 'text-[#B87333]'}`}>
+              <span className={`text-[11px] font-bold ${isDark ? 'text-[#E5A956]' : 'text-[#B9732F]'}`}>
                 #{stat.rank1Count} Top Ranks
               </span>
             </div>
 
             {/* Visual Bar */}
-            <div className={`mt-2 w-full ${isDark ? 'bg-[#121315]' : 'bg-[#F6F5F3]'} h-1.5 rounded-full overflow-hidden`}>
+            <div className={`mt-2 w-full ${isDark ? 'bg-[#121315]' : 'bg-[#F7F7F9]'} h-1.5 rounded-full overflow-hidden`}>
               <div
                 className={`h-full ${isDark ? 'bg-[#C7A15A]' : 'bg-[#B87333]'} transition-all duration-700`}
                 style={{ width: `${stat.visibilityRate}%` }}
@@ -148,25 +148,25 @@ export function MultiModelHeatmap({ promptScans = [], isDark = true }: HeatmapPr
       </ScrollReveal>
 
       {/* HEATMAP STUDIO MAIN CONTAINER */}
-      <ScrollReveal variant="fadeUp" delay={0.15} duration={0.55} className={`p-6 rounded-3xl border ${
-        isDark ? 'bg-[#181818] border-[#2A2A2A]' : 'bg-white border-slate-200/90 shadow-xl shadow-slate-900/5'
-      } backdrop-blur-2xl space-y-6`}>
+      <ScrollReveal variant="fadeUp" delay={0.15} duration={0.55} className={`p-4 sm:p-5 rounded-2xl border ${
+        isDark ? 'bg-[#121419] border-white/10' : 'bg-white border-[#E4E5E9] shadow-sm'
+      } space-y-4`}>
         
         {/* Header & Controls */}
-        <div className="flex flex-col lg:flex-row lg:items-center justify-between gap-4 pb-5 border-b border-slate-200/80 dark:border-[#2A2A2A]">
+        <div className={`flex flex-col lg:flex-row lg:items-center justify-between gap-3 pb-4 border-b ${isDark ? 'border-white/10' : 'border-[#E4E5E9]'}`}>
           <div>
             <div className="flex items-center gap-2 mb-1">
-              <span className={`px-2.5 py-0.5 rounded-full text-[11px] font-extrabold border ${
-                isDark ? 'bg-[#121212] text-[#D4AF37] border-[#D4AF37]/30' : 'bg-amber-50 text-amber-800 border-amber-200'
+              <span className={`px-2.5 py-0.5 rounded-full text-[10px] font-extrabold border ${
+                isDark ? 'bg-[#E5A956]/15 text-[#C88339] border-[#C88339]/30' : 'bg-[#F7F7F9] text-[#8A511B] border-[#E4E5E9]'
               }`}>
-                <Flame className={`w-3.5 h-3.5 inline mr-1 ${isDark ? 'text-[#D4AF37] fill-[#D4AF37]' : 'text-amber-500 fill-amber-500'}`} />
+                <Flame className="w-3 h-3 inline mr-1 text-[#E5A956] fill-[#C7A15A]" />
                 Live Matrix Heatmap
               </span>
-              <span className={`text-xs ${isDark ? 'text-[#9E9E9E]' : 'text-slate-500'} font-semibold`}>
-                {filteredScans.length} of {promptScans.length} Prompts Displayed
+              <span className={`text-[11px] ${isDark ? 'text-[#9CA3AF]' : 'text-[#52565E]'} font-semibold`}>
+                {filteredScans.length} of {promptScans.length} Prompts
               </span>
             </div>
-            <h3 className={`text-xl font-black ${isDark ? 'text-white' : 'text-slate-950'} flex items-center gap-2`}>
+            <h3 className={`text-sm sm:text-base font-extrabold ${isDark ? 'text-white' : 'text-[#181818]'} flex items-center gap-2`}>
               AI Multi-Model Search Heatmap Matrix
             </h3>
           </div>

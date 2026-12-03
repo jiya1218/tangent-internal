@@ -82,12 +82,12 @@ https://${domain}`;
         onClick={handlePrintPdf}
         className={`px-3.5 py-2 rounded-xl text-xs font-bold border transition-all flex items-center gap-1.5 ${
           isDark
-            ? 'bg-slate-900 border-slate-700 text-slate-200 hover:bg-slate-800'
-            : 'bg-white border-slate-300 text-slate-800 hover:bg-slate-100 shadow-xs'
+            ? 'bg-[#121419] border-white/10 text-[#F6F6F4] hover:border-[#C88339]/50'
+            : 'bg-white border-[#E4E5E9] text-[#181818] hover:border-[#B87333]/50 shadow-2xs'
         }`}
         title="Export or print clean PDF report without header/footer UI"
       >
-        <Printer className="w-3.5 h-3.5 text-cyan-500" />
+        <Printer className="w-3.5 h-3.5 text-[#B9732F]" />
         <span>Export PDF Report</span>
       </button>
 
@@ -95,12 +95,12 @@ https://${domain}`;
         onClick={handleDownloadJson}
         className={`px-3 py-2 rounded-xl text-xs font-bold border transition-all flex items-center gap-1.5 ${
           isDark
-            ? 'bg-slate-900 border-slate-700 text-slate-300 hover:bg-slate-800'
-            : 'bg-white border-slate-300 text-slate-700 hover:bg-slate-100 shadow-xs'
+            ? 'bg-[#121419] border-white/10 text-[#9CA3AF] hover:border-[#C88339]/50'
+            : 'bg-white border-[#E4E5E9] text-[#52565E] hover:border-[#B87333]/50 shadow-2xs'
         }`}
         title="Download raw audit JSON dataset"
       >
-        <Download className="w-3.5 h-3.5 text-blue-500" />
+        <Download className="w-3.5 h-3.5 text-[#E5A956]" />
         <span>JSON</span>
       </button>
     </div>

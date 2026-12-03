@@ -19,12 +19,12 @@ export default function EeatAnalyzerPage() {
   const [loading, setLoading] = useState(false);
   const [result, setResult] = useState<any | null>(null);
 
-  const sampleDomains = ['swiggy.com', 'stripe.com', 'nike.in', 'rajaranicoaching.com', 'solospider.ai'];
+  const sampleDomains = ['swiggy.com', 'stripe.com', 'nike.in', 'rajaranicoaching.com', 'tangentcore.in'];
 
   const handleAnalyze = async (targetDomain?: string) => {
     const domainToAudit = targetDomain || domainInput;
     if (!domainToAudit.trim()) {
-      toast.error('Please enter a website domain (e.g. solospider.ai or nike.in)');
+      toast.error('Please enter a website domain (e.g. tangentcore.in or nike.in)');
       return;
     }
 
@@ -86,7 +86,7 @@ export default function EeatAnalyzerPage() {
                 required
                 value={domainInput}
                 onChange={(e) => setDomainInput(e.target.value)}
-                placeholder="e.g. solospider.ai or nike.in"
+                placeholder="e.g. tangentcore.in or nike.in"
                 className={`w-full ${
                   isDark
                     ? 'bg-[#1B1C1F] border-white/10 text-white placeholder-[#B7B7B5]/60 focus:border-[#C7A15A]'
