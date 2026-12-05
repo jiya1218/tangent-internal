@@ -1,7 +1,7 @@
 'use client';
 
 import React from 'react';
-import { ColdEmailCrowdHero } from '@/components/ui/cold-email-crowd-hero';
+import CoreHero from '@/components/ui/syntra-hero';
 import { useTheme } from '@/components/theme-provider';
 
 interface TangentHeroProps {
@@ -25,11 +25,11 @@ export function TangentHero({
     <section
       id="hero"
       aria-label="TangentCore AI Search Visibility Hero"
-      className={`relative w-full h-[calc(100dvh-5rem)] min-h-[640px] max-h-[900px] border-b transition-colors duration-300 ${
+      className={`relative w-full min-h-[calc(100dvh-5rem)] border-b transition-colors duration-300 ${
         dark ? 'border-white/10 bg-[#090A0D]' : 'border-[#E5E3DF] bg-[#FBF8F2]'
       }`}
     >
-      <ColdEmailCrowdHero
+      <CoreHero
         mode={dark ? 'dark' : 'light'}
         domainValue={searchUrl}
         onDomainChange={onSearchUrlChange}
@@ -42,7 +42,7 @@ export function TangentHero({
           onSearchUrlChange?.(clean);
           onAuditDomain?.(clean);
         }}
-        className="h-full w-full"
+        className="w-full"
       />
     </section>
   );

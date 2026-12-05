@@ -14,6 +14,9 @@ import { TangentHero } from '@/components/ui/tangent-hero';
 import { AgencyPipelineDiagram } from '@/components/ui/agency-pipeline-diagram';
 import { Footer } from '@/components/footer';
 import { ScrollReveal, StaggerContainer, StaggerItem } from '@/components/ui/scroll-reveal';
+import { AnimatedCounter, LiveEngineStrip, LiveOverviewCard, LiveSchemaCard } from '@/components/ui/section-animations';
+import { motion, AnimatePresence } from 'framer-motion';
+import { soundEngine } from '@/lib/sound-engine';
 
 import { useTheme } from '@/components/theme-provider';
 import { Navbar } from '@/components/navbar';
@@ -159,20 +162,8 @@ export default function HomePage() {
                 </span>
               </div>
 
-              {/* 6 AI Engine Badges - Perfectly Grid & Flex Aligned */}
-              <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-6 gap-2.5 sm:gap-3 w-full xl:w-auto">
-                {['ChatGPT-4o', 'Google Gemini', 'Perplexity Pro', 'Claude 3.5', 'DeepSeek R1', 'xAI Grok 2'].map((engine) => (
-                  <div
-                    key={engine}
-                    className={`px-3 py-2 rounded-xl border text-xs font-bold flex items-center justify-center gap-2 whitespace-nowrap ${
-                      isDark ? 'bg-[#1B1C1F] border-white/10 text-[#F6F6F4]' : 'bg-white border-[#E5E3DF] text-[#181818]'
-                    } shadow-xs transition-transform hover:scale-105`}
-                  >
-                    <Bot className="w-3.5 h-3.5 text-[#C7A15A] shrink-0" />
-                    <span>{engine}</span>
-                  </div>
-                ))}
-              </div>
+              {/* 6 AI Engine Badges - Live Scanning Cycle */}
+              <LiveEngineStrip isDark={isDark} />
 
             </div>
           </div>
@@ -218,90 +209,14 @@ export default function HomePage() {
               </div>
 
               <div className="lg:col-span-7">
-                <div className={`p-8 rounded-3xl border ${
-                  isDark ? 'bg-[#1B1C1F] border-white/10' : 'bg-white border-[#E5E3DF] shadow-xl'
-                } space-y-4 hover-luxury-lift`}>
-                  <div className="flex items-center justify-between pb-4 border-b border-white/10">
-                    <span className="text-xs font-mono text-[#C7A15A] font-bold">PROSPECT &amp; CLIENT AI OVERVIEW</span>
-                    <span className="px-3 py-1 rounded-full bg-[#C7A15A]/15 text-[#C7A15A] text-[10px] font-mono font-bold uppercase">
-                      CLIENT-READY AUDIT
-                    </span>
-                  </div>
-                  <div className="grid grid-cols-3 gap-3 text-xs font-mono">
-                    <div className={`p-4 rounded-2xl border ${isDark ? 'bg-[#121315] border-white/10' : 'bg-[#F6F5F3] border-[#E5E3DF]'}`}>
-                      <span className="block text-[10px] text-[#B7B7B5]">Models Monitored</span>
-                      <span className="text-base sm:text-lg font-bold text-[#C7A15A]">6 Active</span>
-                    </div>
-                    <div className={`p-4 rounded-2xl border ${isDark ? 'bg-[#121315] border-white/10' : 'bg-[#F6F5F3] border-[#E5E3DF]'}`}>
-                      <span className="block text-[10px] text-[#B7B7B5]">Citation Coverage</span>
-                      <span className="text-base sm:text-lg font-bold text-[#C7A15A]">94%</span>
-                    </div>
-                    <div className={`p-4 rounded-2xl border ${isDark ? 'bg-[#121315] border-white/10' : 'bg-[#F6F5F3] border-[#E5E3DF]'}`}>
-                      <span className="block text-[10px] text-[#B7B7B5]">Average Position</span>
-                      <span className="text-base sm:text-lg font-bold text-[#B87333]">#1.8</span>
-                    </div>
-                  </div>
-
-                  {/* Thin Divider & Status List */}
-                  <div className="border-t border-white/10 pt-4">
-                    <div className="grid grid-cols-2 sm:grid-cols-3 gap-2.5 text-xs font-mono font-medium">
-                      <div className="flex items-center gap-1.5 text-emerald-400">
-                        <CheckCircle2 className="w-3.5 h-3.5 shrink-0" />
-                        <span>ChatGPT — Referenced</span>
-                      </div>
-                      <div className="flex items-center gap-1.5 text-emerald-400">
-                        <CheckCircle2 className="w-3.5 h-3.5 shrink-0" />
-                        <span>Gemini — Referenced</span>
-                      </div>
-                      <div className="flex items-center gap-1.5 text-emerald-400">
-                        <CheckCircle2 className="w-3.5 h-3.5 shrink-0" />
-                        <span>Claude — Referenced</span>
-                      </div>
-                      <div className="flex items-center gap-1.5 text-emerald-400">
-                        <CheckCircle2 className="w-3.5 h-3.5 shrink-0" />
-                        <span>Perplexity — Position #2</span>
-                      </div>
-                      <div className="flex items-center gap-1.5 text-emerald-400">
-                        <CheckCircle2 className="w-3.5 h-3.5 shrink-0" />
-                        <span>Grok — Position #1</span>
-                      </div>
-                      <div className="flex items-center gap-1.5 text-amber-400">
-                        <span className="font-bold shrink-0">⚠️</span>
-                        <span>DeepSeek — Limited Coverage</span>
-                      </div>
-                    </div>
-                  </div>
-
-                </div>
+                <LiveOverviewCard isDark={isDark} />
               </div>
             </ScrollReveal>
 
             {/* Block 2 */}
             <ScrollReveal variant="fadeUp" className="grid grid-cols-1 lg:grid-cols-12 gap-12 items-center lg:flex-row-reverse">
               <div className="lg:col-span-7 lg:order-1">
-                <div className={`p-8 rounded-3xl border ${
-                  isDark ? 'bg-[#1B1C1F] border-white/10' : 'bg-white border-[#E5E3DF] shadow-xl'
-                } space-y-4 hover-luxury-lift`}>
-                  <div className="flex items-center justify-between pb-4 border-b border-white/10">
-                    <span className="text-xs font-mono text-[#B87333] font-bold uppercase">AI SCHEMA INTELLIGENCE</span>
-                    <span className="px-3 py-1 rounded-full bg-[#C7A15A]/15 text-[#C7A15A] text-[10px] font-mono font-bold uppercase">
-                      AI OPTIMIZED
-                    </span>
-                  </div>
-                  <div className={`p-4 rounded-2xl border font-mono text-xs ${
-                    isDark ? 'bg-[#0B0B0C] border-white/10 text-[#C7A15A]' : 'bg-[#F6F5F3] border-[#E5E3DF] text-[#B87333]'
-                  }`}>
-                    <pre><code>{`{
-  "@context": "https://schema.org",
-  "@type": "Organization",
-  "name": "TangentCore",
-  "sameAs": [
-    "https://linkedin.com/company/tangentcore"
-  ],
-  "url": "https://tangentcore.in"
-}`}</code></pre>
-                  </div>
-                </div>
+                <LiveSchemaCard isDark={isDark} />
               </div>
 
               <div className="lg:col-span-5 space-y-6 lg:order-2">
@@ -385,13 +300,25 @@ export default function HomePage() {
                   href: '/tools/citation-sov',
                 },
               ].map((solution, idx) => (
-                <ScrollReveal key={idx} variant="fadeUp" delay={idx * 0.15}>
-                  <Link href={solution.href} className="block h-full">
-                    <div className={`p-8 rounded-3xl border ${
-                      isDark ? 'bg-[#1B1C1F] border-white/10 hover:border-[#C7A15A]/40' : 'bg-white border-[#E5E3DF] hover:border-[#B87333]/40 shadow-lg'
-                    } space-y-6 hover-luxury-lift h-full flex flex-col justify-between cursor-pointer group transition-all`}>
+                <ScrollReveal key={idx} variant="fadeUp" delay={idx * 0.12}>
+                  <Link
+                    href={solution.href}
+                    onClick={() => soundEngine.playUiTick()}
+                    className="block h-full"
+                  >
+                    <motion.div
+                      whileHover={{ y: -6 }}
+                      transition={{ type: 'spring', stiffness: 320, damping: 22 }}
+                      className={`relative p-8 rounded-3xl border overflow-hidden ${
+                        isDark ? 'bg-[#1B1C1F] border-white/10 hover:border-[#C7A15A]/50' : 'bg-white border-[#E5E3DF] hover:border-[#B87333]/50 shadow-lg'
+                      } space-y-6 h-full flex flex-col justify-between cursor-pointer group transition-colors`}
+                    >
+                      <span
+                        aria-hidden="true"
+                        className="absolute top-0 inset-x-0 h-[2px] bg-gradient-to-r from-transparent via-[#E5A956] to-transparent scale-x-0 group-hover:scale-x-100 transition-transform duration-500"
+                      />
                       <div className="space-y-4">
-                        <div className="w-12 h-12 rounded-2xl bg-[#B87333]/15 text-[#C7A15A] flex items-center justify-center group-hover:scale-110 transition-transform">
+                        <div className="w-12 h-12 rounded-2xl bg-[#B87333]/15 text-[#C7A15A] flex items-center justify-center group-hover:scale-110 group-hover:rotate-3 transition-transform duration-300">
                           <solution.icon className="w-6 h-6" />
                         </div>
                         <h3 className={`text-xl font-bold ${isDark ? 'text-[#F6F6F4]' : 'text-[#181818]'} group-hover:text-[#C7A15A] transition-colors`}>
@@ -404,9 +331,9 @@ export default function HomePage() {
 
                       <div className="pt-4 border-t border-white/10 flex items-center justify-between text-xs font-mono font-bold text-[#C7A15A]">
                         <span>{solution.metric}</span>
-                        <ChevronRight className="w-4 h-4 text-[#B87333] group-hover:translate-x-1 transition-transform" />
+                        <ChevronRight className="w-4 h-4 text-[#B87333] group-hover:translate-x-1.5 transition-transform" />
                       </div>
-                    </div>
+                    </motion.div>
                   </Link>
                 </ScrollReveal>
               ))}
@@ -434,8 +361,8 @@ export default function HomePage() {
           {/* Interactive Flow Diagram */}
           <AgencyPipelineDiagram isDark={isDark} />
 
-          {/* Complete 12-Module Agency Bento Grid */}
-          <div className="mt-12 grid grid-cols-2 md:grid-cols-3 lg:grid-cols-6 gap-3.5">
+            {/* Complete 12-Module Agency Bento Grid */}
+          <StaggerContainer stagger={0.07} className="mt-12 grid grid-cols-2 md:grid-cols-3 lg:grid-cols-6 gap-3.5">
             {[
               { title: 'AEO / GEO Suite', desc: '6-LLM Citations & Fan-Outs', href: '/dashboard/aeo' },
               { title: 'SEO & Rank Tracker', desc: 'Vitals, Fixes & Keywords', href: '/dashboard/seo' },
@@ -444,20 +371,27 @@ export default function HomePage() {
               { title: 'PR Outreach & Links', desc: 'Pitch Automation & Verifier', href: '/dashboard/backlinks' },
               { title: 'Social, Media & Ads', desc: 'Calendar, Visuals & ROAS', href: '/dashboard/social' },
             ].map((mod) => (
-              <Link
-                key={mod.href}
-                href={mod.href}
-                className={`p-4 rounded-2xl border transition-all hover:-translate-y-1 ${
-                  isDark
-                    ? 'bg-[#15171C]/90 border-white/10 hover:border-[#C7A15A]/50'
-                    : 'bg-white border-[#E5E3DF] hover:border-[#B87333]/50 shadow-sm'
-                }`}
-              >
-                <div className="text-xs font-extrabold text-[#C7A15A]">{mod.title}</div>
-                <div className={`text-[11px] mt-1 ${isDark ? 'text-[#B7B7B5]' : 'text-[#5C5C5C]'}`}>{mod.desc}</div>
-              </Link>
+              <StaggerItem key={mod.href} variant="scaleUp">
+                <Link
+                  href={mod.href}
+                  onClick={() => soundEngine.playUiTick()}
+                  className={`block h-full p-4 rounded-2xl border transition-all hover:-translate-y-1.5 group ${
+                    isDark
+                      ? 'bg-[#15171C]/90 border-white/10 hover:border-[#C7A15A]/60'
+                      : 'bg-white border-[#E5E3DF] hover:border-[#B87333]/60 shadow-sm hover:shadow-md'
+                  }`}
+                >
+                  <div className="flex items-center justify-between gap-2">
+                    <span className="text-xs font-extrabold text-[#C7A15A] group-hover:translate-x-0.5 transition-transform">
+                      {mod.title}
+                    </span>
+                    <span className="h-1.5 w-1.5 rounded-full bg-[#C7A15A]/45 group-hover:bg-[#E5A956] transition-colors shrink-0" />
+                  </div>
+                  <div className={`text-[11px] mt-1 ${isDark ? 'text-[#B7B7B5]' : 'text-[#5C5C5C]'}`}>{mod.desc}</div>
+                </Link>
+              </StaggerItem>
             ))}
-          </div>
+          </StaggerContainer>
         </section>
 
 
@@ -477,58 +411,93 @@ export default function HomePage() {
               </h2>
             </ScrollReveal>
 
-            {/* Tabs */}
+            {/* Sliding Pill Tabs */}
             <div className="flex flex-wrap justify-center gap-3">
-              {industries.map((ind, idx) => (
-                <button
-                  suppressHydrationWarning
-                  key={idx}
-                  onClick={() => setActiveIndustryTab(idx)}
-                  className={`px-6 py-3 rounded-2xl text-xs font-bold transition-all border ${
-                    activeIndustryTab === idx
-                      ? 'bg-[#C7A15A] text-[#111111] border-[#C7A15A] shadow-md'
-                      : isDark
-                      ? 'bg-[#1B1C1F] border-white/10 text-[#B7B7B5] hover:text-white'
-                      : 'bg-white border-[#E5E3DF] text-[#5C5C5C] hover:text-[#181818]'
-                  }`}
-                >
-                  {ind.title}
-                </button>
-              ))}
+              {industries.map((ind, idx) => {
+                const isSelected = activeIndustryTab === idx;
+                return (
+                  <button
+                    suppressHydrationWarning
+                    key={idx}
+                    onClick={() => {
+                      soundEngine.playUiTick();
+                      setActiveIndustryTab(idx);
+                    }}
+                    className={`relative px-6 py-3 rounded-2xl text-xs font-bold transition-colors border cursor-pointer ${
+                      isSelected
+                        ? 'text-[#111111] border-[#C7A15A]'
+                        : isDark
+                        ? 'bg-[#1B1C1F] border-white/10 text-[#B7B7B5] hover:text-white'
+                        : 'bg-white border-[#E5E3DF] text-[#5C5C5C] hover:text-[#181818]'
+                    }`}
+                  >
+                    {isSelected && (
+                      <motion.span
+                        layoutId="industry-active-pill"
+                        transition={{ type: 'spring', stiffness: 380, damping: 30 }}
+                        className="absolute inset-0 rounded-2xl bg-[#C7A15A] shadow-md pointer-events-none"
+                      />
+                    )}
+                    <span className="relative z-10">{ind.title}</span>
+                  </button>
+                );
+              })}
             </div>
 
-            {/* Active Tab Panel */}
-            <div className={`p-8 sm:p-12 rounded-3xl border ${
+            {/* Active Tab Panel with Smooth Cross-Fade */}
+            <div className={`p-8 sm:p-12 rounded-3xl border overflow-hidden ${
               isDark ? 'bg-[#1B1C1F] border-white/10' : 'bg-white border-[#E5E3DF] shadow-xl'
-            } grid grid-cols-1 lg:grid-cols-12 gap-8 items-center`}>
-              <div className="lg:col-span-7 space-y-4">
-                <span className="text-xs font-mono text-[#C7A15A] font-bold uppercase">
-                  {industries[activeIndustryTab].metrics}
-                </span>
-                <h3 className="text-2xl font-extrabold">
-                  {industries[activeIndustryTab].title}
-                </h3>
-                <p className={`text-sm leading-[1.7] ${isDark ? 'text-[#B7B7B5]' : 'text-[#5C5C5C]'}`}>
-                  {industries[activeIndustryTab].description}
-                </p>
-                <div className="pt-4 space-y-2">
-                  {industries[activeIndustryTab].features.map((feat, fIdx) => (
-                    <div key={fIdx} className="flex items-center gap-2 text-xs font-semibold">
-                      <CheckCircle2 className="w-4 h-4 text-[#B87333]" />
-                      <span>{feat}</span>
+            }`}>
+              <AnimatePresence mode="wait">
+                <motion.div
+                  key={activeIndustryTab}
+                  initial={{ opacity: 0, y: 12 }}
+                  animate={{ opacity: 1, y: 0 }}
+                  exit={{ opacity: 0, y: -10 }}
+                  transition={{ duration: 0.28, ease: [0.22, 1, 0.36, 1] }}
+                  className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-center"
+                >
+                  <div className="lg:col-span-7 space-y-4">
+                    <span className="text-xs font-mono text-[#C7A15A] font-bold uppercase">
+                      {industries[activeIndustryTab].metrics}
+                    </span>
+                    <h3 className="text-2xl font-extrabold">
+                      {industries[activeIndustryTab].title}
+                    </h3>
+                    <p className={`text-sm leading-[1.7] ${isDark ? 'text-[#B7B7B5]' : 'text-[#5C5C5C]'}`}>
+                      {industries[activeIndustryTab].description}
+                    </p>
+                    <div className="pt-4 space-y-2">
+                      {industries[activeIndustryTab].features.map((feat, fIdx) => (
+                        <motion.div
+                          key={feat}
+                          initial={{ opacity: 0, x: -8 }}
+                          animate={{ opacity: 1, x: 0 }}
+                          transition={{ duration: 0.28, delay: fIdx * 0.06 }}
+                          className="flex items-center gap-2 text-xs font-semibold"
+                        >
+                          <CheckCircle2 className="w-4 h-4 text-[#B87333]" />
+                          <span>{feat}</span>
+                        </motion.div>
+                      ))}
                     </div>
-                  ))}
-                </div>
-              </div>
+                  </div>
 
-              <div className="lg:col-span-5 flex justify-center">
-                <div className="w-32 h-32 rounded-3xl bg-[#B87333]/15 text-[#C7A15A] flex items-center justify-center border border-[#B87333]/30 shadow-inner transition-all">
-                  {(() => {
-                    const ActiveIcon = industries[activeIndustryTab].icon;
-                    return <ActiveIcon className="w-16 h-16" />;
-                  })()}
-                </div>
-              </div>
+                  <div className="lg:col-span-5 flex justify-center">
+                    <motion.div
+                      initial={{ scale: 0.85, rotate: -6, opacity: 0 }}
+                      animate={{ scale: 1, rotate: 0, opacity: 1 }}
+                      transition={{ type: 'spring', stiffness: 280, damping: 20 }}
+                      className="w-32 h-32 rounded-3xl bg-[#B87333]/15 text-[#C7A15A] flex items-center justify-center border border-[#B87333]/30 shadow-inner"
+                    >
+                      {(() => {
+                        const ActiveIcon = industries[activeIndustryTab].icon;
+                        return <ActiveIcon className="w-16 h-16" />;
+                      })()}
+                    </motion.div>
+                  </div>
+                </motion.div>
+              </AnimatePresence>
             </div>
           </div>
         </section>
@@ -550,7 +519,17 @@ export default function HomePage() {
             </p>
           </ScrollReveal>
 
-          <div className="space-y-8 max-w-3xl mx-auto">
+          <div className="relative space-y-8 max-w-3xl mx-auto">
+            {/* Animated Vertical Golden Connector Spine */}
+            <motion.div
+              aria-hidden="true"
+              initial={{ scaleY: 0 }}
+              whileInView={{ scaleY: 1 }}
+              viewport={{ once: true, amount: 0.2 }}
+              transition={{ duration: 0.9, ease: [0.22, 1, 0.36, 1] }}
+              style={{ originY: 0 }}
+              className="absolute left-6 top-6 bottom-6 w-[2px] bg-gradient-to-b from-[#E5A956] via-[#B87333]/60 to-transparent pointer-events-none"
+            />
             {[
               {
                 step: '01',
@@ -577,12 +556,12 @@ export default function HomePage() {
                 badge: 'Client Retention',
               },
             ].map((st, idx) => (
-              <ScrollReveal key={idx} variant="fadeUp" delay={idx * 0.1} className="flex gap-6 items-start">
-                <div className="w-12 h-12 mt-1 rounded-2xl bg-[#C7A15A] text-[#111111] flex items-center justify-center shrink-0 font-mono font-extrabold text-sm shadow-md">
+              <ScrollReveal key={idx} variant="fadeLeft" delay={idx * 0.1} className="relative z-10 flex gap-6 items-start group">
+                <div className="w-12 h-12 mt-1 rounded-2xl bg-[#C7A15A] text-[#111111] flex items-center justify-center shrink-0 font-mono font-extrabold text-sm shadow-md group-hover:scale-110 group-hover:shadow-[#E5A956]/40 transition-all duration-300">
                   {st.step}
                 </div>
-                <div className={`p-6 rounded-2xl border flex-1 ${
-                  isDark ? 'bg-[#1B1C1F] border-white/10' : 'bg-white border-[#E5E3DF] shadow-md'
+                <div className={`p-6 rounded-2xl border flex-1 transition-all duration-300 group-hover:translate-x-1 ${
+                  isDark ? 'bg-[#1B1C1F] border-white/10 group-hover:border-[#E5A956]/40' : 'bg-white border-[#E5E3DF] shadow-md group-hover:border-[#B9732F]/40'
                 }`}>
                   <div className="flex items-center gap-3 mb-1 flex-wrap">
                     <h3 className="text-lg font-bold">{st.title}</h3>
@@ -607,14 +586,19 @@ export default function HomePage() {
           <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
             <div className="grid grid-cols-2 lg:grid-cols-4 gap-8 text-center">
               {[
-                { number: '6', label: 'AI Engines Audited' },
-                { number: '106+', label: 'Client Audit Signals' },
-                { number: '12', label: 'Free Agency Lead Tools' },
-                { number: '99.9%', label: 'Agency Platform Uptime' },
+                { target: 6, suffix: '', decimals: 0, label: 'AI Engines Audited' },
+                { target: 106, suffix: '+', decimals: 0, label: 'Client Audit Signals' },
+                { target: 12, suffix: '', decimals: 0, label: 'Free Agency Lead Tools' },
+                { target: 99.9, suffix: '%', decimals: 1, label: 'Agency Platform Uptime' },
               ].map((stat, idx) => (
                 <ScrollReveal key={idx} variant="scaleUp" delay={idx * 0.1} className="space-y-2">
                   <span className="text-4xl sm:text-6xl font-black champagne-gradient-text block">
-                    {stat.number}
+                    <AnimatedCounter
+                      target={stat.target}
+                      suffix={stat.suffix}
+                      decimals={stat.decimals}
+                      duration={1.3 + idx * 0.15}
+                    />
                   </span>
                   <span className={`text-xs font-mono font-bold uppercase tracking-wider ${
                     isDark ? 'text-[#B7B7B5]' : 'text-[#5C5C5C]'
@@ -834,29 +818,53 @@ export default function HomePage() {
           </ScrollReveal>
 
           <div className="space-y-4">
-            {faqs.map((faq, idx) => (
-              <ScrollReveal key={idx} variant="fadeUp" delay={idx * 0.08}>
-                <div className={`rounded-2xl border ${
-                  isDark ? 'bg-[#1B1C1F] border-white/10' : 'bg-white border-[#E5E3DF]'
-                } overflow-hidden`}>
-                  <button
-                    suppressHydrationWarning
-                    onClick={() => setActiveFaq(activeFaq === idx ? null : idx)}
-                    className="w-full p-6 text-left font-bold text-sm sm:text-base flex justify-between items-center gap-4"
-                  >
-                    <span>{faq.q}</span>
-                    <span className="text-[#C7A15A] font-mono text-xl">{activeFaq === idx ? '−' : '+'}</span>
-                  </button>
-                  {activeFaq === idx && (
-                    <div className={`px-6 pb-6 text-xs sm:text-sm leading-[1.7] ${
-                      isDark ? 'text-[#B7B7B5]' : 'text-[#5C5C5C]'
-                    } border-t border-white/10 pt-4`}>
-                      {faq.a}
-                    </div>
-                  )}
-                </div>
-              </ScrollReveal>
-            ))}
+            {faqs.map((faq, idx) => {
+              const isOpen = activeFaq === idx;
+              return (
+                <ScrollReveal key={idx} variant="fadeUp" delay={idx * 0.08}>
+                  <div className={`rounded-2xl border transition-colors duration-200 ${
+                    isDark
+                      ? isOpen ? 'bg-[#1B1C1F] border-[#E5A956]/40' : 'bg-[#1B1C1F] border-white/10'
+                      : isOpen ? 'bg-white border-[#B9732F]/40 shadow-md' : 'bg-white border-[#E5E3DF]'
+                  } overflow-hidden`}>
+                    <button
+                      suppressHydrationWarning
+                      onClick={() => {
+                        soundEngine.playUiTick();
+                        setActiveFaq(isOpen ? null : idx);
+                      }}
+                      className="w-full p-6 text-left font-bold text-sm sm:text-base flex justify-between items-center gap-4 cursor-pointer"
+                    >
+                      <span>{faq.q}</span>
+                      <motion.span
+                        animate={{ rotate: isOpen ? 45 : 0 }}
+                        transition={{ duration: 0.2 }}
+                        className="text-[#C7A15A] font-mono text-2xl leading-none shrink-0"
+                      >
+                        +
+                      </motion.span>
+                    </button>
+                    <AnimatePresence initial={false}>
+                      {isOpen && (
+                        <motion.div
+                          initial={{ height: 0, opacity: 0 }}
+                          animate={{ height: 'auto', opacity: 1 }}
+                          exit={{ height: 0, opacity: 0 }}
+                          transition={{ duration: 0.26, ease: [0.22, 1, 0.36, 1] }}
+                          className="overflow-hidden"
+                        >
+                          <div className={`px-6 pb-6 text-xs sm:text-sm leading-[1.7] ${
+                            isDark ? 'text-[#B7B7B5] border-white/10' : 'text-[#5C5C5C] border-[#E5E3DF]'
+                          } border-t pt-4`}>
+                            {faq.a}
+                          </div>
+                        </motion.div>
+                      )}
+                    </AnimatePresence>
+                  </div>
+                </ScrollReveal>
+              );
+            })}
           </div>
         </section>
 
@@ -865,6 +873,12 @@ export default function HomePage() {
         <section className={`py-24 sm:py-32 relative overflow-hidden border-t ${
           isDark ? 'bg-[#121315] border-white/10' : 'bg-[#F6F5F3] border-[#E5E3DF]'
         }`}>
+          <motion.div
+            aria-hidden="true"
+            animate={{ scale: [1, 1.08, 1], opacity: [0.35, 0.55, 0.35] }}
+            transition={{ duration: 7, repeat: Infinity, ease: 'easeInOut' }}
+            className="absolute left-1/2 top-1/2 -translate-x-1/2 -translate-y-1/2 w-[540px] h-[280px] rounded-full blur-3xl pointer-events-none bg-gradient-to-r from-[#E5A956]/25 via-[#B9732F]/20 to-[#E5A956]/25"
+          />
           <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 text-center space-y-8 relative z-10">
             <ScrollReveal variant="fadeUp" className="space-y-4">
               <span className="text-xs font-mono text-[#C7A15A] font-bold uppercase tracking-widest">

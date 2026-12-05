@@ -90,7 +90,7 @@ export function Navbar({
         
         {/* Left: Brand Logo */}
         <div className="flex items-center shrink-0">
-          <BrandLogo isDark={isDark} size="md" subtitle="AI SEARCH & AGENCY OS" />
+          <BrandLogo isDark={isDark} size="md" subtitle="INTELLIGENT ROUTING ENGINE" />
         </div>
 
         {/* Center: Main Navigation Menu Links (Responsive Flex without Absolute Overlap) */}
