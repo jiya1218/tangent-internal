@@ -56,15 +56,41 @@ export interface StudioCategories {
   overall: number;
 }
 
+export interface CompetitorProfileItem {
+  domain: string;
+  name: string;
+  positioning: string;
+  keyStrength: string;
+}
+
+export interface WebsiteIntelligenceProfile {
+  niche: string;
+  businessModel: string;
+  targetAudience: string;
+  primaryOfferings: string[];
+  marketRegion: string;
+  language: string;
+  brandColors: string[];
+  socialLinks: string[];
+  contactEmail: string;
+  logoCandidates: string[];
+  competitorProfiles?: CompetitorProfileItem[];
+}
+
 export interface PageGeoAuditResult {
   url: string;
   domain: string;
   brandName: string;
   brandAliases?: string[];
+  brandTagline?: string;
+  niche?: string;
   title: string;
   description: string;
   categoryDescription: string;
   faviconUrl: string;
+  logoUrl?: string;
+  ogImageUrl?: string;
+  websiteDetails?: WebsiteIntelligenceProfile;
   responseTimeMs: number;
   wordCount: number;
   isJsOnly: boolean;
@@ -117,36 +143,63 @@ export interface PageGeoAuditResult {
 /** Fetch a domain's favicon URL using Google's public favicon service */
 export function getFaviconUrl(domain: string): string {
   const cleanDomain = domain.replace(/^(https?:\/\/)?(www\.)?/, '').split('/')[0];
-  return `https://www.google.com/s2/favicons?domain=${cleanDomain}&sz=64`;
+  return `https://www.google.com/s2/favicons?domain=${cleanDomain}&sz=128`;
+}
+
+/** Resolve relative, protocol-relative, or path URLs against the audited domain */
+export function resolveSiteAssetUrl(raw: string | undefined | null, domain: string): string {
+  if (!raw) return '';
+  let val = String(raw).trim().replace(/&amp;/g, '&');
+  if (!val || val.startsWith('data:image/gif;base64,R0lGOD')) return '';
+  if (val.startsWith('data:')) return val;
+  if (val.startsWith('//')) return `https:${val}`;
+  if (val.startsWith('http://')) {
+    // Keep same origin or upgrade http for display safety
+    return val.replace(/^http:\/\//i, 'https://');
+  }
+  if (val.startsWith('https://')) return val;
+  if (val.startsWith('/')) return `https://${domain}${val}`;
+  return `https://${domain}/${val.replace(/^\.\//, '')}`;
 }
 
 /**
- * Fetch raw HTML simulating an AI crawler (Dual-Fetch pre-JS HTML)
+ * Fetch raw HTML simulating an AI crawler (Dual-Fetch pre-JS HTML) with Chrome UA fallback
  */
-async function fetchPageRawHtml(targetUrl: string): Promise<{ html: string; status: number; responseTimeMs: number }> {
+async function fetchPageRawHtml(targetUrl: string): Promise<{ html: string; status: number; responseTimeMs: number; finalUrl: string }> {
   const startTime = Date.now();
-  try {
-    const res = await fetch(targetUrl, {
-      method: 'GET',
-      headers: {
-        'User-Agent': 'Mozilla/5.0 (compatible; GPTBot/1.2; +https://openai.com/gptbot)',
-        'Accept': 'text/html,application/xhtml+xml,application/xml;q=0.9,*/*;q=0.8',
-        'Accept-Language': 'en-US,en;q=0.9',
-      },
-      signal: AbortSignal.timeout(12000),
-      redirect: 'follow',
-    });
+  const userAgents = [
+    'Mozilla/5.0 (compatible; GPTBot/1.2; +https://openai.com/gptbot)',
+    'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/126.0.0.0 Safari/537.36',
+  ];
 
-    const html = await res.text();
-    return {
-      html,
-      status: res.status,
-      responseTimeMs: Date.now() - startTime,
-    };
-  } catch (err: any) {
-    console.warn(`[Dual-Fetch] Failed to fetch ${targetUrl}:`, err.message);
-    return { html: '', status: 0, responseTimeMs: Date.now() - startTime };
+  for (const ua of userAgents) {
+    try {
+      const res = await fetch(targetUrl, {
+        method: 'GET',
+        headers: {
+          'User-Agent': ua,
+          'Accept': 'text/html,application/xhtml+xml,application/xml;q=0.9,*/*;q=0.8',
+          'Accept-Language': 'en-US,en;q=0.9',
+        },
+        signal: AbortSignal.timeout(12000),
+        redirect: 'follow',
+      });
+
+      const html = await res.text();
+      if (res.ok && html && html.length > 400 && !html.includes('Just a moment...') && !html.includes('Attention Required!')) {
+        return {
+          html,
+          status: res.status,
+          responseTimeMs: Date.now() - startTime,
+          finalUrl: res.url || targetUrl,
+        };
+      }
+    } catch (err: any) {
+      console.warn(`[Dual-Fetch] UA attempt failed for ${targetUrl}:`, err.message);
+    }
   }
+
+  return { html: '', status: 0, responseTimeMs: Date.now() - startTime, finalUrl: targetUrl };
 }
 
 /**
@@ -317,7 +370,15 @@ export async function analyzePageGeo(
     // fallback
   }
 
-  const faviconUrl = getFaviconUrl(domain);
+  let faviconUrl = getFaviconUrl(domain);
+  let logoUrl = '';
+  let ogImageUrl = '';
+  let siteLanguage = 'en';
+  let contactEmail = '';
+  const extractedColors: string[] = [];
+  const extractedSocials: string[] = [];
+  const logoCandidates: string[] = [];
+  const headerNavLinks: string[] = [];
 
   // Kick off technical foundation signals check concurrently
   const foundationPromise = testTechnicalFoundation(domain, cleanUrl);
@@ -330,6 +391,7 @@ export async function analyzePageGeo(
 
   let rawTitle = '';
   let rawDescription = '';
+  let ogSiteName = '';
   let canonicalUrl = '';
   let h1Tags: string[] = [];
   let h2Tags: string[] = [];
@@ -341,13 +403,94 @@ export async function analyzePageGeo(
   let wordCount = 0;
   let hasRobotsNoIndex = false;
   let isJsOnly = false;
+  let hasPolicyOrLegalLinks = false;
 
   if (html) {
     const $ = cheerio.load(html);
 
     rawTitle = $('title').first().text().trim() || $('meta[property="og:title"]').attr('content') || '';
     rawDescription = $('meta[name="description"]').attr('content') || $('meta[property="og:description"]').attr('content') || '';
+    ogSiteName = $('meta[property="og:site_name"]').attr('content')?.trim() || '';
     canonicalUrl = $('link[rel="canonical"]').attr('href') || '';
+    siteLanguage = ($('html').attr('lang') || 'en').split('-')[0].toLowerCase() || 'en';
+
+    // Real Favicon discovery (HTML link icons -> Google S2 fallback)
+    const iconSelectors = [
+      'link[rel="icon"]',
+      'link[rel="shortcut icon"]',
+      'link[rel="apple-touch-icon"]',
+      'link[rel="apple-touch-icon-precomposed"]',
+    ];
+    for (const sel of iconSelectors) {
+      const href = $(sel).first().attr('href');
+      const resolved = resolveSiteAssetUrl(href, domain);
+      if (resolved) {
+        faviconUrl = resolved;
+        break;
+      }
+    }
+
+    // Real OpenGraph / Twitter visual card
+    const ogRaw =
+      $('meta[property="og:image:secure_url"]').attr('content') ||
+      $('meta[property="og:image"]').attr('content') ||
+      $('meta[name="twitter:image"]').attr('content') ||
+      '';
+    ogImageUrl = resolveSiteAssetUrl(ogRaw, domain);
+
+    // Real theme-color & CSS token palette extraction
+    const themeColor = $('meta[name="theme-color"]').attr('content')?.trim();
+    if (themeColor && /^#[0-9a-fA-F]{3,8}$/.test(themeColor)) {
+      extractedColors.push(themeColor.toUpperCase());
+    }
+    const inlineStyleText = $('style').text() || '';
+    const paletteMatches = inlineStyleText.match(/--(?:color-|brand|primary|accent|theme)[a-z0-9-]*\s*:\s*(#[0-9a-fA-F]{6})\b/gi) || [];
+    for (const pm of paletteMatches) {
+      const hex = pm.match(/#[0-9a-fA-F]{6}/i)?.[0]?.toUpperCase();
+      if (hex && hex !== '#FFFFFF' && hex !== '#000000' && !extractedColors.includes(hex) && extractedColors.length < 4) {
+        extractedColors.push(hex);
+      }
+    }
+
+    // Extract social links, policy links & contact email before stripping nav/footer
+    $('a[href]').each((_, el) => {
+      const href = ($(el).attr('href') || '').trim();
+      const lower = href.toLowerCase();
+      if (lower.startsWith('mailto:') && !contactEmail) {
+        contactEmail = href.replace(/^mailto:/i, '').split('?')[0].trim();
+      }
+      if (/linkedin\.com|instagram\.com|facebook\.com|twitter\.com|x\.com|youtube\.com|pinterest\.com/i.test(lower)) {
+        const cleanSoc = resolveSiteAssetUrl(href, domain);
+        if (cleanSoc && !extractedSocials.includes(cleanSoc) && !lower.includes('sharer') && extractedSocials.length < 6) {
+          extractedSocials.push(cleanSoc);
+        }
+      }
+      if (/privacy|terms|refund|about|contact/i.test(lower)) {
+        hasPolicyOrLegalLinks = true;
+      }
+      if (headerNavLinks.length < 10 && $(el).closest('header, nav').length > 0) {
+        const label = $(el).text().replace(/\s+/g, ' ').trim();
+        if (label && label.length >= 2 && label.length <= 32 && !headerNavLinks.includes(label)) {
+          headerNavLinks.push(label);
+        }
+      }
+    });
+
+    // Extract real header/brand <img> logos (prefer crisp SVG/logo images over hero photos)
+    $('header img, nav img, [class*="logo" i] img, img[alt*="logo" i], img[src*="logo" i], img[class*="logo" i]').each((_, el) => {
+      const src = $(el).attr('src') || $(el).attr('data-src') || '';
+      const alt = ($(el).attr('alt') || '').toLowerCase();
+      const resolved = resolveSiteAssetUrl(src, domain);
+      if (
+        resolved &&
+        !/facebook|pixel|tracker|spacer|1x1/i.test(resolved) &&
+        !alt.includes('banner') &&
+        !logoCandidates.includes(resolved) &&
+        logoCandidates.length < 6
+      ) {
+        logoCandidates.push(resolved);
+      }
+    });
 
     // Check robots meta
     const robotsMeta = $('meta[name="robots"]').attr('content') || '';
@@ -366,7 +509,89 @@ export async function analyzePageGeo(
       if (text && !h2Tags.includes(text) && h2Tags.length < 10) h2Tags.push(text);
     });
 
-    // Body text & words
+    // Parse JSON-LD schemas (handles charset suffix, CDATA, HTML comments, nested @graph & logo/sameAs extraction)
+    const ldJsonScripts = $('script[type*="ld+json" i]');
+    const recordSchemaType = (t: string) => {
+      const cleanType = String(t).trim();
+      if (!cleanType) return;
+      if (!detectedSchemas.includes(cleanType)) detectedSchemas.push(cleanType);
+      if (/FAQPage/i.test(cleanType)) hasFaqSchema = true;
+      if (/Organization|LocalBusiness|Store|Brand|Corporation/i.test(cleanType)) hasOrganizationSchema = true;
+      if (/Product|Offer/i.test(cleanType)) hasProductSchema = true;
+      if (/Service|SoftwareApplication/i.test(cleanType)) hasServiceSchema = true;
+    };
+
+    const extractFromJsonLd = (obj: any) => {
+      if (!obj) return;
+      if (Array.isArray(obj)) {
+        obj.forEach(extractFromJsonLd);
+        return;
+      }
+      if (typeof obj !== 'object') return;
+
+      if (obj['@type']) {
+        const types = Array.isArray(obj['@type']) ? obj['@type'] : [obj['@type']];
+        types.forEach(recordSchemaType);
+      }
+      const rawLogo = typeof obj.logo === 'string' ? obj.logo : obj.logo?.url || obj.logo?.contentUrl;
+      if (rawLogo) {
+        const resolvedLogo = resolveSiteAssetUrl(rawLogo, domain);
+        if (resolvedLogo && !logoCandidates.includes(resolvedLogo)) {
+          logoCandidates.unshift(resolvedLogo);
+        }
+      }
+      if (Array.isArray(obj.sameAs)) {
+        for (const s of obj.sameAs) {
+          const cleanS = resolveSiteAssetUrl(String(s), domain);
+          if (cleanS && !extractedSocials.includes(cleanS) && extractedSocials.length < 6) {
+            extractedSocials.push(cleanS);
+          }
+        }
+      }
+      if (Array.isArray(obj['@graph'])) {
+        obj['@graph'].forEach(extractFromJsonLd);
+      }
+    };
+
+    ldJsonScripts.each((_, el) => {
+      let content = ($(el).html() || '').trim();
+      if (!content) return;
+      content = content
+        .replace(/^<!--/, '')
+        .replace(/-->$/, '')
+        .replace(/\/\*<!\[CDATA\[\*\//g, '')
+        .replace(/\/\*\]\]>\*\//g, '')
+        .trim();
+      try {
+        extractFromJsonLd(JSON.parse(content));
+      } catch {
+        // Fallback regex recovery if script block had minor non-standard escaping
+        const typeMatches = content.match(/"@type"\s*:\s*"([^"]+)"/g) || [];
+        typeMatches.forEach((m) => {
+          const val = m.match(/"@type"\s*:\s*"([^"]+)"/)?.[1];
+          if (val) recordSchemaType(val);
+        });
+        const logoMatch = content.match(/"logo"\s*:\s*"([^"]+)"/);
+        if (logoMatch?.[1]) {
+          const resolvedLogo = resolveSiteAssetUrl(logoMatch[1], domain);
+          if (resolvedLogo && !logoCandidates.includes(resolvedLogo)) logoCandidates.unshift(resolvedLogo);
+        }
+      }
+    });
+
+    // Also inspect Microdata schema.org annotations if present
+    $('[itemscope][itemtype*="schema.org"]').each((_, el) => {
+      const itemType = $(el).attr('itemtype') || '';
+      const shortType = itemType.split('/').pop();
+      if (shortType) recordSchemaType(shortType);
+    });
+
+    // Choose best real logo (SVG / JSON-LD Org logo -> header img -> apple-touch-icon -> og:image -> favicon)
+    const appleIcon = resolveSiteAssetUrl($('link[rel*="apple-touch-icon"]').first().attr('href'), domain);
+    const svgCandidate = logoCandidates.find((u) => /\.svg(\?|$)/i.test(u));
+    logoUrl = svgCandidate || logoCandidates[0] || appleIcon || ogImageUrl || faviconUrl;
+
+    // Body text & words (run after extracting links/logos/scripts!)
     $('script, style, noscript, svg, nav, footer').remove();
     const bodyText = $('body').text().replace(/\s+/g, ' ').trim();
     const words = bodyText.split(/\s+/).filter(w => w.length > 0);
@@ -376,46 +601,21 @@ export async function analyzePageGeo(
     if (wordCount < 60 && html.includes('<script')) {
       isJsOnly = true;
     }
-
-    // Parse JSON-LD schemas
-    const ldJsonScripts = $('script[type="application/ld+json"]');
-    ldJsonScripts.each((_, el) => {
-      try {
-        const content = $(el).html() || '';
-        const parsed = JSON.parse(content);
-        const extractTypes = (obj: any) => {
-          if (!obj) return;
-          if (Array.isArray(obj)) {
-            obj.forEach(extractTypes);
-          } else if (typeof obj === 'object') {
-            if (obj['@type']) {
-              const types = Array.isArray(obj['@type']) ? obj['@type'] : [obj['@type']];
-              types.forEach((t: string) => {
-                if (!detectedSchemas.includes(t)) detectedSchemas.push(t);
-                if (/FAQPage/i.test(t)) hasFaqSchema = true;
-                if (/Organization/i.test(t)) hasOrganizationSchema = true;
-                if (/Product/i.test(t)) hasProductSchema = true;
-                if (/Service/i.test(t)) hasServiceSchema = true;
-              });
-            }
-            if (obj['@graph'] && Array.isArray(obj['@graph'])) {
-              obj['@graph'].forEach(extractTypes);
-            }
-          }
-        };
-        extractTypes(parsed);
-      } catch {
-        // ignore malformed JSON-LD
-      }
-    });
   }
 
   // 2. AI INTELLIGENCE & BUSINESS PROFILING
-  let aiBrandName = domain.split('.')[0].toUpperCase();
-  let aiBrandAliases: string[] = [];
-  let aiCategoryDescription = '';
+  let aiBrandName = ogSiteName || domain.split('.')[0].toUpperCase();
+  let aiBrandAliases: string[] = ogSiteName ? [ogSiteName] : [];
+  let aiBrandTagline = rawTitle || '';
+  let aiNiche = '';
+  let aiBusinessModel = '';
+  let aiTargetAudience = '';
+  let aiMarketRegion = domain.endsWith('.in') ? 'India' : 'Global';
+  let aiPrimaryOfferings: string[] = headerNavLinks.slice(0, 5);
+  let aiCategoryDescription = rawDescription || '';
   let aiKeywords: string[] = userKeywords;
   let aiCompetitors: string[] = userCompetitors;
+  let aiCompetitorProfiles: CompetitorProfileItem[] = [];
   let preGeneratedPrompts: Array<{ text: string; category: string; isHighValue?: boolean }> = [];
 
   // Extract clean visible body text from page to give model real context
@@ -423,36 +623,52 @@ export async function analyzePageGeo(
   if (html) {
     const $clean = cheerio.load(html);
     $clean('script, style, noscript, svg, nav, footer, header').remove();
-    bodyExcerpt = $clean('body').text().replace(/\s+/g, ' ').trim().slice(0, 2500);
+    bodyExcerpt = $clean('body').text().replace(/\s+/g, ' ').trim().slice(0, 2800);
   }
 
   const intelligencePrompt = `You are a senior Generative Engine Optimization (GEO) and business intelligence analyst.
 
 TARGET DOMAIN: "${domain}"
+OG SITE NAME: "${ogSiteName}"
 PAGE TITLE: "${rawTitle}"
 PAGE DESCRIPTION: "${rawDescription}"
+NAV CATEGORIES: ${headerNavLinks.join(' | ')}
 HEADINGS: ${h1Tags.concat(h2Tags).slice(0, 8).join(' | ')}
 ACTUAL WEBSITE CONTENT:
 "${bodyExcerpt}"
 
 CRITICAL INSTRUCTIONS FOR ACCURACY:
-1. Carefully determine the EXACT commercial industry, product line, and market niche of the company from the content above.
-   - Example: If target is "giva.co", their industry is strictly fine silver and lab-grown diamond jewellery.
-2. "brandName": Clean official brand name (e.g. "GIVA", "Stripe", "Kalki Fashion").
-3. "categoryDescription": Accurate 1-sentence summary of the company's real core offering.
-4. "keywords": 5 to 6 concise, 1-3 word high-intent commercial keywords (e.g. "Silver Jewellery", "Lab Grown Diamonds", "Fine Jewellery Online"). Never use long sentences or slogans.
-5. "competitors": Exactly 4 to 5 direct commercial competitor website domains in the SAME geographic market offering the EXACT SAME product or service.
-   - STRICT NICHE LOCK: Every competitor MUST sell the exact same type of product/service. Never include unrelated brands from other industries (e.g. if target sells jewelry, DO NOT include cosmetics, haircare like arata, clothing, or electronics).
-   - ACCURATE DOMAINS: Return lowercase, valid, real domains with correct spelling (e.g. "bluestone.com", "caratlane.com", "melorra.com", "tanishq.co.in", "shaya.co.in"). Never invent typos (e.g. "blucstone" is wrong).
-   - REGIONAL / VERNACULAR / INDIAN PORTALS: If target is a regional Indian automotive portal, commercial vehicle or used car marketplace (e.g. "junigadi.com" = used car/commercial vehicle portal in Gujarat), competitors are direct Indian automotive marketplaces: "cardekho.com", "carwale.com", "spinny.com", "cars24.com", "olx.in".
-6. "prompts": Exactly ${Math.min(20, Math.max(5, targetPromptsCount))} natural buyer queries that prospective customers type into AI search engines (ChatGPT, Claude, Perplexity) when shopping for these exact products/services. Do not mention the target brand name in the prompts. Ensure prompts are diverse across generic industry queries, feature-specific searches, problem-solving, and comparison queries.
+1. Carefully determine the EXACT commercial industry, niche, business model, target audience, and geographic market from the real scraped content above.
+2. "brandName": Clean official brand name (e.g. "Kimirica", "GIVA", "Stripe").
+3. "brandAliases": Common alternate brand spellings or short names buyers search for.
+4. "brandTagline": Crisp 4-10 word positioning tagline matching what the site actually offers.
+5. "niche": Specific 2-5 word industry niche (e.g. "Luxury Vegan Bath & Self-Care", "B2B Payment Infrastructure", "Fine Silver Jewellery").
+6. "businessModel": e.g. "D2C E-Commerce", "B2B SaaS", "Marketplace", "Agency / Services", "Hospitality / Enterprise".
+7. "targetAudience": Concise 1-sentence buyer profile.
+8. "marketRegion": Primary geographic market (e.g. "India", "Global", "United States").
+9. "primaryOfferings": 4 to 6 real core product lines or services found on the site.
+10. "categoryDescription": Accurate 2-sentence overview of the company's real core offering and positioning.
+11. "keywords": 5 to 6 concise, 1-3 word high-intent commercial keywords.
+12. "competitors": Exactly 4 to 5 direct commercial competitor website domains in the SAME geographic market offering the EXACT SAME product or service (lowercase real domains only, zero typos).
+13. "competitorProfiles": Array of objects matching those exact competitors with keys: "domain", "name", "positioning" (concise 1-sentence market positioning), "keyStrength" (concise 1-sentence competitive advantage).
+14. "prompts": Exactly ${Math.min(20, Math.max(5, targetPromptsCount))} natural buyer queries that prospective customers in that geographic market actually type into ChatGPT, Claude, Perplexity, and Gemini when shopping for these exact products/services. Do NOT mention "${domain}" or "${ogSiteName || domain}" in the prompts.
 
 Return ONLY valid JSON matching this schema:
 {
   "brandName": "Official Brand Name",
-  "categoryDescription": "One clean summary sentence",
+  "brandAliases": ["Alias 1"],
+  "brandTagline": "Concise positioning tagline",
+  "niche": "Specific Website Niche",
+  "businessModel": "D2C E-Commerce",
+  "targetAudience": "Who buys from this site",
+  "marketRegion": "India or Global",
+  "primaryOfferings": ["Offering 1", "Offering 2", "Offering 3", "Offering 4"],
+  "categoryDescription": "Accurate 2-sentence overview",
   "keywords": ["keyword 1", "keyword 2", "keyword 3", "keyword 4", "keyword 5"],
   "competitors": ["competitor1.com", "competitor2.com", "competitor3.com", "competitor4.com"],
+  "competitorProfiles": [
+    { "domain": "competitor1.com", "name": "Competitor 1", "positioning": "...", "keyStrength": "..." }
+  ],
   "prompts": [
     { "text": "natural buyer search query", "category": "Competitor" }
   ]
@@ -462,12 +678,22 @@ Return ONLY valid JSON matching this schema:
     const parsed = await queryGeminiJSON(
       intelligencePrompt,
       'You are a senior AEO strategist and business intelligence analyst. Return strictly valid JSON.',
-      { model: 'global.anthropic.claude-sonnet-4-5-20250929-v1:0', temperature: 0.1, maxTokens: 2500 }
+      { model: 'global.anthropic.claude-sonnet-4-5-20250929-v1:0', temperature: 0.1, maxTokens: 2800 }
     );
 
     if (parsed) {
       if (parsed.brandName) aiBrandName = parsed.brandName;
-      if (Array.isArray(parsed.brandAliases)) aiBrandAliases = parsed.brandAliases.map((a: string) => String(a).trim()).filter(Boolean);
+      if (Array.isArray(parsed.brandAliases)) {
+        aiBrandAliases = Array.from(new Set([...aiBrandAliases, ...parsed.brandAliases.map((a: string) => String(a).trim()).filter(Boolean)]));
+      }
+      if (parsed.brandTagline) aiBrandTagline = String(parsed.brandTagline).trim();
+      if (parsed.niche) aiNiche = String(parsed.niche).trim();
+      if (parsed.businessModel) aiBusinessModel = String(parsed.businessModel).trim();
+      if (parsed.targetAudience) aiTargetAudience = String(parsed.targetAudience).trim();
+      if (parsed.marketRegion) aiMarketRegion = String(parsed.marketRegion).trim();
+      if (Array.isArray(parsed.primaryOfferings) && parsed.primaryOfferings.length > 0) {
+        aiPrimaryOfferings = parsed.primaryOfferings.map((o: string) => String(o).trim()).filter(Boolean).slice(0, 6);
+      }
       if (parsed.categoryDescription) aiCategoryDescription = parsed.categoryDescription;
       if (Array.isArray(parsed.keywords) && parsed.keywords.length > 0 && aiKeywords.length === 0) {
         aiKeywords = parsed.keywords.map((k: string) => String(k).trim());
@@ -492,6 +718,18 @@ Return ONLY valid JSON matching this schema:
             return typoMap[clean] || clean;
           })
           .filter((c: string) => c && c !== domain && c.includes('.') && !c.includes('example') && !c.includes('competitor'));
+      }
+      if (Array.isArray(parsed.competitorProfiles)) {
+        aiCompetitorProfiles = parsed.competitorProfiles
+          .filter((cp: any) => cp?.domain && String(cp.domain).includes('.'))
+          .map((cp: any) => ({
+            domain: String(cp.domain).toLowerCase().trim().replace(/^(https?:\/\/)?(www\.)?/, '').replace(/\/.*$/, ''),
+            name: String(cp.name || cp.domain).trim(),
+            positioning: String(cp.positioning || '').trim(),
+            keyStrength: String(cp.keyStrength || '').trim(),
+          }))
+          .filter((cp: CompetitorProfileItem) => cp.domain !== domain)
+          .slice(0, 5);
       }
       if (Array.isArray(parsed.prompts) && parsed.prompts.length > 0) {
         preGeneratedPrompts = parsed.prompts.map((p: any) => ({
@@ -838,20 +1076,50 @@ ${aiKeywords.map(k => `- [${k}](${cleanUrl}/#${k.toLowerCase().replace(/\s+/g, '
   const warnCount = auditChecklist.filter(c => c.status === 'warn').length;
   const failCount = auditChecklist.filter(c => c.status === 'fail').length;
 
-  // STRICT SCHEMA SCORING: If zero JSON-LD schemas exist on the page, score is strictly 0 (matching GEO Studio's 0/100)!
+  // Await the foundation signals and multi-page crawl BEFORE finalizing trust/citation scores
+  const crawledPages = await subpagesPromise;
+  const technicalFoundation = await foundationPromise;
+
+  const hasRobots = technicalFoundation?.robotsTxt?.exists;
+  const hasSitemap = technicalFoundation?.sitemapXml?.exists;
+  const hasLlmsTxt = technicalFoundation?.llmsTxt?.exists;
+  const isHttps = technicalFoundation?.https?.secure !== false;
+
+  // STRICT SCHEMA SCORING based on actual detected schemas
   const schemaScore = (hasFaqSchema && hasOrganizationSchema)
     ? 95
     : detectedSchemas.length >= 2
     ? 75
     : detectedSchemas.length === 1
-    ? 40
+    ? 45
     : 0;
 
-  const citationScore = 72;
-  const entityScore = Math.min(95, Math.max(50, aiKeywords.length * 18));
-  const readabilityScore = isJsOnly ? 40 : h1Tags.length === 1 && h2Tags.length >= 3 ? 90 : 70;
-  const crawlabilityScore = isJsOnly ? 30 : hasRobotsNoIndex ? 20 : 92;
-  const trustScore = 78;
+  // Real calculated Citation Readiness (refined in /api/analyze after multi-model results arrive)
+  const citationScore = Math.min(98, Math.max(15, Math.round(
+    (hasFaqSchema ? 30 : 0) +
+    (hasOrganizationSchema ? 20 : 0) +
+    (hasLlmsTxt ? 20 : 0) +
+    (rawDescription.length >= 80 ? 15 : 5) +
+    (h2Tags.length >= 3 ? 15 : 5)
+  )));
+
+  const entityScore = Math.min(96, Math.max(35, Math.round(
+    (aiKeywords.length * 11) +
+    (hasOrganizationSchema ? 18 : 0) +
+    (extractedSocials.length > 0 ? 12 : 0)
+  )));
+  const readabilityScore = isJsOnly ? 35 : h1Tags.length === 1 && h2Tags.length >= 3 ? 90 : h1Tags.length >= 1 ? 74 : 52;
+  const crawlabilityScore = isJsOnly ? 30 : hasRobotsNoIndex ? 20 : (hasRobots && hasSitemap ? 94 : hasRobots || hasSitemap ? 82 : 68);
+
+  // Real calculated Authority & Trust score from verified technical + entity signals
+  const trustScore = Math.min(98, Math.max(20, Math.round(
+    (isHttps ? 25 : 0) +
+    (hasOrganizationSchema ? 20 : 0) +
+    (extractedSocials.length >= 2 ? 15 : extractedSocials.length === 1 ? 8 : 0) +
+    (hasPolicyOrLegalLinks || contactEmail ? 15 : 0) +
+    (hasRobots ? 10 : 0) +
+    (canonicalUrl ? 10 : 0)
+  )));
 
   const overallGeoScore = Math.round(
     (schemaScore * 0.25) +
@@ -860,10 +1128,6 @@ ${aiKeywords.map(k => `- [${k}](${cleanUrl}/#${k.toLowerCase().replace(/\s+/g, '
     (crawlabilityScore * 0.20) +
     (citationScore * 0.15)
   );
-
-  // Await the foundation signals and multi-page crawl
-  const crawledPages = await subpagesPromise;
-  const technicalFoundation = await foundationPromise;
 
   const totalPagesScanned = 1 + (crawledPages?.length || 0);
   let subIssuesCount = 0;
@@ -874,9 +1138,6 @@ ${aiKeywords.map(k => `- [${k}](${cleanUrl}/#${k.toLowerCase().replace(/\s+/g, '
   const infoIssuesCount = Math.max(0, totalIssuesCount - criticalIssuesCount - warningIssuesCount);
 
   // Exact 7-category breakdown matching GEO Studio formulas (Health minus issue penalty)
-  const hasRobots = technicalFoundation?.robotsTxt?.exists;
-  const hasSitemap = technicalFoundation?.sitemapXml?.exists;
-  const isHttps = technicalFoundation?.https?.secure !== false;
 
   const technicalSeo = Math.min(100, Math.max(10, Math.round(
     (hasRobots ? 28 : 0) + (hasSitemap ? 24 : 0) + (isHttps ? 25 : 0) + (responseTimeMs < 1200 ? 15 : 5) - (failCount * 2)
@@ -925,15 +1186,43 @@ ${aiKeywords.map(k => `- [${k}](${cleanUrl}/#${k.toLowerCase().replace(/\s+/g, '
   const studioScore = studioCategories.overall;
   const seoScore = Math.round((onPageSeo * 0.4) + (technicalSeo * 0.35) + (structuredData * 0.25));
 
+  const resolvedNiche = aiNiche || (aiKeywords.length > 0 ? aiKeywords.slice(0, 2).join(' & ') : 'Digital Brand');
+  const resolvedTagline = aiBrandTagline || (rawTitle ? rawTitle.split(/[-|–]/)[0].trim() : `${aiBrandName} Official`);
+  const resolvedWebsiteDetails: WebsiteIntelligenceProfile = {
+    niche: resolvedNiche,
+    businessModel: aiBusinessModel || 'Commercial Website',
+    targetAudience: aiTargetAudience || `Customers searching for ${aiKeywords.slice(0, 3).join(', ') || resolvedNiche}`,
+    primaryOfferings: aiPrimaryOfferings.length > 0 ? aiPrimaryOfferings : aiKeywords.slice(0, 5),
+    marketRegion: aiMarketRegion || 'Global',
+    language: siteLanguage,
+    brandColors: extractedColors,
+    socialLinks: extractedSocials,
+    contactEmail,
+    logoCandidates,
+    competitorProfiles: aiCompetitorProfiles.length > 0
+      ? aiCompetitorProfiles
+      : aiCompetitors.map((comp) => ({
+          domain: comp,
+          name: comp.split('.')[0].replace(/-/g, ' ').replace(/\b\w/g, (m) => m.toUpperCase()),
+          positioning: `Direct commercial rival competing in ${resolvedNiche}`,
+          keyStrength: `Active organic presence across ${resolvedNiche} search queries`,
+        })),
+  };
+
   return {
     url: cleanUrl,
     domain,
     brandName: aiBrandName,
     brandAliases: aiBrandAliases,
+    brandTagline: resolvedTagline,
+    niche: resolvedNiche,
     title: finalTitle,
     description: finalDesc,
     categoryDescription: aiCategoryDescription,
     faviconUrl,
+    logoUrl: logoUrl || faviconUrl,
+    ogImageUrl,
+    websiteDetails: resolvedWebsiteDetails,
     responseTimeMs,
     wordCount,
     isJsOnly,

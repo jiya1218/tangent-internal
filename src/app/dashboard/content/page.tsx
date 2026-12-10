@@ -28,7 +28,7 @@ export default function ContentStudioPage() {
   const [refineInstruction, setRefineInstruction] = useState('');
   const [refining, setRefining] = useState(false);
 
-  const brandName = activeProject?.brand_name || activeProject?.name || 'Client Brand';
+  const brandName = activeProject?.brand_name || activeProject?.name || 'Workspace';
   const voice = activeProject?.brand_voice || 'Executive & Authoritative';
 
   const contentQuery = useQuery({
@@ -155,8 +155,8 @@ export default function ContentStudioPage() {
                 tab === t.id
                   ? 'bg-[#17181C] text-[#E5A956] border-[#17181C]'
                   : isDark
-                  ? 'bg-[#121419] border-white/10 text-[#9CA3AF]'
-                  : 'bg-white border-[#E4E5E9] text-[#52565E]'
+                  ? 'bg-[#13151A] border-white/10 text-[#9CA3AF]'
+                  : 'bg-[#FDFBF7] border-[#E6DFD3] text-[#52565E]'
               }`}
             >
               <Icon className="w-3.5 h-3.5" />
@@ -171,7 +171,7 @@ export default function ContentStudioPage() {
           <form
             onSubmit={handleGenerate}
             className={`lg:col-span-5 p-6 rounded-3xl border space-y-4 ${
-              isDark ? 'bg-[#121419] border-white/10' : 'bg-white border-[#E4E5E9]'
+              isDark ? 'bg-[#13151A] border-white/10' : 'bg-[#FDFBF7] border-[#E6DFD3]'
             }`}
           >
             <h3 className="text-lg font-bold">New GEO Article Brief</h3>
@@ -184,7 +184,7 @@ export default function ContentStudioPage() {
                 onChange={(e) => setKeyword(e.target.value)}
                 placeholder="e.g. AI search optimization agency"
                 className={`w-full px-4 py-2.5 rounded-xl border text-xs ${
-                  isDark ? 'bg-[#0B0C10] border-white/10 text-white' : 'bg-[#F7F7F9] border-[#E4E5E9]'
+                  isDark ? 'bg-[#0C0E12] border-white/10 text-white' : 'bg-[#FAF7F1] border-[#E2DDD2]'
                 }`}
               />
             </div>
@@ -196,7 +196,7 @@ export default function ContentStudioPage() {
                 onChange={(e) => setH1(e.target.value)}
                 placeholder="Auto-synthesized if left blank"
                 className={`w-full px-4 py-2.5 rounded-xl border text-xs ${
-                  isDark ? 'bg-[#0B0C10] border-white/10 text-white' : 'bg-[#F7F7F9] border-[#E4E5E9]'
+                  isDark ? 'bg-[#0C0E12] border-white/10 text-white' : 'bg-[#FAF7F1] border-[#E2DDD2]'
                 }`}
               />
             </div>
@@ -208,7 +208,7 @@ export default function ContentStudioPage() {
                   value={icp}
                   onChange={(e) => setIcp(e.target.value)}
                   className={`w-full px-3 py-2.5 rounded-xl border text-xs ${
-                    isDark ? 'bg-[#0B0C10] border-white/10 text-white' : 'bg-[#F7F7F9] border-[#E4E5E9]'
+                    isDark ? 'bg-[#0C0E12] border-white/10 text-white' : 'bg-[#FAF7F1] border-[#E2DDD2]'
                   }`}
                 />
               </div>
@@ -219,7 +219,7 @@ export default function ContentStudioPage() {
                   value={targetCountry}
                   onChange={(e) => setTargetCountry(e.target.value)}
                   className={`w-full px-3 py-2.5 rounded-xl border text-xs ${
-                    isDark ? 'bg-[#0B0C10] border-white/10 text-white' : 'bg-[#F7F7F9] border-[#E4E5E9]'
+                    isDark ? 'bg-[#0C0E12] border-white/10 text-white' : 'bg-[#FAF7F1] border-[#E2DDD2]'
                   }`}
                 />
               </div>
@@ -232,7 +232,7 @@ export default function ContentStudioPage() {
                   value={scheduledDate}
                   onChange={(e) => setScheduledDate(e.target.value)}
                   className={`w-full px-3 py-2 rounded-xl border text-xs ${
-                    isDark ? 'bg-[#0B0C10] border-white/10 text-white' : 'bg-[#F7F7F9] border-[#E4E5E9]'
+                    isDark ? 'bg-[#0C0E12] border-white/10 text-white' : 'bg-[#FAF7F1] border-[#E2DDD2]'
                   }`}
                 />
               </div>
@@ -253,7 +253,7 @@ export default function ContentStudioPage() {
 
           <div
             className={`lg:col-span-7 p-6 rounded-3xl border space-y-4 ${
-              isDark ? 'bg-[#121419] border-white/10' : 'bg-white border-[#E4E5E9]'
+              isDark ? 'bg-[#13151A] border-white/10' : 'bg-[#FDFBF7] border-[#E6DFD3]'
             }`}
           >
             <div className="flex flex-wrap items-center justify-between gap-2">
@@ -285,7 +285,7 @@ export default function ContentStudioPage() {
                     onChange={(e) => setRefineInstruction(e.target.value)}
                     placeholder="Refine instruction (e.g. Add stronger CTA & comparison table)"
                     className={`flex-1 px-3 py-2 rounded-xl border text-xs ${
-                      isDark ? 'bg-[#0B0C10] border-white/10 text-white' : 'bg-[#F7F7F9] border-[#E4E5E9]'
+                      isDark ? 'bg-[#0C0E12] border-white/10 text-white' : 'bg-[#FAF7F1] border-[#E2DDD2]'
                     }`}
                   />
                   <button
@@ -302,7 +302,7 @@ export default function ContentStudioPage() {
                   value={selectedItem.generated_content || ''}
                   onChange={(e) => setSelectedItem({ ...selectedItem, generated_content: e.target.value })}
                   className={`w-full p-4 rounded-2xl border text-xs font-mono leading-relaxed ${
-                    isDark ? 'bg-[#0B0C10] border-white/10 text-[#F6F6F4]' : 'bg-[#F7F7F9] border-[#E4E5E9]'
+                    isDark ? 'bg-[#0C0E12] border-white/10 text-[#F6F6F4]' : 'bg-[#FAF7F1] border-[#E2DDD2]'
                   }`}
                 />
               </>
@@ -321,7 +321,7 @@ export default function ContentStudioPage() {
             <div
               key={it.id}
               className={`p-5 rounded-2xl border flex flex-col justify-between space-y-4 ${
-                isDark ? 'bg-[#121419] border-white/10' : 'bg-white border-[#E4E5E9]'
+                isDark ? 'bg-[#13151A] border-white/10' : 'bg-[#FDFBF7] border-[#E6DFD3]'
               }`}
             >
               <div className="space-y-2">
@@ -365,7 +365,7 @@ export default function ContentStudioPage() {
       )}
 
       {tab === 'calendar' && (
-        <div className={`p-6 rounded-3xl border space-y-4 ${isDark ? 'bg-[#121419] border-white/10' : 'bg-white border-[#E4E5E9]'}`}>
+        <div className={`p-6 rounded-3xl border space-y-4 ${isDark ? 'bg-[#13151A] border-white/10' : 'bg-[#FDFBF7] border-[#E6DFD3]'}`}>
           <h3 className="text-lg font-bold">Scheduled &amp; Published Pipeline</h3>
           <div className="space-y-2.5">
             {items.filter((i) => i.scheduled_date || i.status === 'published').length === 0 ? (
@@ -374,7 +374,7 @@ export default function ContentStudioPage() {
               items
                 .filter((i) => i.scheduled_date || i.status === 'published')
                 .map((i) => (
-                  <div key={i.id} className={`p-4 rounded-2xl border flex items-center justify-between ${isDark ? 'bg-[#0B0C10] border-white/10' : 'bg-[#F7F7F9] border-[#E4E5E9]'}`}>
+                  <div key={i.id} className={`p-4 rounded-2xl border flex items-center justify-between ${isDark ? 'bg-[#0C0E12] border-white/10' : 'bg-[#FAF7F1] border-[#E2DDD2]'}`}>
                     <div>
                       <div className="text-xs font-bold">{i.generated_title || i.h1}</div>
                       <div className="text-[11px] font-mono text-[#E5A956]">

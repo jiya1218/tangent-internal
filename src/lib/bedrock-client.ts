@@ -1,16 +1,22 @@
 /**
- * TangentCore Unified AWS Bedrock AI Client (Claude Primary)
- * Routes all platform intelligence (AEO/GEO, SEO Fixes, Content, Outreach, Social, Brand, Media)
- * through a single AWS Bedrock API key with Claude Sonnet 4.5 as the primary engine
- * and automatic failover across Bedrock foundation models.
+ * TangentCore Unified AWS Bedrock Multi-Model AI Client
+ * Routes intelligence across distinct real foundation models available on the configured
+ * AWS Bedrock Bearer Key (Claude Sonnet 4.5, OpenAI GPT-OSS 120B, DeepSeek V3,
+ * Google Gemma 3 27B, Mistral Large 3, Amazon Nova Pro/Lite, Qwen 3 32B),
+ * with optional direct provider passthrough when OPENAI_API_KEY / PERPLEXITY_API_KEY / GEMINI_API_KEY exist.
  */
 
 export const BEDROCK_MODELS = {
   CLAUDE_SONNET: 'global.anthropic.claude-sonnet-4-5-20250929-v1:0',
   CLAUDE_HAIKU: 'global.anthropic.claude-haiku-4-5-20251001-v1:0',
+  OPENAI_GPT: 'openai.gpt-oss-120b-1:0',
+  OPENAI_GPT_MINI: 'openai.gpt-oss-20b-1:0',
+  DEEPSEEK_V3: 'deepseek.v3-v1:0',
+  GOOGLE_GEMMA: 'google.gemma-3-27b-it',
+  MISTRAL_LARGE: 'mistral.mistral-large-3-675b-instruct',
+  QWEN_32B: 'qwen.qwen3-32b-v1:0',
   NOVA_PRO: 'apac.amazon.nova-pro-v1:0',
   NOVA_LITE: 'apac.amazon.nova-lite-v1:0',
-  LLAMA_3_70B: 'meta.llama3-3-70b-instruct-v1:0',
   NOVA_CANVAS: 'amazon.nova-canvas-v1:0',
 } as const;
 
@@ -20,9 +26,19 @@ export interface AIOptions {
   maxTokens?: number;
   timeoutMs?: number;
   provider?: 'bedrock' | 'auto';
+  disableFailover?: boolean;
 }
 
 export type GeminiOptions = AIOptions;
+
+export interface BedrockDetailedResult {
+  text: string;
+  modelId: string;
+  displayName: string;
+  latencyMs: number;
+  inputTokens: number;
+  outputTokens: number;
+}
 
 export interface ScanUsageStats {
   inputTokens: number;
@@ -63,6 +79,22 @@ export function getScanUsage(): ScanUsageStats {
   };
 }
 
+export function getModelDisplayName(modelId: string): string {
+  const cleanModel = modelId.toLowerCase();
+  if (cleanModel.includes('sonnet')) return 'Claude Sonnet 4.5 (Bedrock)';
+  if (cleanModel.includes('haiku')) return 'Claude Haiku 4.5 (Bedrock)';
+  if (cleanModel.includes('gpt-oss-120b')) return 'OpenAI GPT 120B (Bedrock)';
+  if (cleanModel.includes('gpt-oss-20b')) return 'OpenAI GPT 20B (Bedrock)';
+  if (cleanModel.includes('deepseek')) return 'DeepSeek V3 (Bedrock)';
+  if (cleanModel.includes('gemma')) return 'Google Gemma 3 27B (Bedrock)';
+  if (cleanModel.includes('mistral')) return 'Mistral Large 3 (Bedrock)';
+  if (cleanModel.includes('qwen')) return 'Qwen 3 32B (Bedrock)';
+  if (cleanModel.includes('nova-pro')) return 'Amazon Nova Pro (Bedrock)';
+  if (cleanModel.includes('nova-lite')) return 'Amazon Nova Lite (Bedrock)';
+  if (cleanModel.includes('llama')) return 'Meta Llama (Bedrock)';
+  return modelId;
+}
+
 export function recordTokenUsage(modelId: string, inputTokens: number, outputTokens: number) {
   const cleanModel = modelId.toLowerCase();
 
@@ -72,15 +104,27 @@ export function recordTokenUsage(modelId: string, inputTokens: number, outputTok
   if (cleanModel.includes('haiku')) {
     inRate = 0.0000008;
     outRate = 0.000004;
+  } else if (cleanModel.includes('gpt-oss')) {
+    inRate = 0.00000015;
+    outRate = 0.0000006;
+  } else if (cleanModel.includes('deepseek')) {
+    inRate = 0.00000135;
+    outRate = 0.0000054;
+  } else if (cleanModel.includes('gemma')) {
+    inRate = 0.00000023;
+    outRate = 0.00000038;
+  } else if (cleanModel.includes('mistral')) {
+    inRate = 0.000002;
+    outRate = 0.000006;
+  } else if (cleanModel.includes('qwen')) {
+    inRate = 0.00000015;
+    outRate = 0.0000006;
   } else if (cleanModel.includes('nova-lite')) {
     inRate = 0.00000006;
     outRate = 0.00000024;
   } else if (cleanModel.includes('nova-pro')) {
     inRate = 0.0000008;
     outRate = 0.0000032;
-  } else if (cleanModel.includes('llama')) {
-    inRate = 0.00000072;
-    outRate = 0.00000072;
   }
 
   const callCostUsd = inputTokens * inRate + outputTokens * outRate;
@@ -90,18 +134,7 @@ export function recordTokenUsage(modelId: string, inputTokens: number, outputTok
   activeSessionUsage.costUsd += callCostUsd;
   activeSessionUsage.costInr = activeSessionUsage.costUsd * 87.0;
 
-  const displayName = cleanModel.includes('sonnet')
-    ? 'Claude Sonnet 4.5 (Bedrock)'
-    : cleanModel.includes('haiku')
-    ? 'Claude Haiku (Bedrock)'
-    : cleanModel.includes('nova-pro')
-    ? 'Amazon Nova Pro (Bedrock)'
-    : cleanModel.includes('nova-lite')
-    ? 'Amazon Nova Lite (Bedrock)'
-    : cleanModel.includes('llama')
-    ? 'Meta Llama 3.3 (Bedrock)'
-    : modelId;
-
+  const displayName = getModelDisplayName(modelId);
   if (!activeSessionUsage.modelsUsed.includes(displayName)) {
     activeSessionUsage.modelsUsed.push(displayName);
   }
@@ -115,36 +148,74 @@ export function getBedrockApiKey(): string {
 
 export function normalizeBedrockModelId(requestedModel?: string): string {
   const envDefault = process.env.BEDROCK_DEFAULT_MODEL;
-  const raw = requestedModel || envDefault || BEDROCK_MODELS.CLAUDE_SONNET;
+  const raw = (requestedModel || envDefault || BEDROCK_MODELS.CLAUDE_SONNET).trim();
 
-  // Map generic/legacy claude names to global Claude Sonnet 4.5 profile on Bedrock
+  // Preserve explicit foundation/inference profile IDs
+  if (
+    raw.startsWith('openai.') ||
+    raw.startsWith('deepseek.') ||
+    raw.startsWith('google.') ||
+    raw.startsWith('mistral.') ||
+    raw.startsWith('qwen.') ||
+    raw.startsWith('global.') ||
+    raw.startsWith('apac.') ||
+    raw.startsWith('us.')
+  ) {
+    return raw;
+  }
+
   if (raw.includes('haiku')) return BEDROCK_MODELS.CLAUDE_HAIKU;
   if (raw.includes('claude')) return BEDROCK_MODELS.CLAUDE_SONNET;
-  if (raw.startsWith('amazon.nova') && !raw.includes('canvas') && !raw.startsWith('apac.') && !raw.startsWith('us.')) {
+  if (raw.startsWith('amazon.nova') && !raw.includes('canvas')) {
     return `apac.${raw}`;
   }
   return raw;
 }
 
 /**
- * Invoke AWS Bedrock model using the single Bedrock Bearer Key.
- * Primary: Claude Sonnet 4.5 via Converse API, with automatic Bedrock failover.
+ * Extract plain assistant text from Converse content blocks,
+ * properly skipping `reasoningContent` blocks emitted by reasoning models (e.g. openai.gpt-oss-120b-1:0).
  */
-export async function queryBedrock(
+function extractConverseText(data: any): string {
+  const blocks = data?.output?.message?.content;
+  if (Array.isArray(blocks)) {
+    const texts = blocks
+      .map((block: any) => (typeof block?.text === 'string' ? block.text : ''))
+      .filter(Boolean);
+    if (texts.length > 0) {
+      return texts.join('\n').trim();
+    }
+  }
+  const single = data?.output?.message?.content?.[0]?.text;
+  return typeof single === 'string' ? single.trim() : '';
+}
+
+/**
+ * Invoke AWS Bedrock model using the configured Bedrock Bearer Key and return text + metadata.
+ */
+export async function queryBedrockDetailed(
   prompt: string,
   systemInstruction?: string,
   options: AIOptions = {}
-): Promise<string> {
+): Promise<BedrockDetailedResult> {
   const apiKey = getBedrockApiKey();
+  const modelId = normalizeBedrockModelId(options.model);
   if (!apiKey) {
-    return '';
+    return {
+      text: '',
+      modelId,
+      displayName: getModelDisplayName(modelId),
+      latencyMs: 0,
+      inputTokens: 0,
+      outputTokens: 0,
+    };
   }
 
   const region = process.env.BEDROCK_REGION || process.env.AWS_REGION || DEFAULT_BEDROCK_REGION;
-  const modelId = normalizeBedrockModelId(options.model);
   const temperature = options.temperature ?? 0.25;
   const maxTokens = options.maxTokens ?? 2400;
   const timeoutMs = options.timeoutMs ?? 35000;
+  const startedAt = Date.now();
 
   const converseUrl = `https://bedrock-runtime.${region}.amazonaws.com/model/${modelId}/converse`;
   const converseBody: Record<string, unknown> = {
@@ -172,27 +243,41 @@ export async function queryBedrock(
 
     if (res.ok) {
       const data = await res.json();
-      const outputText = data?.output?.message?.content?.[0]?.text;
+      const outputText = extractConverseText(data);
       const usage = data?.usage;
       const inTokens = usage?.inputTokens || Math.round(prompt.length / 4);
-      const outTokens = usage?.outputTokens || Math.round((outputText || '').length / 4);
+      const outTokens = usage?.outputTokens || Math.round(outputText.length / 4);
+      const latencyMs = data?.metrics?.latencyMs || (Date.now() - startedAt);
       recordTokenUsage(modelId, inTokens, outTokens);
-      if (outputText) return String(outputText).trim();
+      if (outputText) {
+        return {
+          text: outputText,
+          modelId,
+          displayName: getModelDisplayName(modelId),
+          latencyMs,
+          inputTokens: inTokens,
+          outputTokens: outTokens,
+        };
+      }
     } else {
       const errText = await res.text().catch(() => '');
       console.warn(`[Bedrock Converse] ${modelId} (${region}) -> ${res.status}: ${errText.slice(0, 220)}`);
 
-      if (res.status === 400 || res.status === 403 || res.status === 404 || res.status === 429) {
+      if (!options.disableFailover && (res.status === 400 || res.status === 403 || res.status === 404 || res.status === 429)) {
         if (modelId.includes('claude')) {
-          return queryBedrock(prompt, systemInstruction, { ...options, model: BEDROCK_MODELS.NOVA_PRO });
+          return queryBedrockDetailed(prompt, systemInstruction, { ...options, model: BEDROCK_MODELS.NOVA_PRO });
         }
-        if (modelId.includes('nova-pro')) {
-          return queryBedrock(prompt, systemInstruction, { ...options, model: BEDROCK_MODELS.NOVA_LITE });
+        if (modelId !== BEDROCK_MODELS.NOVA_LITE) {
+          return queryBedrockDetailed(prompt, systemInstruction, {
+            ...options,
+            model: BEDROCK_MODELS.NOVA_LITE,
+            disableFailover: true,
+          });
         }
       }
     }
   } catch (err: any) {
-    console.warn(`[Bedrock Converse] Request failed: ${err?.message || err}`);
+    console.warn(`[Bedrock Converse] ${modelId} request failed: ${err?.message || err}`);
   }
 
   // Fallback to Bedrock /invoke API
@@ -236,18 +321,47 @@ export async function queryBedrock(
     if (invokeRes.ok) {
       const data = await invokeRes.json();
       const text =
-        data?.output?.message?.content?.[0]?.text ||
+        extractConverseText(data) ||
         data?.generation ||
         data?.content?.[0]?.text ||
         data?.results?.[0]?.outputText ||
         '';
-      if (text) return String(text).trim();
+      if (text) {
+        const cleanText = String(text).trim();
+        return {
+          text: cleanText,
+          modelId,
+          displayName: getModelDisplayName(modelId),
+          latencyMs: Date.now() - startedAt,
+          inputTokens: Math.round(prompt.length / 4),
+          outputTokens: Math.round(cleanText.length / 4),
+        };
+      }
     }
   } catch (err: any) {
     console.warn(`[Bedrock Invoke] Fallback failed: ${err?.message || err}`);
   }
 
-  return '';
+  return {
+    text: '',
+    modelId,
+    displayName: getModelDisplayName(modelId),
+    latencyMs: Date.now() - startedAt,
+    inputTokens: 0,
+    outputTokens: 0,
+  };
+}
+
+/**
+ * Invoke AWS Bedrock model and return plain response text.
+ */
+export async function queryBedrock(
+  prompt: string,
+  systemInstruction?: string,
+  options: AIOptions = {}
+): Promise<string> {
+  const result = await queryBedrockDetailed(prompt, systemInstruction, options);
+  return result.text;
 }
 
 /**

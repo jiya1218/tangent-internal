@@ -21,7 +21,7 @@ export async function POST(req: Request) {
     let radar: any[] = [];
     let competitiveDetails: any[] = [];
     let recommendation = '';
-    let aiModelUsed = 'Anthropic Claude Sonnet 4.5 (via AWS Bedrock)';
+    let aiModelUsed = 'Anthropic Claude Sonnet 4.5';
 
     // Real Live AI Model Query via Google Gemini API
     try {

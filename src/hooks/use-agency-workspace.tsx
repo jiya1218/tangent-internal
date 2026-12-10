@@ -22,7 +22,7 @@ interface AgencyWorkspaceContextValue {
     ga4Connected?: boolean;
     cloudflareConnected?: boolean;
   }) => Promise<AgencyProject>;
-  updateProject: (projectId: string, patch: Partial<AgencyProject>) => Promise<void>;
+  updateProject: (projectId: string, patch: Partial<AgencyProject> & { refreshFromDomain?: boolean }) => Promise<void>;
   refreshWorkspace: () => Promise<void>;
   consumeLocalCredits: (amount: number) => void;
 }
@@ -148,7 +148,7 @@ export function AgencyWorkspaceProvider({ children }: { children: React.ReactNod
   );
 
   const updateProject = useCallback(
-    async (projectId: string, patch: Partial<AgencyProject>) => {
+    async (projectId: string, patch: Partial<AgencyProject> & { refreshFromDomain?: boolean }) => {
       setLocalProjects((prev) => {
         const next = prev.map((p) => (p.id === projectId ? { ...p, ...patch } : p));
         try {
@@ -157,11 +157,24 @@ export function AgencyWorkspaceProvider({ children }: { children: React.ReactNod
         return next;
       });
       try {
-        await fetch('/api/workspace/projects', {
+        const res = await fetch('/api/workspace/projects', {
           method: 'PATCH',
           headers: { 'Content-Type': 'application/json' },
           body: JSON.stringify({ projectId, ...patch }),
         });
+        const data = await res.json().catch(() => null);
+        if (res.ok && data?.project) {
+          setLocalProjects((prev) => {
+            const exists = prev.some((p) => p.id === projectId);
+            const next = exists
+              ? prev.map((p) => (p.id === projectId ? { ...p, ...data.project } : p))
+              : [data.project, ...prev];
+            try {
+              localStorage.setItem(LOCAL_PROJECTS_KEY, JSON.stringify(next));
+            } catch {}
+            return next;
+          });
+        }
         await queryClient.invalidateQueries({ queryKey: ['tangentcore_workspace'] });
       } catch {}
     },

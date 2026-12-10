@@ -11,6 +11,7 @@ interface ScoreProps {
   entityScore?: number;
   readabilityScore?: number;
   shareOfVoice?: number;
+  modelSummary?: Array<{ modelLabel: string; mentionedCount: number; totalCount: number }>;
   isDark?: boolean;
 }
 
@@ -21,6 +22,7 @@ export function AeoScoreCard({
   entityScore = 0,
   readabilityScore = 0,
   shareOfVoice = 0,
+  modelSummary = [],
   isDark = false,
 }: ScoreProps) {
   const [activeMetricModal, setActiveMetricModal] = useState<string | null>(null);
@@ -34,7 +36,7 @@ export function AeoScoreCard({
 
   const getScoreColor = (score: number) => {
     if (score >= 80) return 'from-emerald-500 to-teal-400 text-emerald-500';
-    if (score >= 50) return 'from-cyan-500 to-blue-500 text-cyan-600';
+    if (score >= 50) return 'from-[#B9732F] to-[#E5A956] text-[#B9732F]';
     return 'from-red-500 to-amber-500 text-red-500';
   };
 
@@ -61,16 +63,24 @@ export function AeoScoreCard({
       score: `${safeSoV}%`,
       icon: Zap,
       color: 'blue',
-      description: 'Percentage of unbranded buyer intent queries where your domain is organically recommended by LLMs.',
-      breakdown: [
-        { label: 'Organic ChatGPT (GPT-4o) Mention', value: safeSoV > 0 ? 'Cited' : 'Unranked', status: safeSoV > 0 ? 'passed' : 'failed' },
-        { label: 'Google Gemini 1.5 Pro Recommendation', value: safeSoV > 0 ? 'Cited' : 'Unranked', status: safeSoV > 0 ? 'passed' : 'failed' },
-        { label: 'Claude 3.5 Sonnet Citation', value: safeSoV > 0 ? 'Cited' : 'Unranked', status: safeSoV > 0 ? 'passed' : 'failed' },
-        { label: 'DeepSeek V3 Recommendation', value: safeSoV > 0 ? 'Cited' : 'Unranked', status: safeSoV > 0 ? 'passed' : 'failed' },
-      ],
+      description: 'Percentage of unbranded buyer intent queries where your brand is organically cited across live AI & Web engines.',
+      breakdown: modelSummary.length > 0
+        ? modelSummary.map((ms) => ({
+            label: ms.modelLabel,
+            value: ms.mentionedCount > 0 ? `${ms.mentionedCount}/${ms.totalCount} Cited` : 'Unranked',
+            status: ms.mentionedCount > 0 ? 'passed' : 'failed',
+          }))
+        : [
+            { label: 'Claude Sonnet 4.5', value: safeSoV > 0 ? 'Cited' : 'Unranked', status: safeSoV > 0 ? 'passed' : 'failed' },
+            { label: 'ChatGPT / OpenAI GPT', value: safeSoV > 0 ? 'Cited' : 'Unranked', status: safeSoV > 0 ? 'passed' : 'failed' },
+            { label: 'Perplexity Web Sonar', value: safeSoV > 0 ? 'Cited' : 'Unranked', status: safeSoV > 0 ? 'passed' : 'failed' },
+            { label: 'Google Gemma 3', value: safeSoV > 0 ? 'Cited' : 'Unranked', status: safeSoV > 0 ? 'passed' : 'failed' },
+            { label: 'DeepSeek V3', value: safeSoV > 0 ? 'Cited' : 'Unranked', status: safeSoV > 0 ? 'passed' : 'failed' },
+            { label: 'Amazon Nova Pro', value: safeSoV > 0 ? 'Cited' : 'Unranked', status: safeSoV > 0 ? 'passed' : 'failed' },
+          ],
       recommendations: [
-        'Publish direct-answer summaries at the top of key product pages.',
-        'Build authoritative citations across Wikidata, Crunchbase, and GitHub repositories.',
+        'Publish direct-answer summaries and comparison tables at the top of key product pages.',
+        'Build authoritative entity citations across Wikidata, Wikipedia, Reddit, and industry directories.',
       ]
     },
     schema: {
@@ -116,28 +126,28 @@ export function AeoScoreCard({
         <div
           onClick={() => setActiveMetricModal('overall')}
           className={`p-4 sm:p-5 rounded-2xl border ${
-            isDark ? 'bg-[#121419] border-white/10 hover:border-[#C88339]/50' : 'bg-white border-[#E4E5E9] shadow-sm hover:border-[#B87333]'
+            isDark ? 'bg-[#13151A] border-white/10 hover:border-[#C88339]/50' : 'bg-[#FDFBF7] border-[#E6DFD3] shadow-[0_1px_2px_rgba(23,24,28,0.04)] hover:border-[#C88339]'
           } relative overflow-hidden cursor-pointer transition-all duration-300 group`}
         >
           <div className="flex items-center justify-between">
-            <span className={`text-[11px] font-mono font-bold ${isDark ? 'text-[#9CA3AF]' : 'text-[#52565E]'} uppercase tracking-wider`}>Overall GEO Score</span>
+            <span className={`text-[11px] font-semibold ${isDark ? 'text-[#9CA3AF]' : 'text-[#5C5852]'} uppercase tracking-wider`}>Overall GEO Score</span>
             <Award className={`w-4 h-4 ${isDark ? 'text-[#E5A956]' : 'text-[#B9732F]'} group-hover:scale-110 transition-transform`} />
           </div>
           <div className="mt-2.5 flex items-baseline gap-1.5">
-            <span className={`text-2xl font-extrabold ${isDark ? 'champagne-gradient-text' : 'text-[#181818]'}`}>
+            <span className={`text-2xl font-extrabold ${isDark ? 'champagne-gradient-text' : 'text-[#17181C]'}`}>
               {safeOverallGeo}
             </span>
-            <span className={`${isDark ? 'text-[#9CA3AF]' : 'text-[#52565E]'} text-xs font-semibold`}>/ 100</span>
+            <span className={`${isDark ? 'text-[#9CA3AF]' : 'text-[#5C5852]'} text-xs font-semibold`}>/ 100</span>
           </div>
-          <div className={`mt-2.5 w-full ${isDark ? 'bg-[#0B0C10]' : 'bg-[#F7F7F9]'} h-1.5 rounded-full overflow-hidden`}>
+          <div className={`mt-2.5 w-full ${isDark ? 'bg-[#0C0E12]' : 'bg-[#EFE9DC]'} h-1.5 rounded-full overflow-hidden`}>
             <div
               className="h-full bg-gradient-to-r from-[#B26C26] to-[#E5A956] transition-all duration-1000"
               style={{ width: `${safeOverallGeo}%` }}
             />
           </div>
-          <p className={`${isDark ? 'text-[#9CA3AF]' : 'text-[#52565E]'} text-[11px] font-medium mt-2.5 flex items-center justify-between`}>
+          <p className={`${isDark ? 'text-[#9CA3AF]' : 'text-[#5C5852]'} text-[11px] font-medium mt-2.5 flex items-center justify-between`}>
             <span>Direct Answer Readiness</span>
-            <span className={`${isDark ? 'text-[#E5A956]' : 'text-[#B9732F]'} font-bold group-hover:underline`}>Breakdown →</span>
+            <span className={`${isDark ? 'text-[#E5A956]' : 'text-[#B9732F]'} font-semibold group-hover:underline`}>Breakdown →</span>
           </p>
         </div>
 
@@ -145,28 +155,28 @@ export function AeoScoreCard({
         <div
           onClick={() => setActiveMetricModal('sov')}
           className={`p-4 sm:p-5 rounded-2xl border ${
-            isDark ? 'bg-[#121419] border-white/10 hover:border-[#C88339]/50' : 'bg-white border-[#E4E5E9] shadow-sm hover:border-[#B87333]'
+            isDark ? 'bg-[#13151A] border-white/10 hover:border-[#C88339]/50' : 'bg-[#FDFBF7] border-[#E6DFD3] shadow-[0_1px_2px_rgba(23,24,28,0.04)] hover:border-[#C88339]'
           } relative overflow-hidden cursor-pointer transition-all duration-300 group`}
         >
           <div className="flex items-center justify-between">
-            <span className={`text-[11px] font-mono font-bold ${isDark ? 'text-[#9CA3AF]' : 'text-[#52565E]'} uppercase tracking-wider`}>AI Share of Voice</span>
+            <span className={`text-[11px] font-semibold ${isDark ? 'text-[#9CA3AF]' : 'text-[#5C5852]'} uppercase tracking-wider`}>AI Share of Voice</span>
             <Zap className={`w-4 h-4 ${isDark ? 'text-[#E5A956]' : 'text-[#B9732F]'} group-hover:scale-110 transition-transform`} />
           </div>
           <div className="mt-2.5 flex items-baseline gap-2">
-            <span className={`text-2xl font-extrabold ${isDark ? 'text-white' : 'text-[#181818]'}`}>{safeSoV}%</span>
-            <span className={`text-[11px] font-bold ${safeSoV > 0 ? (isDark ? 'text-[#E5A956]' : 'text-[#B9732F]') : 'text-[#8A8275]'}`}>
+            <span className={`text-2xl font-extrabold ${isDark ? 'text-white' : 'text-[#17181C]'}`}>{safeSoV}%</span>
+            <span className={`text-[11px] font-semibold ${safeSoV > 0 ? (isDark ? 'text-[#E5A956]' : 'text-[#B9732F]') : 'text-[#8C8A84]'}`}>
               {safeSoV > 0 ? 'Organic Citations' : '0% Mentions'}
             </span>
           </div>
-          <div className={`mt-2.5 w-full ${isDark ? 'bg-[#0B0C10]' : 'bg-[#F7F7F9]'} h-1.5 rounded-full overflow-hidden`}>
+          <div className={`mt-2.5 w-full ${isDark ? 'bg-[#0C0E12]' : 'bg-[#EFE9DC]'} h-1.5 rounded-full overflow-hidden`}>
             <div
               className="h-full bg-gradient-to-r from-[#B26C26] to-[#E5A956] transition-all duration-1000"
               style={{ width: `${safeSoV}%` }}
             />
           </div>
-          <p className={`${isDark ? 'text-[#9CA3AF]' : 'text-[#52565E]'} text-[11px] font-medium mt-2.5 flex items-center justify-between`}>
+          <p className={`${isDark ? 'text-[#9CA3AF]' : 'text-[#5C5852]'} text-[11px] font-medium mt-2.5 flex items-center justify-between`}>
             <span>Prompts citing brand</span>
-            <span className={`${isDark ? 'text-[#E5A956]' : 'text-[#B9732F]'} font-bold group-hover:underline`}>Breakdown →</span>
+            <span className={`${isDark ? 'text-[#E5A956]' : 'text-[#B9732F]'} font-semibold group-hover:underline`}>Breakdown →</span>
           </p>
         </div>
 
@@ -174,26 +184,26 @@ export function AeoScoreCard({
         <div
           onClick={() => setActiveMetricModal('schema')}
           className={`p-4 sm:p-5 rounded-2xl border ${
-            isDark ? 'bg-[#121419] border-white/10 hover:border-[#C88339]/50' : 'bg-white border-[#E4E5E9] shadow-sm hover:border-[#B87333]'
+            isDark ? 'bg-[#13151A] border-white/10 hover:border-[#C88339]/50' : 'bg-[#FDFBF7] border-[#E6DFD3] shadow-[0_1px_2px_rgba(23,24,28,0.04)] hover:border-[#C88339]'
           } relative overflow-hidden cursor-pointer transition-all duration-300 group`}
         >
           <div className="flex items-center justify-between">
-            <span className={`text-[11px] font-mono font-bold ${isDark ? 'text-[#9CA3AF]' : 'text-[#52565E]'} uppercase tracking-wider`}>Schema Markup</span>
+            <span className={`text-[11px] font-semibold ${isDark ? 'text-[#9CA3AF]' : 'text-[#5C5852]'} uppercase tracking-wider`}>Schema Markup</span>
             <Layers className={`w-4 h-4 ${isDark ? 'text-[#E5A956]' : 'text-[#B9732F]'} group-hover:scale-110 transition-transform`} />
           </div>
           <div className="mt-2.5 flex items-baseline gap-1.5">
-            <span className={`text-2xl font-extrabold ${isDark ? 'text-white' : 'text-[#181818]'}`}>{safeSchema}</span>
-            <span className={`${isDark ? 'text-[#9CA3AF]' : 'text-[#52565E]'} text-xs font-semibold`}>/ 100</span>
+            <span className={`text-2xl font-extrabold ${isDark ? 'text-white' : 'text-[#17181C]'}`}>{safeSchema}</span>
+            <span className={`${isDark ? 'text-[#9CA3AF]' : 'text-[#5C5852]'} text-xs font-semibold`}>/ 100</span>
           </div>
-          <div className={`mt-2.5 w-full ${isDark ? 'bg-[#0B0C10]' : 'bg-[#F7F7F9]'} h-1.5 rounded-full overflow-hidden`}>
+          <div className={`mt-2.5 w-full ${isDark ? 'bg-[#0C0E12]' : 'bg-[#EFE9DC]'} h-1.5 rounded-full overflow-hidden`}>
             <div
               className="h-full bg-[#B87333] transition-all duration-1000"
               style={{ width: `${safeSchema}%` }}
             />
           </div>
-          <p className={`${isDark ? 'text-[#9CA3AF]' : 'text-[#52565E]'} text-[11px] font-medium mt-2.5 flex items-center justify-between`}>
+          <p className={`${isDark ? 'text-[#9CA3AF]' : 'text-[#5C5852]'} text-[11px] font-medium mt-2.5 flex items-center justify-between`}>
             <span>Structured Data Coverage</span>
-            <span className={`${isDark ? 'text-[#E5A956]' : 'text-[#B9732F]'} font-bold group-hover:underline`}>Breakdown →</span>
+            <span className={`${isDark ? 'text-[#E5A956]' : 'text-[#B9732F]'} font-semibold group-hover:underline`}>Breakdown →</span>
           </p>
         </div>
 
@@ -201,26 +211,26 @@ export function AeoScoreCard({
         <div
           onClick={() => setActiveMetricModal('entity')}
           className={`p-4 sm:p-5 rounded-2xl border ${
-            isDark ? 'bg-[#121419] border-white/10 hover:border-[#C88339]/50' : 'bg-white border-[#E4E5E9] shadow-sm hover:border-[#B87333]'
+            isDark ? 'bg-[#13151A] border-white/10 hover:border-[#C88339]/50' : 'bg-[#FDFBF7] border-[#E6DFD3] shadow-[0_1px_2px_rgba(23,24,28,0.04)] hover:border-[#C88339]'
           } relative overflow-hidden cursor-pointer transition-all duration-300 group`}
         >
           <div className="flex items-center justify-between">
-            <span className={`text-[11px] font-mono font-bold ${isDark ? 'text-[#9CA3AF]' : 'text-[#52565E]'} uppercase tracking-wider`}>Entity &amp; Structure</span>
+            <span className={`text-[11px] font-semibold ${isDark ? 'text-[#9CA3AF]' : 'text-[#5C5852]'} uppercase tracking-wider`}>Entity &amp; Structure</span>
             <ShieldCheck className={`w-4 h-4 ${isDark ? 'text-[#E5A956]' : 'text-[#B9732F]'} group-hover:scale-110 transition-transform`} />
           </div>
           <div className="mt-2.5 flex items-baseline gap-1.5">
-            <span className={`text-2xl font-extrabold ${isDark ? 'text-white' : 'text-[#181818]'}`}>{safeEntity}</span>
-            <span className={`${isDark ? 'text-[#9CA3AF]' : 'text-[#52565E]'} text-xs font-semibold`}>/ 100</span>
+            <span className={`text-2xl font-extrabold ${isDark ? 'text-white' : 'text-[#17181C]'}`}>{safeEntity}</span>
+            <span className={`${isDark ? 'text-[#9CA3AF]' : 'text-[#5C5852]'} text-xs font-semibold`}>/ 100</span>
           </div>
-          <div className={`mt-2.5 w-full ${isDark ? 'bg-[#0B0C10]' : 'bg-[#F7F7F9]'} h-1.5 rounded-full overflow-hidden`}>
+          <div className={`mt-2.5 w-full ${isDark ? 'bg-[#0C0E12]' : 'bg-[#EFE9DC]'} h-1.5 rounded-full overflow-hidden`}>
             <div
               className="h-full bg-[#C7A15A] transition-all duration-1000"
               style={{ width: `${safeEntity}%` }}
             />
           </div>
-          <p className={`${isDark ? 'text-[#9CA3AF]' : 'text-[#52565E]'} text-[11px] font-medium mt-2.5 flex items-center justify-between`}>
+          <p className={`${isDark ? 'text-[#9CA3AF]' : 'text-[#5C5852]'} text-[11px] font-medium mt-2.5 flex items-center justify-between`}>
             <span>Vector Entity Density</span>
-            <span className={`${isDark ? 'text-[#E5A956]' : 'text-[#B9732F]'} font-bold group-hover:underline`}>Breakdown →</span>
+            <span className={`${isDark ? 'text-[#E5A956]' : 'text-[#B9732F]'} font-semibold group-hover:underline`}>Breakdown →</span>
           </p>
         </div>
       </ScrollReveal>
@@ -288,15 +298,15 @@ export function AeoScoreCard({
 
             {/* Actionable Fixes */}
             <div className={`p-4 rounded-2xl border ${
-              isDark ? 'bg-[#202020] border-[#D4AF37]/30' : 'bg-sky-50 border-sky-200'
+              isDark ? 'bg-[#1A1815] border-[#E5A956]/30' : 'bg-[#FBF3E4] border-[#E5A956]/40'
             } space-y-2`}>
-              <h4 className={`text-xs font-black ${isDark ? 'text-[#D4AF37]' : 'text-cyan-600'} uppercase tracking-wider flex items-center gap-1.5`}>
+              <h4 className={`text-xs font-black ${isDark ? 'text-[#E5A956]' : 'text-[#9E5D1D]'} uppercase tracking-wider flex items-center gap-1.5`}>
                 <Sparkles className="w-3.5 h-3.5" /> Actionable Optimization Advice
               </h4>
               <ul className="space-y-1.5 text-xs">
                 {selectedData.recommendations.map((rec: string, rIdx: number) => (
                   <li key={rIdx} className="flex items-start gap-2">
-                    <ArrowRight className={`w-3.5 h-3.5 ${isDark ? 'text-[#D4AF37]' : 'text-cyan-600'} shrink-0 mt-0.5`} />
+                    <ArrowRight className={`w-3.5 h-3.5 ${isDark ? 'text-[#E5A956]' : 'text-[#9E5D1D]'} shrink-0 mt-0.5`} />
                     <span className={isDark ? 'text-[#CFCFCF]' : ''}>{rec}</span>
                   </li>
                 ))}
@@ -307,7 +317,7 @@ export function AeoScoreCard({
             <div className="pt-2 text-right">
               <button
                 onClick={() => setActiveMetricModal(null)}
-                className={`px-5 py-2.5 rounded-xl ${isDark ? 'luxury-btn-primary' : 'bg-cyan-600 text-white'} text-xs font-bold transition-all`}
+                className="px-5 py-2.5 rounded-xl luxury-btn-primary text-xs font-bold transition-all"
               >
                 Close Breakdown
               </button>

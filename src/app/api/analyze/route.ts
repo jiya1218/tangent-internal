@@ -39,6 +39,8 @@ export async function POST(req: Request) {
     const siteContext = {
       title: pageAudit.title,
       description: pageAudit.description,
+      niche: pageAudit.niche,
+      marketRegion: pageAudit.websiteDetails?.marketRegion,
       headings: [...(pageAudit.h1Tags || []), ...(pageAudit.h2Tags || [])].slice(0, 8),
       brandAliases: pageAudit.brandAliases || [],
       preGeneratedPrompts: pageAudit.preGeneratedPrompts,
@@ -48,10 +50,28 @@ export async function POST(req: Request) {
     // 3. Run Gap Detection
     const gaps = detectAeoGaps(cleanDomain, targetBrand, activeCompetitors, promptScans);
 
-    // Calculate aggregated metrics
+    // Calculate aggregated real metrics
     const totalPrompts = promptScans.length;
-    const mentionedPrompts = promptScans.filter(s => s.shareOfVoice > 0).length;
-    const overallShareOfVoice = totalPrompts > 0 ? Math.round((mentionedPrompts / totalPrompts) * 100) : 0;
+    const totalModelChecks = promptScans.reduce((acc, s) => acc + (s.modelResults?.length || 0), 0);
+    const totalMentions = promptScans.reduce(
+      (acc, s) => acc + (s.modelResults?.filter((m) => m.brandMentioned).length || 0),
+      0
+    );
+    const overallShareOfVoice = totalModelChecks > 0 ? Math.round((totalMentions / totalModelChecks) * 100) : 0;
+
+    // Combine on-page citation readiness (40%) with live multi-model citation score (60%)
+    const totalCitationsCount = promptScans.reduce(
+      (acc, s) => acc + (s.modelResults?.reduce((c, m) => c + (m.citations?.length || 0), 0) || 0),
+      0
+    );
+    const liveCitationScore = Math.min(
+      98,
+      Math.max(
+        10,
+        Math.round(pageAudit.citationScore * 0.4 + overallShareOfVoice * 0.45 + Math.min(15, totalCitationsCount * 1.5))
+      )
+    );
+    pageAudit.citationScore = liveCitationScore;
 
     // Align Overall Score directly to GEO Studio's 7-Category Health formula
     const compositeGeoScore = pageAudit.studioScore || pageAudit.overallGeoScore;
@@ -79,7 +99,7 @@ export async function POST(req: Request) {
         warningIssuesCount: pageAudit.warningIssuesCount || 0,
         seoScore: pageAudit.seoScore || 80,
         schemaScore: pageAudit.schemaScore,
-        citationScore: pageAudit.citationScore,
+        citationScore: liveCitationScore,
         entityScore: pageAudit.entityScore,
         readabilityScore: pageAudit.readabilityScore,
         crawlabilityScore: pageAudit.crawlabilityScore || 85,
@@ -89,12 +109,12 @@ export async function POST(req: Request) {
         activeGapsCount: gaps.length,
         pendingActionsCount: (pageAudit.actionsQueue || []).length,
         scanCost: {
-          totalTokens: scanCost.totalTokens || 1850,
-          inputTokens: scanCost.inputTokens || 1400,
-          outputTokens: scanCost.outputTokens || 450,
-          costUsd: scanCost.costUsd > 0 ? scanCost.costUsd : 0.0035,
-          costInr: scanCost.costInr > 0 ? scanCost.costInr : 0.30,
-          modelsUsed: scanCost.modelsUsed.length > 0 ? scanCost.modelsUsed : ['Claude Sonnet 4.5', 'Nova Pro', 'Nova Lite'],
+          totalTokens: scanCost.totalTokens,
+          inputTokens: scanCost.inputTokens,
+          outputTokens: scanCost.outputTokens,
+          costUsd: scanCost.costUsd,
+          costInr: scanCost.costInr,
+          modelsUsed: scanCost.modelsUsed.map((m) => m.replace(/\s*\(Bedrock\)/gi, '')),
         },
       },
     };
@@ -105,14 +125,31 @@ export async function POST(req: Request) {
       const { data: { user } } = await supabase.auth.getUser();
 
       if (user) {
-        // Upsert project
+        // Upsert project with real extracted branding & niche metadata
         const { data: project } = await supabase.from('projects').upsert({
           user_id: user.id,
           domain: cleanDomain,
-          name: cleanDomain,
+          name: targetBrand,
           brand_name: targetBrand,
+          brand_tagline: pageAudit.brandTagline || pageAudit.title,
+          brand_description: pageAudit.categoryDescription || pageAudit.description,
+          brand_logo_url: pageAudit.logoUrl || pageAudit.faviconUrl,
+          favicon_url: pageAudit.faviconUrl,
+          og_image_url: pageAudit.ogImageUrl || '',
+          brand_colors: pageAudit.websiteDetails?.brandColors?.length
+            ? pageAudit.websiteDetails.brandColors
+            : ['#C7A15A', '#B87333', '#08090B'],
           target_keywords: activeKeywords,
           competitors: activeCompetitors,
+          metadata: {
+            niche: pageAudit.niche || pageAudit.websiteDetails?.niche || '',
+            businessModel: pageAudit.websiteDetails?.businessModel || '',
+            targetAudience: pageAudit.websiteDetails?.targetAudience || '',
+            primaryOfferings: pageAudit.websiteDetails?.primaryOfferings || [],
+            marketRegion: pageAudit.websiteDetails?.marketRegion || '',
+            socialLinks: pageAudit.websiteDetails?.socialLinks || [],
+            contactEmail: pageAudit.websiteDetails?.contactEmail || '',
+          },
         }, { onConflict: 'domain' }).select().single();
 
         if (project) {

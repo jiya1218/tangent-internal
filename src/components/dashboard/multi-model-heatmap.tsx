@@ -15,7 +15,7 @@ interface HeatmapProps {
 }
 
 export function MultiModelHeatmap({ promptScans = [], isDark = true }: HeatmapProps) {
-  const [expandedRow, setExpandedRow] = useState<number | null>(null);
+  const [expandedRow, setExpandedRow] = useState<number | null>(0);
   const [selectedCategory, setSelectedCategory] = useState<string>('all');
   const [selectedStatus, setSelectedStatus] = useState<string>('all');
   const [searchQuery, setSearchQuery] = useState<string>('');
@@ -103,20 +103,25 @@ export function MultiModelHeatmap({ promptScans = [], isDark = true }: HeatmapPr
   return (
     <div className="space-y-4">
       {/* MODEL PERFORMANCE CARDS (Top Banner) */}
-      <ScrollReveal variant="fadeUp" duration={0.5} className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3.5">
+      <ScrollReveal variant="fadeUp" duration={0.5} className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3.5">
         {modelStats.map(stat => (
           <div
             key={stat.name}
             className={`p-4 rounded-2xl border ${
-              isDark ? 'bg-[#121419] border-white/10 hover:border-[#C88339]/40' : 'bg-white border-[#E4E5E9] shadow-sm'
+              isDark ? 'bg-[#13151A] border-white/10 hover:border-[#C88339]/40' : 'bg-[#FDFBF7] border-[#E6DFD3] shadow-[0_1px_2px_rgba(23,24,28,0.04)]'
             } transition-all`}
           >
-            <div className="flex items-center justify-between mb-2">
-              <span className={`text-xs font-mono font-bold ${isDark ? 'text-white' : 'text-[#181818]'} flex items-center gap-1.5`}>
-                <Bot className={`w-4 h-4 ${isDark ? 'text-[#E5A956]' : 'text-[#B9732F]'}`} />
-                {stat.label}
-              </span>
-              <span className={`px-2 py-0.5 rounded-full text-[10px] font-mono font-bold ${
+            <div className="flex items-start justify-between gap-2 mb-1.5">
+              <div>
+                <span className={`text-xs font-mono font-bold ${isDark ? 'text-white' : 'text-[#181818]'} flex items-center gap-1.5`}>
+                  <Bot className={`w-4 h-4 shrink-0 ${isDark ? 'text-[#E5A956]' : 'text-[#B9732F]'}`} />
+                  {stat.label}
+                </span>
+                <span className={`text-[10px] font-mono block pl-5.5 mt-0.5 ${isDark ? 'text-[#9CA3AF]' : 'text-[#6B7280]'}`}>
+                  {(stat as any).subtitle || 'AI Engine'}
+                </span>
+              </div>
+              <span className={`px-2 py-0.5 rounded-full text-[10px] font-mono font-bold shrink-0 ${
                 stat.visibilityRate >= 50
                   ? (isDark ? 'bg-[#E5A956]/15 text-[#C88339] border border-[#C88339]/30' : 'bg-[#B87333]/15 text-[#B9732F] border border-[#B87333]/30')
                   : stat.visibilityRate > 0
@@ -149,7 +154,7 @@ export function MultiModelHeatmap({ promptScans = [], isDark = true }: HeatmapPr
 
       {/* HEATMAP STUDIO MAIN CONTAINER */}
       <ScrollReveal variant="fadeUp" delay={0.15} duration={0.55} className={`p-4 sm:p-5 rounded-2xl border ${
-        isDark ? 'bg-[#121419] border-white/10' : 'bg-white border-[#E4E5E9] shadow-sm'
+        isDark ? 'bg-[#13151A] border-white/10' : 'bg-[#FDFBF7] border-[#E6DFD3] shadow-[0_1px_2px_rgba(23,24,28,0.04)]'
       } space-y-4`}>
         
         {/* Header & Controls */}
@@ -182,7 +187,7 @@ export function MultiModelHeatmap({ promptScans = [], isDark = true }: HeatmapPr
                 onChange={(e) => setSearchQuery(e.target.value)}
                 placeholder="Search prompt query..."
                 className={`text-xs pl-8 pr-3 py-1.5 rounded-xl border ${
-                  isDark ? 'bg-[#0A0A0A] border-[#2A2A2A] text-white placeholder-[#9E9E9E] focus:border-[#D4AF37]' : 'bg-slate-50 border-slate-300 text-slate-800 focus:border-cyan-500'
+                  isDark ? 'bg-[#0B0C10] border-white/10 text-white placeholder-[#9CA3AF] focus:border-[#E5A956]' : 'bg-[#F7F4ED] border-[#E5E3DF] text-[#17181C] focus:border-[#C88339]'
                 } focus:outline-none transition-all w-44 sm:w-56`}
               />
             </div>
@@ -194,8 +199,8 @@ export function MultiModelHeatmap({ promptScans = [], isDark = true }: HeatmapPr
                 onChange={e => setSelectedCategory(e.target.value)}
                 className={`px-3 py-1.5 rounded-xl text-xs font-bold border ${
                   isDark
-                    ? 'bg-slate-950 border-slate-800 text-slate-200 focus:border-cyan-500'
-                    : 'bg-slate-50 border-slate-300 text-slate-800 focus:border-cyan-600'
+                    ? 'bg-[#0B0C10] border-white/10 text-slate-200 focus:border-[#E5A956]'
+                    : 'bg-[#F7F4ED] border-[#E5E3DF] text-[#17181C] focus:border-[#C88339]'
                 } focus:outline-none transition-all cursor-pointer`}
               >
                 <option value="all">All Categories ({promptScans.length})</option>
@@ -213,8 +218,8 @@ export function MultiModelHeatmap({ promptScans = [], isDark = true }: HeatmapPr
               onChange={e => setSelectedStatus(e.target.value)}
               className={`px-3 py-1.5 rounded-xl text-xs font-bold border ${
                 isDark
-                  ? 'bg-slate-950 border-slate-800 text-slate-200 focus:border-cyan-500'
-                  : 'bg-slate-50 border-slate-300 text-slate-800 focus:border-cyan-600'
+                  ? 'bg-[#0B0C10] border-white/10 text-slate-200 focus:border-[#E5A956]'
+                  : 'bg-[#F7F4ED] border-[#E5E3DF] text-[#17181C] focus:border-[#C88339]'
               } focus:outline-none transition-all cursor-pointer`}
             >
               <option value="all">All Visibility Statuses</option>
@@ -259,11 +264,11 @@ export function MultiModelHeatmap({ promptScans = [], isDark = true }: HeatmapPr
                 <th className="pb-3.5 px-4 min-w-[260px] w-1/3 whitespace-nowrap">Target Search Query / Prompt</th>
                 <th className="pb-3.5 px-4 min-w-[150px]">Category</th>
                 {TARGET_AI_MODELS.map(m => (
-                  <th key={m.name} className="pb-3.5 px-3 text-center min-w-[130px] whitespace-nowrap">
+                  <th key={m.name} className="pb-3.5 px-3 text-center min-w-[115px] whitespace-nowrap">
                     <div className="flex flex-col items-center gap-0.5">
-                      <span className="whitespace-nowrap">{m.label.split(' ')[0]}</span>
+                      <span className="whitespace-nowrap">{m.label}</span>
                       <span className="text-[10px] text-slate-500 normal-case font-medium whitespace-nowrap">
-                        {m.label.replace(/^ChatGPT|^Google|^Claude|^DeepSeek/, '').trim()}
+                        {m.subtitle}
                       </span>
                     </div>
                   </th>
@@ -290,8 +295,8 @@ export function MultiModelHeatmap({ promptScans = [], isDark = true }: HeatmapPr
                         onClick={() => setExpandedRow(isExpanded ? null : idx)}
                         className={`transition-colors cursor-pointer font-medium ${
                           isExpanded
-                            ? isDark ? 'bg-slate-800/60' : 'bg-sky-50'
-                            : isDark ? 'hover:bg-slate-800/40' : 'hover:bg-slate-50'
+                            ? isDark ? 'bg-[#1A1713]' : 'bg-[#FBF3E4]/60'
+                            : isDark ? 'hover:bg-white/[0.03]' : 'hover:bg-[#F7F4ED]'
                         }`}
                       >
                         {/* Target Query (PingAura Style) */}
@@ -395,15 +400,15 @@ export function MultiModelHeatmap({ promptScans = [], isDark = true }: HeatmapPr
                               sov >= 75
                                 ? isDark ? 'bg-emerald-500/20 text-emerald-400 border-emerald-500/40' : 'bg-emerald-100 text-emerald-950 border-emerald-300 font-black'
                                 : sov >= 25
-                                ? isDark ? 'bg-cyan-500/20 text-cyan-400 border-cyan-500/40' : 'bg-sky-100 text-cyan-950 border-sky-300 font-black'
-                                : isDark ? 'bg-slate-800 text-slate-400 border-slate-700' : 'bg-slate-100 text-slate-700 border-slate-300 font-extrabold'
+                                ? isDark ? 'bg-[#E5A956]/20 text-[#E5A956] border-[#E5A956]/40' : 'bg-[#FBF3E4] text-[#9E5D1D] border-[#E5A956]/40 font-black'
+                                : isDark ? 'bg-white/5 text-[#9CA3AF] border-white/10' : 'bg-[#F7F4ED] text-[#5C5852] border-[#E5E3DF] font-extrabold'
                             }`}>
                               {sov}% SoV
                             </span>
                             {isExpanded ? (
-                              <ChevronUp className="w-4 h-4 text-cyan-400" />
+                              <ChevronUp className="w-4 h-4 text-[#E5A956]" />
                             ) : (
-                              <ChevronDown className="w-4 h-4 text-slate-500" />
+                              <ChevronDown className="w-4 h-4 text-[#8C8A84]" />
                             )}
                           </div>
                         </td>
@@ -414,7 +419,7 @@ export function MultiModelHeatmap({ promptScans = [], isDark = true }: HeatmapPr
                         <tr className={isDark ? 'bg-slate-950/80' : 'bg-slate-50/90'}>
                           <td colSpan={TARGET_AI_MODELS.length + 3} className="p-6 border-b border-slate-200 dark:border-slate-800 space-y-4">
                             <div className="flex items-center justify-between pb-3 border-b border-slate-800">
-                              <h4 className="text-xs font-extrabold uppercase tracking-wider text-cyan-500 flex items-center gap-1.5">
+                              <h4 className={`text-xs font-extrabold uppercase tracking-wider flex items-center gap-1.5 ${isDark ? 'text-[#E5A956]' : 'text-[#9E5D1D]'}`}>
                                 <MessageSquare className="w-4 h-4" /> Live AI Engine Outputs for: "{scan.promptText}"
                               </h4>
                               <span className="text-xs text-slate-400 font-semibold">
@@ -436,11 +441,16 @@ export function MultiModelHeatmap({ promptScans = [], isDark = true }: HeatmapPr
                                       : 'bg-white border-slate-200'
                                   }`}
                                 >
-                                  <div className="flex items-center justify-between">
-                                    <div className="flex items-center gap-2">
-                                      <span className={`font-black text-xs ${isDark ? 'text-white' : 'text-slate-900'}`}>
+                                  <div className="flex items-center justify-between gap-2">
+                                    <div className="min-w-0">
+                                      <span className={`font-black text-xs block ${isDark ? 'text-white' : 'text-slate-900'}`}>
                                         {mRes.modelLabel}
                                       </span>
+                                      {mRes.latencyMs ? (
+                                        <span className="text-[10px] font-mono text-slate-400 block truncate">
+                                          Live response • {mRes.latencyMs}ms
+                                        </span>
+                                      ) : null}
                                     </div>
 
                                     <div className="flex items-center gap-2">
@@ -483,7 +493,11 @@ export function MultiModelHeatmap({ promptScans = [], isDark = true }: HeatmapPr
                                             href={cite}
                                             target="_blank"
                                             rel="noopener noreferrer"
-                                            className="px-2 py-1 rounded-lg bg-cyan-500/10 border border-cyan-500/20 text-cyan-400 hover:text-cyan-300 text-[11px] font-semibold flex items-center gap-1 transition-colors"
+                                            className={`px-2 py-1 rounded-lg border text-[11px] font-semibold flex items-center gap-1 transition-colors ${
+                                              isDark
+                                                ? 'bg-[#E5A956]/10 border-[#E5A956]/25 text-[#E5A956] hover:text-[#F5D399]'
+                                                : 'bg-[#FBF3E4] border-[#E5A956]/40 text-[#9E5D1D] hover:text-[#17181C]'
+                                            }`}
                                           >
                                             <span>{cite.replace(/^https?:\/\//, '').split('/')[0]}</span>
                                             <ExternalLink className="w-2.5 h-2.5" />

@@ -152,7 +152,7 @@ export function ClientOnboardingWizard({ isOpen, onClose, isDark, onCreated }: C
                 <>
                   <h3 className="text-lg font-bold">Step 1/5 — Client Website &amp; Brand</h3>
                   <p className={`text-xs ${isDark ? 'text-[#9CA3AF]' : 'text-[#52565E]'}`}>
-                    Enter your client or prospect domain. Claude on Bedrock will extract their brand profile, voice, and target keywords automatically.
+                    Enter your client or prospect domain. TangentCore AI will extract their logo, niche, brand profile, and target keywords automatically.
                   </p>
                   <div className="space-y-3">
                     <div>

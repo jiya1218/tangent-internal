@@ -2,7 +2,7 @@ import { NextResponse } from 'next/server';
 import { createAdminClient } from '@/lib/supabase/admin';
 import { requireAuthenticatedUser, requireProjectOwnership } from '@/lib/security/auth-guard';
 import { normalizeCleanDomain, sanitizeText, checkRateLimit } from '@/lib/security/validators';
-import { queryClaudeJSON } from '@/lib/bedrock-client';
+import { analyzePageGeo } from '@/lib/aeo-engine/page-analyzer';
 import { PLAN_LIMITS, type PlanTier } from '@/types/workspace';
 
 export async function GET() {
@@ -97,47 +97,59 @@ export async function POST(req: Request) {
       : [];
 
     const fallbackName = cleanDomain.split('.')[0].replace(/-/g, ' ').replace(/\b\w/g, (m) => m.toUpperCase());
-    const brandName = customName || fallbackName;
+    let brandName = customName || fallbackName;
 
-    // Enrich brand profile via Bedrock Claude
-    const aiProfile = await queryClaudeJSON<{
-      brandTagline: string;
-      brandDescription: string;
-      brandVoice: string;
-      keywords: string[];
-      competitors: string[];
-    }>(
-      `Analyze the commercial domain "${cleanDomain}" (brand: "${brandName}"). Return JSON with keys:
-      "brandTagline" (concise 1-line positioning),
-      "brandDescription" (2-sentence summary),
-      "brandVoice" (e.g. "Executive & Authoritative", "Consultative Technical", "Bold Growth"),
-      "keywords" (array of 5 high-intent target keywords),
-      "competitors" (array of 3 realistic competitor domains).`,
-      'You are an agency brand strategist. Return strictly valid JSON only.'
-    );
+    // Extract real live HTML branding (logo, favicon, og:image, colors, niche, details) + Bedrock profile
+    let siteBranding: Awaited<ReturnType<typeof analyzePageGeo>> | null = null;
+    try {
+      siteBranding = await analyzePageGeo(cleanDomain, [], competitors, 3);
+      if (!customName && siteBranding?.brandName) {
+        brandName = siteBranding.brandName;
+      }
+    } catch (err) {
+      console.warn('[Workspace Projects POST] Live branding fetch warning:', err);
+    }
 
-    const faviconUrl = `https://www.google.com/s2/favicons?domain=${encodeURIComponent(cleanDomain)}&sz=128`;
-    const mergedCompetitors = competitors.length > 0 ? competitors : (aiProfile?.competitors || []).slice(0, 3);
+    const faviconUrl = siteBranding?.faviconUrl || `https://www.google.com/s2/favicons?domain=${encodeURIComponent(cleanDomain)}&sz=128`;
+    const logoUrl = siteBranding?.logoUrl || faviconUrl;
+    const ogImageUrl = siteBranding?.ogImageUrl || '';
+    const mergedCompetitors = competitors.length > 0 ? competitors : (siteBranding?.autoDiscoveredCompetitors || []).slice(0, 5);
+    const extractedColors = siteBranding?.websiteDetails?.brandColors?.length
+      ? siteBranding.websiteDetails.brandColors
+      : ['#C7A15A', '#B87333', '#08090B'];
 
     const newProjectPayload = {
       user_id: auth.user.id,
       domain: cleanDomain,
       name: brandName,
       brand_name: brandName,
-      brand_tagline: aiProfile?.brandTagline || `AI Visibility & Growth Workspace for ${brandName}`,
+      brand_tagline: siteBranding?.brandTagline || siteBranding?.title || `AI Visibility & Growth Workspace for ${brandName}`,
       brand_description:
-        aiProfile?.brandDescription ||
+        siteBranding?.categoryDescription ||
+        siteBranding?.description ||
         `${brandName} (${cleanDomain}) client workspace managed through TangentCore Agency Growth OS.`,
-      brand_voice: aiProfile?.brandVoice || 'Executive & Authoritative',
-      brand_colors: ['#C7A15A', '#B87333', '#08090B'],
-      brand_logo_url: faviconUrl,
+      brand_voice: 'Executive & Authoritative',
+      brand_colors: extractedColors,
+      brand_logo_url: logoUrl,
       favicon_url: faviconUrl,
-      target_keywords: aiProfile?.keywords || [brandName.toLowerCase(), `${brandName.toLowerCase()} pricing`, `best ${brandName.toLowerCase()} alternatives`],
+      og_image_url: ogImageUrl,
+      target_keywords: siteBranding?.autoDiscoveredKeywords?.length
+        ? siteBranding.autoDiscoveredKeywords
+        : [brandName.toLowerCase(), `${brandName.toLowerCase()} pricing`],
       competitors: mergedCompetitors,
       metadata: {
         gscConnected: Boolean(body.gscConnected),
         ga4Connected: Boolean(body.ga4Connected),
         cloudflareConnected: Boolean(body.cloudflareConnected),
+        niche: siteBranding?.niche || siteBranding?.websiteDetails?.niche || '',
+        businessModel: siteBranding?.websiteDetails?.businessModel || '',
+        targetAudience: siteBranding?.websiteDetails?.targetAudience || '',
+        primaryOfferings: siteBranding?.websiteDetails?.primaryOfferings || [],
+        marketRegion: siteBranding?.websiteDetails?.marketRegion || '',
+        socialLinks: siteBranding?.websiteDetails?.socialLinks || [],
+        contactEmail: siteBranding?.websiteDetails?.contactEmail || '',
+        logoCandidates: siteBranding?.websiteDetails?.logoCandidates || [],
+        competitorProfiles: siteBranding?.websiteDetails?.competitorProfiles || [],
       },
     };
 
@@ -177,15 +189,58 @@ export async function PATCH(req: Request) {
   try {
     const body = await req.json();
     const projectId = String(body.projectId || '');
-    const ownership = await requireProjectOwnership(projectId, auth.user.id);
-    if (ownership.errorResponse) return ownership.errorResponse;
+    const isDbProject = Boolean(projectId && !projectId.startsWith('tc_proj_'));
+    if (isDbProject) {
+      const ownership = await requireProjectOwnership(projectId, auth.user.id);
+      if (ownership.errorResponse) return ownership.errorResponse;
+    }
 
     const updates: Record<string, any> = { updated_at: new Date().toISOString() };
+
+    if (body.refreshFromDomain && body.domain) {
+      const cleanDomain = normalizeCleanDomain(String(body.domain));
+      const siteBranding = await analyzePageGeo(cleanDomain, [], [], 3);
+      updates.brand_name = siteBranding.brandName;
+      updates.name = siteBranding.brandName;
+      updates.brand_tagline = siteBranding.brandTagline || siteBranding.title;
+      updates.brand_description = siteBranding.categoryDescription || siteBranding.description;
+      updates.brand_logo_url = siteBranding.logoUrl || siteBranding.faviconUrl;
+      updates.favicon_url = siteBranding.faviconUrl;
+      updates.og_image_url = siteBranding.ogImageUrl || '';
+      if (siteBranding.websiteDetails?.brandColors?.length) {
+        updates.brand_colors = siteBranding.websiteDetails.brandColors;
+      }
+      if (siteBranding.autoDiscoveredKeywords?.length) {
+        updates.target_keywords = siteBranding.autoDiscoveredKeywords;
+      }
+      if (siteBranding.autoDiscoveredCompetitors?.length) {
+        updates.competitors = siteBranding.autoDiscoveredCompetitors;
+      }
+      updates.metadata = {
+        ...(body.metadata && typeof body.metadata === 'object' ? body.metadata : {}),
+        niche: siteBranding.niche || siteBranding.websiteDetails?.niche || '',
+        businessModel: siteBranding.websiteDetails?.businessModel || '',
+        targetAudience: siteBranding.websiteDetails?.targetAudience || '',
+        primaryOfferings: siteBranding.websiteDetails?.primaryOfferings || [],
+        marketRegion: siteBranding.websiteDetails?.marketRegion || '',
+        socialLinks: siteBranding.websiteDetails?.socialLinks || [],
+        contactEmail: siteBranding.websiteDetails?.contactEmail || '',
+        logoCandidates: siteBranding.websiteDetails?.logoCandidates || [],
+        competitorProfiles: siteBranding.websiteDetails?.competitorProfiles || [],
+      };
+    }
+
     if (body.brand_name !== undefined) updates.brand_name = sanitizeText(body.brand_name, 80);
     if (body.name !== undefined) updates.name = sanitizeText(body.name, 80);
     if (body.brand_tagline !== undefined) updates.brand_tagline = sanitizeText(body.brand_tagline, 180);
     if (body.brand_description !== undefined) updates.brand_description = sanitizeText(body.brand_description, 800);
     if (body.brand_voice !== undefined) updates.brand_voice = sanitizeText(body.brand_voice, 80);
+    if (body.brand_logo_url !== undefined) updates.brand_logo_url = sanitizeText(body.brand_logo_url, 500);
+    if (body.favicon_url !== undefined) updates.favicon_url = sanitizeText(body.favicon_url, 500);
+    if (body.og_image_url !== undefined) updates.og_image_url = sanitizeText(body.og_image_url, 500);
+    if (body.metadata && typeof body.metadata === 'object' && !body.refreshFromDomain) {
+      updates.metadata = body.metadata;
+    }
     if (Array.isArray(body.brand_colors)) {
       updates.brand_colors = body.brand_colors
         .filter((c: unknown) => typeof c === 'string' && /^#[0-9a-fA-F]{3,8}$/.test(c))
@@ -196,6 +251,10 @@ export async function PATCH(req: Request) {
     }
     if (Array.isArray(body.target_keywords)) {
       updates.target_keywords = body.target_keywords.map((k: unknown) => sanitizeText(k, 120)).filter(Boolean).slice(0, 25);
+    }
+
+    if (!isDbProject) {
+      return NextResponse.json({ project: { id: projectId, ...updates }, persisted: false });
     }
 
     const admin = createAdminClient();

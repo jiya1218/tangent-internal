@@ -3,8 +3,10 @@ import { createAdminClient } from '@/lib/supabase/admin';
 import { requireAuthenticatedUser, requireProjectOwnership } from '@/lib/security/auth-guard';
 import { normalizeCleanDomain, sanitizeText, checkRateLimit } from '@/lib/security/validators';
 import { queryClaudeJSON } from '@/lib/bedrock-client';
+import { runMultiModelScan, TARGET_AI_MODELS } from '@/lib/aeo-engine/prompt-scanner';
+import { detectAeoGaps } from '@/lib/aeo-engine/gap-detector';
 
-const AI_MODELS = ['ChatGPT-4o', 'Google Gemini', 'Perplexity Pro', 'Claude 3.5', 'DeepSeek R1', 'xAI Grok 2'];
+const AI_MODELS = TARGET_AI_MODELS.map((m) => m.label);
 
 export async function GET(req: Request) {
   const auth = await requireAuthenticatedUser();
@@ -170,108 +172,83 @@ export async function POST(req: Request) {
     if (action === 'run_scan') {
       const promptsToScan: string[] = Array.isArray(body.prompts) && body.prompts.length > 0
         ? body.prompts.slice(0, 6).map((p: unknown) => sanitizeText(p, 240))
-        : [`What are the best solutions like ${brandName} (${domain})?`];
+        : [`What are the best alternatives to ${brandName} (${domain})?`];
 
-      const sim = await queryClaudeJSON<{
-        results: Array<{
-          prompt: string;
-          model: string;
-          brandMentioned: boolean;
-          position: number;
-          sentiment: 'positive' | 'neutral' | 'negative';
-          competitors: string[];
-          snippet: string;
-          citedUrl: string;
-        }>;
-        gaps: Array<{
-          prompt: string;
-          topic: string;
-          competitors: string[];
-          score: number;
-          priority: 'high' | 'medium' | 'low';
-          briefTitle: string;
-          outline: string[];
-        }>;
-      }>(
-        `Simulate a realistic 6-LLM AI visibility scan for "${brandName}" (${domain}) across prompts: ${JSON.stringify(promptsToScan)}.
-        Models: ${JSON.stringify(AI_MODELS)}.
-        Return JSON with:
-        1. "results": 6 items (one per model covering the prompts) with keys: prompt, model, brandMentioned (boolean), position (1-5 or 0), sentiment ("positive"|"neutral"|"negative"), competitors (string[]), snippet (2 sentences), citedUrl.
-        2. "gaps": 3 high-priority content gap briefs where competitors get cited instead of ${brandName}, each with keys: prompt, topic, competitors (string[]), score (0-100), priority ("high"|"medium"|"low"), briefTitle, outline (3-4 bullet headings).`,
-        'You are an AEO Citation Intelligence engine. Return strictly valid JSON.'
+      const liveScans = await runMultiModelScan(
+        domain,
+        brandName,
+        Array.isArray(body.keywords) ? body.keywords : [],
+        Array.isArray(body.competitors) ? body.competitors : [],
+        promptsToScan.length,
+        {
+          preGeneratedPrompts: promptsToScan.map((text) => ({ text, category: 'Buyer Intent' })),
+        }
       );
 
-      const results = (sim?.results || AI_MODELS.map((m, i) => ({
-        prompt: promptsToScan[i % promptsToScan.length],
-        model: m,
-        brandMentioned: i % 2 === 0,
-        position: i % 2 === 0 ? (i % 3) + 1 : 0,
-        sentiment: i % 2 === 0 ? 'positive' : 'neutral',
-        competitors: ['competitor-alpha.com', 'competitor-beta.io'],
-        snippet: `${m} evaluates ${brandName} based on structured schema and authoritative entity citations.`,
-        citedUrl: `https://${domain}/`,
-      }))).map((r) => ({
-        id: `scan_${Date.now()}_${Math.random().toString(36).slice(2, 6)}`,
-        project_id: projectId,
-        prompt_text: r.prompt,
-        model: r.model,
-        response_text: r.snippet,
-        brand_mentioned: Boolean(r.brandMentioned),
-        mention_position: r.position || null,
-        mention_sentiment: r.sentiment || 'neutral',
-        competitors_mentioned: r.competitors || [],
-        status: 'success',
-        scanned_at: new Date().toISOString(),
-        citedUrl: r.citedUrl || `https://${domain}/`,
-      }));
+      const results = liveScans.flatMap((scan) =>
+        scan.modelResults.map((m) => ({
+          id: `scan_${Date.now()}_${Math.random().toString(36).slice(2, 7)}`,
+          project_id: projectId,
+          prompt_text: scan.promptText,
+          model: m.modelLabel,
+          model_id_used: m.modelIdUsed,
+          latency_ms: m.latencyMs,
+          response_text: m.responseText,
+          brand_mentioned: Boolean(m.brandMentioned),
+          mention_position: m.rankPosition || null,
+          mention_sentiment: m.sentiment || 'neutral',
+          competitors_mentioned: [],
+          status: 'success',
+          scanned_at: new Date().toISOString(),
+          citedUrl: m.citations?.[0] || `https://${domain}/`,
+        }))
+      );
 
-      const gaps = (sim?.gaps || [
-        {
-          prompt: promptsToScan[0],
-          topic: 'Buyer Comparison',
-          competitors: ['competitor-alpha.com'],
-          score: 88,
-          priority: 'high',
-          briefTitle: `Why Teams Choose ${brandName}: 2026 Comparison & ROI Matrix`,
-          outline: ['Executive Answer Summary', 'Feature & Integration Benchmark', 'Verified Client Proof & Schema FAQ'],
-        },
-      ]).map((g) => ({
+      const detectedGaps = detectAeoGaps(
+        domain,
+        brandName,
+        Array.isArray(body.competitors) ? body.competitors : [],
+        liveScans
+      );
+
+      const gaps = detectedGaps.slice(0, 6).map((g) => ({
         project_id: projectId,
-        prompt_text: g.prompt,
-        topic: g.topic,
-        competitors: g.competitors || [],
-        models: ['ChatGPT-4o', 'Perplexity Pro'],
-        score: g.score || 80,
-        priority: g.priority || 'high',
+        prompt_text: g.missingPrompt,
+        topic: g.category,
+        competitors: g.competitorDomain ? [g.competitorDomain] : [],
+        models: AI_MODELS,
+        score: g.opportunityScore || 80,
+        priority: g.opportunityScore >= 85 ? 'high' : 'medium',
         content_exists: false,
-        brief_title: g.briefTitle,
-        brief_outline: g.outline || [],
+        brief_title: g.suggestedContentBrief.title,
+        brief_outline: g.suggestedContentBrief.suggestedHeadings || [],
         miss_count: 1,
         last_detected_at: new Date().toISOString(),
       }));
 
       if (isDbProject) {
         await admin.from('prompt_scan_results').insert(
-          results.map(({ id: _id, citedUrl: _u, ...row }) => row)
+          results.map(({ id: _id, citedUrl: _u, model_id_used: _mid, latency_ms: _lat, ...row }) => row)
         );
-        await admin.from('aeo_citations').insert(
-          results
-            .filter((r) => r.brand_mentioned)
-            .map((r) => ({
+        const mentionedRows = results.filter((r) => r.brand_mentioned);
+        if (mentionedRows.length > 0) {
+          await admin.from('aeo_citations').insert(
+            mentionedRows.map((r) => ({
               project_id: projectId,
               provider: r.model,
               query: r.prompt_text,
-              cited_title: `${brandName} — Official Reference`,
+              cited_title: `${brandName} — Live AI Citation`,
               cited_url: r.citedUrl,
               position: r.mention_position || 1,
             }))
-        );
+          );
+        }
         for (const g of gaps) {
           await admin.from('aeo_content_gaps').upsert(g, { onConflict: 'project_id,prompt_text' });
         }
       }
 
-      return NextResponse.json({ results, gaps });
+      return NextResponse.json({ results, gaps, liveScans });
     }
 
     if (action === 'generate_fanout') {

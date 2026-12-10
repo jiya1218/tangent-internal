@@ -17,7 +17,7 @@ export function AgencyPipelineDiagram({ isDark }: AgencyPipelineDiagramProps) {
       color: '#B87333',
     },
     {
-      title: '2. Bedrock Claude 6-LLM Core',
+      title: '2. TangentCore 6-Engine AI Core',
       sub: 'ChatGPT, Gemini, Perplexity, Claude, Grok, DeepSeek',
       icon: Brain,
       color: '#C7A15A',

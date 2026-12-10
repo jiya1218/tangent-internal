@@ -18,7 +18,7 @@ export default function SettingsBillingPage() {
       <WorkspaceHeader
         badge="Agency Settings & Billing"
         title="Workspace Configuration, Team & Credits"
-        subtitle="Manage client quotas, AI credit utilization across AWS Bedrock Claude models, and team access."
+        subtitle="Manage client quotas, AI credit utilization across TangentCore AI engines, and team access."
         icon={Settings2}
         actions={
           <Link href="/pricing" className="px-4 py-2.5 rounded-xl luxury-btn-primary text-xs font-bold flex items-center gap-1.5">
@@ -29,7 +29,7 @@ export default function SettingsBillingPage() {
       />
 
       <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
-        <div className={`p-6 rounded-3xl border space-y-3 ${isDark ? 'bg-[#121419] border-white/10' : 'bg-white border-[#E4E5E9]'}`}>
+        <div className={`p-6 rounded-3xl border space-y-3 ${isDark ? 'bg-[#13151A] border-white/10' : 'bg-[#FDFBF7] border-[#E6DFD3]'}`}>
           <div className="flex items-center gap-2 text-xs font-mono font-bold text-[#E5A956] uppercase">
             <Coins className="w-4 h-4" /> Plan &amp; Credits
           </div>
@@ -42,7 +42,7 @@ export default function SettingsBillingPage() {
           </p>
         </div>
 
-        <div className={`p-6 rounded-3xl border space-y-3 ${isDark ? 'bg-[#121419] border-white/10' : 'bg-white border-[#E4E5E9]'}`}>
+        <div className={`p-6 rounded-3xl border space-y-3 ${isDark ? 'bg-[#13151A] border-white/10' : 'bg-[#FDFBF7] border-[#E6DFD3]'}`}>
           <div className="flex items-center gap-2 text-xs font-mono font-bold text-[#E5A956] uppercase">
             <Users className="w-4 h-4" /> Team &amp; Owner
           </div>
@@ -51,7 +51,7 @@ export default function SettingsBillingPage() {
           <p className="text-xs opacity-75">RBAC &amp; Supabase RLS enforced on every client project.</p>
         </div>
 
-        <div className={`p-6 rounded-3xl border space-y-3 ${isDark ? 'bg-[#121419] border-white/10' : 'bg-white border-[#E4E5E9]'}`}>
+        <div className={`p-6 rounded-3xl border space-y-3 ${isDark ? 'bg-[#13151A] border-white/10' : 'bg-[#FDFBF7] border-[#E6DFD3]'}`}>
           <div className="flex items-center gap-2 text-xs font-mono font-bold text-[#E5A956] uppercase">
             <ShieldCheck className="w-4 h-4" /> Active Client Project
           </div>

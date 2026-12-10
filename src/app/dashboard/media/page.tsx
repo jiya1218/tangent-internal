@@ -9,11 +9,11 @@ import { useAgencyWorkspace } from '@/hooks/use-agency-workspace';
 import { WorkspaceHeader } from '@/components/workspace/workspace-header';
 
 const FORMATS = [
-  { id: 'square', label: 'Square (1080×1080)' },
-  { id: 'landscape', label: 'Landscape (1200×628)' },
-  { id: 'portrait', label: 'Portrait (1080×1350)' },
-  { id: 'story', label: 'Story (1080×1920)' },
-  { id: 'banner', label: 'Banner (1920×1080)' },
+  { id: 'square', label: 'Square (1080Ã—1080)' },
+  { id: 'landscape', label: 'Landscape (1200Ã—628)' },
+  { id: 'portrait', label: 'Portrait (1080Ã—1350)' },
+  { id: 'story', label: 'Story (1080Ã—1920)' },
+  { id: 'banner', label: 'Banner (1920Ã—1080)' },
 ];
 
 export default function MediaStudioPage() {
@@ -26,7 +26,7 @@ export default function MediaStudioPage() {
   const [generating, setGenerating] = useState(false);
   const [localAssets, setLocalAssets] = useState<any[]>([]);
 
-  const brandName = activeProject?.brand_name || activeProject?.name || 'Client Brand';
+  const brandName = activeProject?.brand_name || activeProject?.name || 'Workspace';
   const primaryColor = activeProject?.brand_colors?.[0] || '#C7A15A';
 
   const mediaQuery = useQuery({
@@ -84,7 +84,7 @@ export default function MediaStudioPage() {
       <form
         onSubmit={handleGenerate}
         className={`p-6 rounded-3xl border grid grid-cols-1 lg:grid-cols-12 gap-4 items-end ${
-          isDark ? 'bg-[#121419] border-white/10' : 'bg-white border-[#E4E5E9]'
+          isDark ? 'bg-[#13151A] border-white/10' : 'bg-[#FDFBF7] border-[#E6DFD3]'
         }`}
       >
         <div className="lg:col-span-6">
@@ -95,7 +95,7 @@ export default function MediaStudioPage() {
             onChange={(e) => setPrompt(e.target.value)}
             placeholder={`e.g. Executive AI citation growth announcement for ${brandName}`}
             className={`w-full px-4 py-3 rounded-xl border text-xs ${
-              isDark ? 'bg-[#0B0C10] border-white/10 text-white' : 'bg-[#F7F7F9] border-[#E4E5E9]'
+              isDark ? 'bg-[#0C0E12] border-white/10 text-white' : 'bg-[#FAF7F1] border-[#E2DDD2]'
             }`}
           />
         </div>
@@ -105,7 +105,7 @@ export default function MediaStudioPage() {
             value={format}
             onChange={(e) => setFormat(e.target.value)}
             className={`w-full px-3 py-3 rounded-xl border text-xs ${
-              isDark ? 'bg-[#0B0C10] border-white/10 text-white' : 'bg-[#F7F7F9] border-[#E4E5E9]'
+              isDark ? 'bg-[#0C0E12] border-white/10 text-white' : 'bg-[#FAF7F1] border-[#E2DDD2]'
             }`}
           >
             {FORMATS.map((f) => (
@@ -130,7 +130,7 @@ export default function MediaStudioPage() {
           <div
             key={a.id}
             className={`rounded-3xl border overflow-hidden flex flex-col justify-between ${
-              isDark ? 'bg-[#121419] border-white/10' : 'bg-white border-[#E4E5E9] shadow-lg'
+              isDark ? 'bg-[#13151A] border-white/10' : 'bg-[#FDFBF7] border-[#E6DFD3] shadow-lg'
             }`}
           >
             <img src={a.image_url} alt={a.prompt || brandName} className="w-full h-56 object-cover bg-[#08090B]" />

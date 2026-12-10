@@ -25,7 +25,7 @@ export default function SocialStudioPage() {
   const [localAccounts, setLocalAccounts] = useState<any[]>([]);
   const [localPosts, setLocalPosts] = useState<any[]>([]);
 
-  const brandName = activeProject?.brand_name || activeProject?.name || 'Client Brand';
+  const brandName = activeProject?.brand_name || activeProject?.name || 'Workspace';
   const voice = activeProject?.brand_voice || 'Executive & Authoritative';
 
   const socialQuery = useQuery({
@@ -118,7 +118,7 @@ export default function SocialStudioPage() {
       />
 
       <div className="grid grid-cols-1 lg:grid-cols-12 gap-6">
-        <div className={`lg:col-span-7 p-6 rounded-3xl border space-y-4 ${isDark ? 'bg-[#121419] border-white/10' : 'bg-white border-[#E4E5E9]'}`}>
+        <div className={`lg:col-span-7 p-6 rounded-3xl border space-y-4 ${isDark ? 'bg-[#13151A] border-white/10' : 'bg-[#FDFBF7] border-[#E6DFD3]'}`}>
           <h3 className="text-lg font-bold">Claude Social Composer</h3>
           <div className="flex flex-wrap gap-2">
             {PLATFORMS.map((p) => (
@@ -142,7 +142,7 @@ export default function SocialStudioPage() {
               onChange={(e) => setTopic(e.target.value)}
               placeholder="Campaign angle or topic..."
               className={`flex-1 px-4 py-2.5 rounded-xl border text-xs ${
-                isDark ? 'bg-[#0B0C10] border-white/10 text-white' : 'bg-[#F7F7F9] border-[#E4E5E9]'
+                isDark ? 'bg-[#0C0E12] border-white/10 text-white' : 'bg-[#FAF7F1] border-[#E2DDD2]'
               }`}
             />
             <button onClick={handleGenerate} disabled={generating} className="px-4 py-2.5 rounded-xl luxury-btn-secondary text-xs font-bold flex items-center gap-1.5">
@@ -157,7 +157,7 @@ export default function SocialStudioPage() {
             onChange={(e) => setCaption(e.target.value)}
             placeholder="Write or generate your post caption..."
             className={`w-full p-4 rounded-2xl border text-xs ${
-              isDark ? 'bg-[#0B0C10] border-white/10 text-white' : 'bg-[#F7F7F9] border-[#E4E5E9]'
+              isDark ? 'bg-[#0C0E12] border-white/10 text-white' : 'bg-[#FAF7F1] border-[#E2DDD2]'
             }`}
           />
 
@@ -167,7 +167,7 @@ export default function SocialStudioPage() {
               value={scheduledAt}
               onChange={(e) => setScheduledAt(e.target.value)}
               className={`px-3 py-2 rounded-xl border text-xs ${
-                isDark ? 'bg-[#0B0C10] border-white/10 text-white' : 'bg-[#F7F7F9] border-[#E4E5E9]'
+                isDark ? 'bg-[#0C0E12] border-white/10 text-white' : 'bg-[#FAF7F1] border-[#E2DDD2]'
               }`}
             />
             <div className="flex gap-2">
@@ -182,7 +182,7 @@ export default function SocialStudioPage() {
         </div>
 
         <div className="lg:col-span-5 space-y-6">
-          <div className={`p-6 rounded-3xl border space-y-4 ${isDark ? 'bg-[#121419] border-white/10' : 'bg-white border-[#E4E5E9]'}`}>
+          <div className={`p-6 rounded-3xl border space-y-4 ${isDark ? 'bg-[#13151A] border-white/10' : 'bg-[#FDFBF7] border-[#E6DFD3]'}`}>
             <h3 className="text-sm font-bold uppercase font-mono text-[#E5A956]">Connected Client Channels</h3>
             <form onSubmit={handleConnect} className="flex gap-2">
               <input
@@ -191,7 +191,7 @@ export default function SocialStudioPage() {
                 onChange={(e) => setHandleInput(e.target.value)}
                 placeholder={`@${brandName.toLowerCase().replace(/\s+/g, '')}`}
                 className={`flex-1 px-3 py-2 rounded-xl border text-xs ${
-                  isDark ? 'bg-[#0B0C10] border-white/10 text-white' : 'bg-[#F7F7F9] border-[#E4E5E9]'
+                  isDark ? 'bg-[#0C0E12] border-white/10 text-white' : 'bg-[#FAF7F1] border-[#E2DDD2]'
                 }`}
               />
               <button type="submit" className="px-4 py-2 rounded-xl luxury-btn-primary text-xs font-bold flex items-center gap-1">
@@ -201,14 +201,14 @@ export default function SocialStudioPage() {
             <div className="space-y-2">
               {accounts.map((a) => (
                 <div key={a.id} className="flex items-center justify-between text-xs p-2.5 rounded-xl border border-white/10">
-                  <span className="font-mono uppercase font-bold">{a.platform} — {a.handle}</span>
+                  <span className="font-mono uppercase font-bold">{a.platform} â€” {a.handle}</span>
                   <CheckCircle2 className="w-3.5 h-3.5 text-emerald-400" />
                 </div>
               ))}
             </div>
           </div>
 
-          <div className={`p-6 rounded-3xl border space-y-3 ${isDark ? 'bg-[#121419] border-white/10' : 'bg-white border-[#E4E5E9]'}`}>
+          <div className={`p-6 rounded-3xl border space-y-3 ${isDark ? 'bg-[#13151A] border-white/10' : 'bg-[#FDFBF7] border-[#E6DFD3]'}`}>
             <div className="flex items-center gap-2 text-sm font-bold">
               <Calendar className="w-4 h-4 text-[#E5A956]" />
               <span>Scheduled &amp; Recent Posts ({posts.length})</span>
@@ -217,7 +217,7 @@ export default function SocialStudioPage() {
               {posts.map((p) => (
                 <div key={p.id} className="p-3 rounded-xl border border-white/10 flex items-start justify-between gap-2 text-xs">
                   <div>
-                    <span className="text-[10px] font-mono font-bold uppercase text-[#E5A956]">{p.platform} • {p.status}</span>
+                    <span className="text-[10px] font-mono font-bold uppercase text-[#E5A956]">{p.platform} â€¢ {p.status}</span>
                     <p className="line-clamp-2 mt-0.5">{p.caption}</p>
                   </div>
                   <button

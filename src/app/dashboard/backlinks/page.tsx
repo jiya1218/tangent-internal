@@ -22,8 +22,8 @@ export default function BacklinksOutreachPage() {
   const [drafting, setDrafting] = useState(false);
   const [localSubs, setLocalSubs] = useState<any[]>([]);
 
-  const domain = activeProject?.domain || 'clientbrand.com';
-  const brandName = activeProject?.brand_name || activeProject?.name || 'Client Brand';
+  const domain = activeProject?.domain || '';
+  const brandName = activeProject?.brand_name || activeProject?.name || 'Workspace';
 
   const blQuery = useQuery({
     queryKey: ['backlinks_workspace', activeProjectId],
@@ -121,7 +121,7 @@ export default function BacklinksOutreachPage() {
       />
 
       <div className="grid grid-cols-1 lg:grid-cols-12 gap-6">
-        <div className={`lg:col-span-7 p-6 rounded-3xl border space-y-5 ${isDark ? 'bg-[#121419] border-white/10' : 'bg-white border-[#E4E5E9]'}`}>
+        <div className={`lg:col-span-7 p-6 rounded-3xl border space-y-5 ${isDark ? 'bg-[#13151A] border-white/10' : 'bg-[#FDFBF7] border-[#E6DFD3]'}`}>
           <h3 className="text-lg font-bold">Discover High-Authority Outreach Targets</h3>
           <form onSubmit={handleDiscover} className="flex flex-col sm:flex-row gap-2.5">
             <input
@@ -130,7 +130,7 @@ export default function BacklinksOutreachPage() {
               onChange={(e) => setNiche(e.target.value)}
               placeholder="Client vertical / niche"
               className={`flex-1 px-4 py-2.5 rounded-xl border text-xs ${
-                isDark ? 'bg-[#0B0C10] border-white/10 text-white' : 'bg-[#F7F7F9] border-[#E4E5E9]'
+                isDark ? 'bg-[#0C0E12] border-white/10 text-white' : 'bg-[#FAF7F1] border-[#E2DDD2]'
               }`}
             />
             <button type="submit" disabled={discovering} className="px-5 py-2.5 rounded-xl luxury-btn-primary text-xs font-bold flex items-center gap-2">
@@ -141,12 +141,12 @@ export default function BacklinksOutreachPage() {
 
           <div className="space-y-3">
             {opportunities.map((opp, idx) => (
-              <div key={idx} className={`p-4 rounded-2xl border flex flex-col sm:flex-row sm:items-center justify-between gap-3 ${isDark ? 'bg-[#0B0C10] border-white/10' : 'bg-[#F7F7F9] border-[#E4E5E9]'}`}>
+              <div key={idx} className={`p-4 rounded-2xl border flex flex-col sm:flex-row sm:items-center justify-between gap-3 ${isDark ? 'bg-[#0C0E12] border-white/10' : 'bg-[#FAF7F1] border-[#E2DDD2]'}`}>
                 <div>
                   <div className="flex items-center gap-2">
                     <span className="text-sm font-bold">{opp.site}</span>
                     <span className="text-[10px] font-mono px-2 py-0.5 rounded-full bg-[#E5A956]/15 text-[#C88339]">
-                      DA {opp.da} • {opp.type}
+                      DA {opp.da} â€¢ {opp.type}
                     </span>
                   </div>
                   <p className="text-xs opacity-75 mt-1">{opp.description}</p>
@@ -162,7 +162,7 @@ export default function BacklinksOutreachPage() {
           </div>
         </div>
 
-        <div className={`lg:col-span-5 p-6 rounded-3xl border space-y-4 ${isDark ? 'bg-[#121419] border-white/10' : 'bg-white border-[#E4E5E9]'}`}>
+        <div className={`lg:col-span-5 p-6 rounded-3xl border space-y-4 ${isDark ? 'bg-[#13151A] border-white/10' : 'bg-[#FDFBF7] border-[#E6DFD3]'}`}>
           <h3 className="text-lg font-bold">Claude Cold Outreach Composer</h3>
           {selectedOpp ? (
             <div className="space-y-3">
@@ -178,7 +178,7 @@ export default function BacklinksOutreachPage() {
                     value={emailSubject}
                     onChange={(e) => setEmailSubject(e.target.value)}
                     className={`w-full px-3.5 py-2.5 rounded-xl border text-xs font-bold ${
-                      isDark ? 'bg-[#0B0C10] border-white/10 text-white' : 'bg-[#F7F7F9] border-[#E4E5E9]'
+                      isDark ? 'bg-[#0C0E12] border-white/10 text-white' : 'bg-[#FAF7F1] border-[#E2DDD2]'
                     }`}
                   />
                   <textarea
@@ -186,7 +186,7 @@ export default function BacklinksOutreachPage() {
                     value={emailBody}
                     onChange={(e) => setEmailBody(e.target.value)}
                     className={`w-full p-3.5 rounded-xl border text-xs ${
-                      isDark ? 'bg-[#0B0C10] border-white/10 text-white' : 'bg-[#F7F7F9] border-[#E4E5E9]'
+                      isDark ? 'bg-[#0C0E12] border-white/10 text-white' : 'bg-[#FAF7F1] border-[#E2DDD2]'
                     }`}
                   />
                   <button onClick={handleSaveOutreach} className="w-full py-3 rounded-xl luxury-btn-primary text-xs font-bold flex items-center justify-center gap-2">
@@ -202,13 +202,13 @@ export default function BacklinksOutreachPage() {
       </div>
 
       {/* Submissions & Verifier */}
-      <div className={`p-6 rounded-3xl border space-y-4 ${isDark ? 'bg-[#121419] border-white/10' : 'bg-white border-[#E4E5E9]'}`}>
+      <div className={`p-6 rounded-3xl border space-y-4 ${isDark ? 'bg-[#13151A] border-white/10' : 'bg-[#FDFBF7] border-[#E6DFD3]'}`}>
         <h3 className="text-lg font-bold">Tracked Outreach &amp; Backlink Verifier ({submissions.length})</h3>
         <div className="space-y-2.5">
           {submissions.map((sub) => (
-            <div key={sub.id} className={`p-4 rounded-2xl border flex items-center justify-between gap-4 ${isDark ? 'bg-[#0B0C10] border-white/10' : 'bg-[#F7F7F9] border-[#E4E5E9]'}`}>
+            <div key={sub.id} className={`p-4 rounded-2xl border flex items-center justify-between gap-4 ${isDark ? 'bg-[#0C0E12] border-white/10' : 'bg-[#FAF7F1] border-[#E2DDD2]'}`}>
               <div>
-                <div className="text-xs font-bold">{sub.site} • DA {sub.da}</div>
+                <div className="text-xs font-bold">{sub.site} â€¢ DA {sub.da}</div>
                 <div className="text-[11px] font-mono text-[#E5A956]">Status: {sub.status}</div>
               </div>
               <button
