@@ -1759,14 +1759,148 @@ const Tilted = ({
   </div>
 );
 
+const DROP_TIMING = {
+  yStart: 124,
+  yHit: CAP.top - 6, // exact top face of the golden "T" mark (418)
+  fallSeconds: 0.78,
+  impactSeconds: 0.68,
+  holdExpandedMs: 2150,
+  closeSettleMs: 1050,
+  idleGapMs: 360,
+  initialDelayMs: 420,
+} as const;
+
+const GoldenDropOverlay = ({
+  dropT,
+  impactT,
+  progress,
+}: {
+  dropT: MotionValue<number>;
+  impactT: MotionValue<number>;
+  progress: MotionValue<number>;
+}) => {
+  const uid = useId().replace(/:/g, '');
+  const dropY = useTransform(dropT, [0, 1], [DROP_TIMING.yStart, DROP_TIMING.yHit]);
+  const dropOpacity = useTransform(dropT, [0, 0.08, 0.9, 1], [0, 1, 1, 0]);
+  const dropScaleX = useTransform(dropT, [0, 0.25, 0.85, 0.97, 1], [0.96, 0.92, 0.86, 1.18, 1.32]);
+  const dropScaleY = useTransform(dropT, [0, 0.25, 0.85, 0.97, 1], [0.96, 1.08, 1.18, 0.72, 0.45]);
+  const trailOpacity = useTransform(dropT, [0, 0.14, 0.78, 0.96, 1], [0, 0.72, 0.85, 0.25, 0]);
+
+  const capY = useTransform(progress, (v) => plateY(4, v));
+  const capScale = useTransform(progress, (v) => plateScale(4, v));
+
+  const ring1R = useTransform(impactT, [0, 1], [8, 90]);
+  const ring1Opacity = useTransform(impactT, [0, 0.12, 1], [0, 0.95, 0]);
+  const ring1Width = useTransform(impactT, [0, 1], [3, 0.6]);
+
+  const ring2R = useTransform(impactT, [0, 1], [4, 62]);
+  const ring2Opacity = useTransform(impactT, [0, 0.18, 1], [0, 0.85, 0]);
+
+  const flashOpacity = useTransform(impactT, [0, 0.12, 0.55, 1], [0, 0.92, 0.35, 0]);
+  const flashScale = useTransform(impactT, [0, 0.45, 1], [0.45, 1.25, 1.65]);
+
+  return (
+    <svg viewBox="0 0 1000 1000" aria-hidden className="pointer-events-none absolute inset-0 size-full overflow-visible">
+      <defs>
+        <linearGradient id={`${uid}-drop-body`} x1="0.2" y1="0.05" x2="0.85" y2="0.95">
+          <stop offset="0%" stopColor="#FFF7DC" />
+          <stop offset="32%" stopColor="#F5C469" />
+          <stop offset="72%" stopColor="#E5A956" />
+          <stop offset="100%" stopColor="#9A5917" />
+        </linearGradient>
+        <linearGradient id={`${uid}-drop-trail`} x1="0" y1="0" x2="0" y2="1">
+          <stop offset="0%" stopColor="#E5A956" stopOpacity="0" />
+          <stop offset="60%" stopColor="#F5C469" stopOpacity="0.45" />
+          <stop offset="100%" stopColor="#FFF4D0" stopOpacity="0.92" />
+        </linearGradient>
+        <radialGradient id={`${uid}-drop-halo`} cx="0.5" cy="0.5" r="0.5">
+          <stop offset="0%" stopColor="#FFF3C8" stopOpacity="0.72" />
+          <stop offset="55%" stopColor="#E5A956" stopOpacity="0.32" />
+          <stop offset="100%" stopColor="#E5A956" stopOpacity="0" />
+        </radialGradient>
+        <radialGradient id={`${uid}-impact-flash`} cx="0.5" cy="0.5" r="0.5">
+          <stop offset="0%" stopColor="#FFF9E6" stopOpacity="0.98" />
+          <stop offset="45%" stopColor="#F0B962" stopOpacity="0.55" />
+          <stop offset="100%" stopColor="#E5A956" stopOpacity="0" />
+        </radialGradient>
+        <filter id={`${uid}-drop-glow`} x="-90%" y="-90%" width="280%" height="280%">
+          <feGaussianBlur stdDeviation="5.5" />
+        </filter>
+      </defs>
+
+      {/* Isometric impact ripple & flash locked to top ceramic plate + T */}
+      <m.g style={{ y: capY, scale: capScale }}>
+        <g transform={`translate(${CX} ${DROP_TIMING.yHit}) matrix(${FACE_MATRIX.top} 0 0)`}>
+          <m.circle
+            r="44"
+            fill={`url(#${uid}-impact-flash)`}
+            style={{ opacity: flashOpacity, scale: flashScale }}
+          />
+          <m.circle
+            r={ring1R}
+            fill="none"
+            stroke="#FFF0CA"
+            style={{ opacity: ring1Opacity, strokeWidth: ring1Width }}
+          />
+          <m.circle
+            r={ring2R}
+            fill="none"
+            stroke="#E5A956"
+            strokeWidth="1.5"
+            style={{ opacity: ring2Opacity }}
+          />
+        </g>
+      </m.g>
+
+      {/* Falling liquid-gold droplet */}
+      <m.g style={{ x: CX, y: dropY, opacity: dropOpacity }}>
+        <m.rect
+          x="-1.6"
+          y="-108"
+          width="3.2"
+          height="74"
+          rx="1.6"
+          fill={`url(#${uid}-drop-trail)`}
+          style={{ opacity: trailOpacity }}
+        />
+        <m.g style={{ scaleX: dropScaleX, scaleY: dropScaleY }}>
+          <circle cx="0" cy="-16" r="24" fill={`url(#${uid}-drop-halo)`} filter={`url(#${uid}-drop-glow)`} />
+          <path
+            d="M0 0 C8.2 -6.8 11.4 -16.5 7.2 -27.5 C4.6 -34.2 1.6 -39.5 0 -43.5 C-1.6 -39.5 -4.6 -34.2 -7.2 -27.5 C-11.4 -16.5 -8.2 -6.8 0 0 Z"
+            fill={`url(#${uid}-drop-body)`}
+            stroke="#FFF2CE"
+            strokeWidth="0.9"
+          />
+          <ellipse
+            cx="-2.8"
+            cy="-19"
+            rx="2.2"
+            ry="6.8"
+            transform="rotate(-14 -2.8 -19)"
+            fill="#FFFFFF"
+            opacity="0.9"
+          />
+          <circle cx="3" cy="-11" r="1.15" fill="#FFF8E3" opacity="0.85" />
+        </m.g>
+      </m.g>
+    </svg>
+  );
+};
+
 const CoreVisual = ({ isDark }: { isDark: boolean }) => {
-  const [open, setOpen] = useState(false);
+  const [coreHovered, setCoreHovered] = useState(false);
+  const [pinned, setPinned] = useState(false);
   const [hovered, setHovered] = useState<number | null>(null);
+  const [autoOpen, setAutoOpen] = useState(false);
   const pointerType = useRef('mouse');
   const visualRef = useRef<HTMLDivElement>(null);
+  const wasInteracting = useRef(false);
   const reduce = useReducedMotion() ?? false;
   const onScreen = useInView(visualRef, { initial: true, margin: '40px' });
   const pageVisible = useSyncExternalStore(subscribeToVisibility, isPageVisible, isPageVisibleOnServer);
+
+  const userInteracting = coreHovered || pinned || hovered !== null;
+  const open = userInteracting || autoOpen;
 
   const px = useMotionValue(0);
   const py = useMotionValue(0);
@@ -1776,6 +1910,9 @@ const CoreVisual = ({ isDark }: { isDark: boolean }) => {
 
   const target = useMotionValue(0);
   const progress = useSpring(target, reduce ? { duration: 0.01 } : EXPLODE.spring);
+  const dropT = useMotionValue(0);
+  const impactT = useMotionValue(0);
+
   const rotateX = useTransform([y, progress], ([v, p]: number[]) => v * -MOTION.tiltDegrees + p * 4);
   const restOpacity = useTransform(progress, [0, 0.04], [1, 0]);
   const explodedOpacity = useTransform(progress, [0, 0.03], [0, 1]);
@@ -1783,11 +1920,88 @@ const CoreVisual = ({ isDark }: { isDark: boolean }) => {
   const orbitOpacity = useTransform(progress, [0, 0.6], [1, MOTION.orbitOpenOpacity]);
   const hintOpacity = useTransform(progress, [0, 0.25], [1, 0]);
 
-  const beadsPaused = open || !onScreen || !pageVisible;
+  const beadsPaused = userInteracting || !onScreen || !pageVisible;
 
   useEffect(() => {
     target.set(open ? 1 : 0);
   }, [open, target]);
+
+  // Continuous live loop: golden drop hits T -> ripple + core expands -> holds -> closes -> repeats
+  useEffect(() => {
+    if (reduce || !onScreen || !pageVisible || userInteracting) {
+      dropT.set(0);
+      impactT.set(0);
+      setAutoOpen(false);
+      if (userInteracting) wasInteracting.current = true;
+      return;
+    }
+
+    let cancelled = false;
+    let activeTimers: number[] = [];
+    let activeControls: Array<{ stop: () => void }> = [];
+
+    const wait = (ms: number) =>
+      new Promise<void>((resolve) => {
+        const id = window.setTimeout(resolve, ms);
+        activeTimers.push(id);
+      });
+
+    const playAnim = (mv: MotionValue<number>, from: number, to: number, options: Record<string, unknown>) =>
+      new Promise<void>((resolve) => {
+        mv.set(from);
+        const ctrl = animate(mv, to, {
+          ...options,
+          onComplete: () => resolve(),
+        });
+        activeControls.push(ctrl);
+      });
+
+    const runCycle = async () => {
+      const returningFromHover = wasInteracting.current;
+      wasInteracting.current = false;
+
+      // Wait longer if returning from hover so slabs finish settling before the next drop
+      await wait(returningFromHover ? DROP_TIMING.closeSettleMs : DROP_TIMING.initialDelayMs);
+
+      while (!cancelled) {
+        impactT.set(0);
+
+        // 1. Golden drop falls smoothly onto the "T" mark
+        await playAnim(dropT, 0, 1, {
+          duration: DROP_TIMING.fallSeconds,
+          ease: [0.55, 0.06, 0.88, 0.36],
+        });
+        if (cancelled) break;
+
+        // 2. Impact ripple across the T + expand core layers
+        void playAnim(impactT, 0, 1, {
+          duration: DROP_TIMING.impactSeconds,
+          ease: [0.16, 1, 0.3, 1],
+        });
+        await wait(35);
+        if (cancelled) break;
+        setAutoOpen(true);
+
+        // 3. Hold expanded so all 5 layers and cards read clearly
+        await wait(DROP_TIMING.holdExpandedMs);
+        if (cancelled) break;
+
+        // 4. Close slabs cleanly back down
+        setAutoOpen(false);
+        await wait(DROP_TIMING.closeSettleMs + DROP_TIMING.idleGapMs);
+      }
+    };
+
+    void runCycle();
+
+    return () => {
+      cancelled = true;
+      activeTimers.forEach((id) => window.clearTimeout(id));
+      activeControls.forEach((ctrl) => ctrl.stop());
+      dropT.set(0);
+      impactT.set(0);
+    };
+  }, [reduce, onScreen, pageVisible, userInteracting, dropT, impactT]);
 
   const handlePointerMove = (e: ReactPointerEvent<HTMLDivElement>) => {
     if (reduce || e.pointerType !== 'mouse') return;
@@ -1799,12 +2013,14 @@ const CoreVisual = ({ isDark }: { isDark: boolean }) => {
   const handlePointerLeave = () => {
     px.set(0);
     py.set(0);
-    setOpen(false);
+    setCoreHovered(false);
+    setHovered(null);
+    setPinned(false);
   };
 
-  const openWithAudio = (next: boolean) => {
-    setOpen(next);
-    if (next && soundEngine.isUnlocked()) soundEngine.playDockWhoosh();
+  const triggerUserHover = (next: boolean) => {
+    setCoreHovered(next);
+    if (next && !open && soundEngine.isUnlocked()) soundEngine.playDockWhoosh();
   };
 
   return (
@@ -1849,6 +2065,7 @@ const CoreVisual = ({ isDark }: { isDark: boolean }) => {
               <m.div style={{ opacity: explodedOpacity }} className="absolute inset-0">
                 <SyntraExplodedCore isDark={isDark} progress={progress} className="absolute inset-0 size-full overflow-visible" />
               </m.div>
+              <GoldenDropOverlay dropT={dropT} impactT={impactT} progress={progress} />
               <StageConnectors progress={progress} active={open && !reduce} hovered={hovered} isDark={isDark} />
             </Tilted>
 
@@ -1871,7 +2088,9 @@ const CoreVisual = ({ isDark }: { isDark: boolean }) => {
                 isDark={isDark}
                 onHover={(idx) => {
                   setHovered(idx);
-                  if (idx !== null && !reduce && !open) openWithAudio(true);
+                  if (idx !== null && !reduce && !open && soundEngine.isUnlocked()) {
+                    soundEngine.playDockWhoosh();
+                  }
                 }}
               />
             </Tilted>
@@ -1896,14 +2115,21 @@ const CoreVisual = ({ isDark }: { isDark: boolean }) => {
               void soundEngine.tryUnlock();
             }}
             onPointerEnter={(e) => {
-              if (e.pointerType === 'mouse' && !reduce && !open) openWithAudio(true);
+              if (e.pointerType === 'mouse' && !reduce) triggerUserHover(true);
+            }}
+            onPointerLeave={(e) => {
+              if (e.pointerType === 'mouse') setCoreHovered(false);
             }}
             onClick={(e: MouseEvent<HTMLButtonElement>) => {
               if (e.detail === 0 || pointerType.current !== 'mouse') {
-                openWithAudio(!open);
+                setPinned((prev) => {
+                  const next = !prev;
+                  if (next && soundEngine.isUnlocked()) soundEngine.playDockWhoosh();
+                  return next;
+                });
               }
             }}
-            onBlur={() => setOpen(false)}
+            onBlur={() => setPinned(false)}
             className="focus-visible:outline-[var(--tc-n3-accent)] absolute top-[30%] left-[22%] h-[44%] w-[56%] cursor-pointer rounded-[3rem] focus-visible:outline-2 focus-visible:outline-offset-4"
           />
         </div>
